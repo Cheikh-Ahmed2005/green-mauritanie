@@ -1,0 +1,160 @@
+{
+  "nav": {
+    "about": "About",
+    "programme": "Programme",
+    "partners": "Partners",
+    "media": "Media",
+    "edition": "{{year}} Edition",
+    "contact": "Contact",
+    "participer": "Attend",
+    "menu": "Menu"
+  },
+  "hero": {
+    "eyebrow": "Forum Green Mauritania · {{year}}",
+    "ctaRegister": "Attend the Forum",
+    "ctaSponsor": "Become a sponsor",
+    "scroll": "Scroll to content"
+  },
+  "countdown": {
+    "title": "The Forum opens in",
+    "days": "Days",
+    "hours": "Hours",
+    "minutes": "Minutes",
+    "seconds": "Seconds",
+    "started": "The Forum has started!"
+  },
+  "intro": {
+    "eyebrow": "Green Mauritania",
+    "cta": "Discover Green Mauritania"
+  },
+  "sectors": {
+    "eyebrow": "Themes",
+    "title": "Mauritania's green opportunities"
+  },
+  "partners": {
+    "eyebrow": "With the support of",
+    "title": "Partners & sponsors",
+    "empty": "Partners of the 2026 edition will be announced soon.",
+    "cta": "View all partners",
+    "intro": "The institutions, companies and organisations that make the Forum possible."
+  },
+  "speakers": {
+    "eyebrow": "Speakers",
+    "title": "Speakers",
+    "tba": "To be announced",
+    "cta": "View programme"
+  },
+  "participate": {
+    "eyebrow": "Get involved",
+    "title": "How would you like to take part?"
+  },
+  "news": {
+    "eyebrow": "News",
+    "title": "Latest news",
+    "empty": "The first news will be published soon.",
+    "readMore": "Read more",
+    "all": "All news"
+  },
+  "form": {
+    "title": "Take part in the {{year}} Forum",
+    "intro": "Fill in this form and our team will get back to you shortly.",
+    "iam": "I would like to take part as",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "email": "Email",
+    "phone": "Phone",
+    "organization": "Organisation",
+    "jobTitle": "Job title",
+    "country": "Country",
+    "sector": {
+      "SPEAKER": "Area of expertise",
+      "EXHIBITOR": "Project sector"
+    },
+    "topic": {
+      "SPEAKER": "Proposed topic",
+      "EXHIBITOR": "Project name"
+    },
+    "sponsorPackage": "Preferred package",
+    "message": {
+      "DELEGATE": "Message (optional)",
+      "SPEAKER": "Short biography",
+      "PARTNER": "Your collaboration proposal",
+      "SPONSOR": "Message (optional)",
+      "EXHIBITOR": "Project description and what you are looking for"
+    },
+    "consent": "I agree that my data may be used by the Green Mauritania team to process my request.",
+    "required": "Required field",
+    "invalidEmail": "Invalid email",
+    "submit": "Submit",
+    "sending": "Sending…",
+    "successTitle": "Thank you!",
+    "success": "Your request has been received. A confirmation email has been sent to you.",
+    "another": "Submit another request",
+    "error": "Something went wrong. Please check the fields or try again later.",
+    "packageUndecided": "To be discussed with the team",
+    "closed": "Registrations are currently closed. Please come back soon or contact us."
+  },
+  "about": {
+    "eyebrow": "About",
+    "title": "Green Mauritania",
+    "visionTitle": "Our vision",
+    "missionTitle": "Our mission",
+    "journeyTitle": "Our journey"
+  },
+  "footer": {
+    "tagline": "A forum today. A community tomorrow. A platform for Mauritania's green transition.",
+    "explore": "Explore",
+    "contact": "Contact",
+    "rights": "All rights reserved.",
+    "admin": "Team area"
+  },
+  "why": {
+    "eyebrow": "Why attend",
+    "title": "Two days to accelerate the green transition"
+  },
+  "partnerTypes": {
+    "INSTITUTIONAL": "Institutional partners",
+    "SPONSOR": "Sponsors",
+    "PARTNER": "Partners",
+    "MEDIA": "Media partners"
+  },
+  "programme": {
+    "eyebrow": "{{year}} Edition",
+    "title": "Programme & speakers",
+    "speakersHint": "Click on a speaker to read their biography.",
+    "empty": "Speakers will be announced soon.",
+    "applySpeaker": "Propose a talk"
+  },
+  "sponsorship": {
+    "eyebrow": "Sponsorship",
+    "title": "Become a Forum sponsor",
+    "intro": "Associate your organisation with Mauritania's green transition and gain visibility with decision-makers.",
+    "cta": "Choose this package"
+  },
+  "media": {
+    "eyebrow": "Media",
+    "title": "News & gallery",
+    "gallery": "Photo gallery",
+    "noPhotos": "No photos yet.",
+    "back": "All news",
+    "notFound": "This article does not exist or is no longer published."
+  },
+  "edition": {
+    "eyebrow": "Our editions",
+    "title": "{{year}} Edition",
+    "empty": "Content for this edition will be available soon."
+  },
+  "contact": {
+    "title": "Contact us",
+    "intro": "A question or a proposal? The Green Mauritania team will get back to you.",
+    "venue": "Forum venue",
+    "message": "Your message",
+    "send": "Send message",
+    "success": "Your message has been sent. We will get back to you shortly.",
+    "another": "Send another message"
+  },
+  "common": {
+    "close": "Close",
+    "loading": "Loading…"
+  }
+}

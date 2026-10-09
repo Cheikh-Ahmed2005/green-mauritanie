@@ -1,0 +1,458 @@
+reprends EN AZ
+
+# NOTE CONCEPTUELLE
+
+## Plateforme numérique « Green Mauritania »
+
+### 1. Contexte et justification
+
+Le **Forum Mauritanie Verte (Green Mauritania Forum)** est une initiative dédiée à la promotion du développement durable, des énergies renouvelables, de l’économie verte et d’un climat des affaires favorable à la transition écologique en Mauritanie.
+
+Après une première édition ayant permis de réunir différents acteurs autour des enjeux environnementaux, énergétiques et économiques du pays, la **deuxième édition en 2026** marque une nouvelle étape dans l’évolution du Forum.
+
+L’ambition est désormais de dépasser le cadre d’un événement annuel pour construire une **communauté, un réseau et une plateforme permanente de connexion entre les acteurs de la transition verte en Mauritanie et à l’international**.
+
+C’est dans cette perspective que sera développée la **Plateforme Green Mauritania**.
+
+La plateforme permettra de capitaliser sur les réalisations des différentes éditions, de valoriser les acteurs engagés, de faciliter les partenariats et de créer un espace numérique permettant de maintenir la dynamique du Forum tout au long de l’année.
+
+---
+
+# 2. Vision
+
+### « Faire de Green Mauritania une plateforme de référence pour la transition verte en Mauritanie et une porte d’entrée vers les opportunités vertes du pays. »
+
+La plateforme ambitionne de connecter :
+
+* les institutions publiques ;
+* les entreprises et investisseurs ;
+* les partenaires techniques et financiers ;
+* les organisations internationales ;
+* les ONG et associations ;
+* les chercheurs et universitaires ;
+* les startups et innovateurs ;
+* les jeunes et les femmes ;
+* les experts et speakers ;
+* les acteurs internationaux intéressés par la Mauritanie.
+
+---
+
+# 3. Mission
+
+La mission de la plateforme Green Mauritania est de :
+
+**Informer, connecter, valoriser et mobiliser les acteurs autour des opportunités et des solutions liées au développement durable et à la transition verte en Mauritanie.**
+
+Elle constituera un espace permettant de transformer les échanges du Forum en **connexions, partenariats, projets et opportunités concrètes**.
+
+---
+
+# 4. Objectifs de la plateforme
+
+### Objectif général
+
+Créer une plateforme numérique structurée permettant de faire évoluer Green Mauritania d’un **événement annuel** vers un **écosystème permanent et international**.
+
+### Objectifs spécifiques
+
+1. **Capitaliser sur les éditions précédentes**
+
+   * Archiver les éditions du Forum.
+   * Présenter les résultats et réalisations.
+   * Documenter les panels, interventions et initiatives.
+   * Mettre en valeur les partenaires et sponsors.
+
+2. **Créer une communauté Green Mauritania**
+
+   * Réunir les acteurs de l'économie verte.
+   * Faciliter les échanges entre membres.
+   * Créer des opportunités de collaboration.
+
+3. **Faciliter les partenariats**
+
+   * Permettre aux organisations de proposer un partenariat.
+   * Faciliter les demandes de sponsoring.
+   * Identifier les opportunités de collaboration.
+
+4. **Internationaliser le Forum**
+
+   * Permettre aux participants internationaux de découvrir le Forum.
+   * Faciliter leur inscription et leur participation.
+   * Présenter la Mauritanie comme un territoire d'opportunités vertes.
+
+5. **Valoriser les opportunités**
+
+   * Présenter les projets verts.
+   * Mettre en avant les entreprises et startups.
+   * Promouvoir les opportunités d'investissement et de financement.
+
+6. **Créer une mémoire numérique du Forum**
+
+   * Conserver les contenus, photos, vidéos, rapports et publications.
+   * Construire progressivement une base de connaissances sur la transition verte en Mauritanie.
+
+---
+
+# 5. Architecture proposée de la plateforme
+
+La plateforme pourrait être organisée autour de **8 grands espaces**.
+
+## 01 — Accueil
+
+Une page d'accueil dynamique présentant immédiatement :
+
+* Green Mauritania en quelques mots ;
+* les prochaines échéances ;
+* le compte à rebours vers la prochaine édition ;
+* les dernières actualités ;
+* les chiffres clés ;
+* les partenaires ;
+* les opportunités ;
+* un bouton « Participer au Forum ».
+
+### Appels à l'action principaux :
+
+**Participer | Devenir partenaire | Devenir sponsor | Devenir speaker | Découvrir les opportunités**
+
+---
+
+## 02 — À propos de Green Mauritania
+
+Cette section présentera :
+
+### Notre histoire
+
+L'origine de Green Mauritania et l'évolution du Forum depuis sa première édition.
+
+### Notre vision
+
+### Notre mission
+
+### Nos valeurs
+
+### Notre ambition
+
+Cette partie permettra également de présenter la trajectoire :
+
+**Édition 1 → Édition 2 → Plateforme → Communauté → Internationalisation**
+
+---
+
+# 6. Nos éditions
+
+Une section dédiée à la mémoire et aux résultats du Forum.
+
+### Édition 2025 — Première édition
+
+Présentation de :
+
+* la thématique ;
+* les objectifs ;
+* les participants ;
+* les intervenants ;
+* les partenaires ;
+* les principaux résultats ;
+* les photos ;
+* les vidéos ;
+* les recommandations ;
+* les documents produits.
+
+### Édition 2026 — Deuxième édition
+
+Même structure, avec en complément :
+
+* programme ;
+* speakers ;
+* partenaires ;
+* sponsors ;
+* participants ;
+* sessions ;
+* résultats ;
+* engagements ;
+* annonces majeures.
+
+À terme, chaque édition deviendra une **archive numérique consultable**.
+
+---
+
+# 7. Green Mauritania Network
+
+L'un des éléments les plus importants de la plateforme sera la création d'un **réseau Green Mauritania**.
+
+Les membres pourront être classés par catégories :
+
+* Institutions ;
+* Entreprises ;
+* Investisseurs ;
+* Startups ;
+* ONG ;
+* Associations ;
+* Universités et centres de recherche ;
+* Experts ;
+* Partenaires techniques et financiers ;
+* Jeunes professionnels ;
+* Femmes leaders.
+
+L'objectif est de permettre progressivement la création d'un **annuaire des acteurs de la transition verte en Mauritanie**.
+
+---
+
+# 8. Participer au Forum
+
+Cette section permettra aux utilisateurs de choisir leur mode de participation.
+
+### Je souhaite :
+
+**Participer comme délégué**
+
+→ Inscription en ligne
+→ Profil du participant
+→ Confirmation de participation
+→ Informations pratiques
+→ Programme
+
+**Devenir speaker**
+
+→ Formulaire de candidature
+→ Domaine d'expertise
+→ Proposition de sujet
+→ Biographie
+→ Coordonnées
+
+**Devenir partenaire**
+
+→ Présentation des possibilités de partenariat
+→ Formulaire de contact
+→ Proposition de collaboration
+
+**Devenir sponsor**
+
+→ Packages de sponsoring
+→ Avantages et visibilité
+→ Formulaire de demande
+→ Prise de contact avec l'équipe
+
+**Exposer / présenter un projet**
+
+→ Présentation du projet
+→ Secteur
+→ Besoin recherché
+→ Contact
+
+---
+
+# 9. Green Opportunities
+
+Cette section permettra de faire évoluer la plateforme au-delà de l'événement.
+
+Elle pourra présenter :
+
+* opportunités d'investissement ;
+* projets verts ;
+* opportunités de financement ;
+* appels à projets ;
+* startups et innovations ;
+* opportunités de partenariat ;
+* projets liés aux énergies renouvelables ;
+* économie circulaire ;
+* gestion de l'eau ;
+* agriculture durable ;
+* mobilité durable ;
+* solutions climatiques.
+
+L'objectif est de faire de la plateforme un **hub d'opportunités vertes en Mauritanie**.
+
+---
+
+# 10. Green Knowledge Hub
+
+Une bibliothèque numérique pourra progressivement être développée avec :
+
+* études ;
+* rapports ;
+* publications ;
+* présentations ;
+* recommandations ;
+* vidéos ;
+* interviews ;
+* articles ;
+* statistiques ;
+* documents du Forum.
+
+Cette section permettra de transformer les contenus produits pendant le Forum en **ressources accessibles toute l'année**.
+
+---
+
+# 11. Actualités & médias
+
+La plateforme intégrera une section média regroupant :
+
+* actualités ;
+* annonces ;
+* interviews ;
+* articles ;
+* communiqués ;
+* galerie photo ;
+* vidéos ;
+* podcasts éventuellement.
+
+Elle permettra également de renforcer la visibilité digitale de Green Mauritania.
+
+---
+
+# 12. Internationalisation
+
+L'un des objectifs stratégiques de la plateforme sera de faire de Green Mauritania une **porte d'entrée digitale pour les participants internationaux**.
+
+La plateforme devra donc être pensée dès le départ comme un outil bilingue, avec idéalement :
+
+**Français | Anglais**
+
+et, à terme :
+
+**Arabe | Français | Anglais**
+
+Les visiteurs internationaux pourront :
+
+1. découvrir la Mauritanie ;
+2. comprendre les enjeux et opportunités du pays ;
+3. découvrir le Forum ;
+4. consulter le programme ;
+5. s'inscrire ;
+6. réserver leur participation ;
+7. proposer une intervention ;
+8. rechercher des partenariats ;
+9. contacter l'équipe Green Mauritania.
+
+---
+
+# 13. Parcours utilisateur
+
+La plateforme devra être conçue autour de parcours simples.
+
+### Exemple : un investisseur international
+
+**Découvre Green Mauritania → découvre les opportunités → consulte les projets → découvre les partenaires → s'inscrit au Forum → demande un rendez-vous → participe à l'événement → rejoint le réseau.**
+
+### Exemple : un speaker
+
+**Découvre le Forum → consulte les thématiques → candidate comme speaker → soumet son profil → reçoit une confirmation → participe → son profil est intégré au réseau.**
+
+### Exemple : un sponsor
+
+**Découvre l'audience du Forum → consulte les packages → soumet une demande → échange avec l'équipe → devient partenaire → bénéficie d'une visibilité digitale et physique.**
+
+---
+
+# 14. Tableau de bord / espace administrateur
+
+Pour assurer une gestion professionnelle, la plateforme devra disposer d'un espace d'administration permettant à l'équipe Green Mauritania de gérer :
+
+* participants ;
+* speakers ;
+* sponsors ;
+* partenaires ;
+* demandes de contact ;
+* candidatures ;
+* inscriptions ;
+* contenus ;
+* événements ;
+* projets ;
+* statistiques.
+
+Des indicateurs pourront également être suivis :
+
+**Nombre de visiteurs | Nombre d'inscrits | Pays représentés | Speakers | Partenaires | Sponsors | Projets | Leads générés**
+
+---
+
+# 15. Identité numérique et positionnement
+
+La plateforme ne doit pas être simplement conçue comme un « site web du Forum ».
+
+Elle doit devenir :
+
+### **Green Mauritania — The Green Transition Platform**
+
+Une plateforme qui représente :
+
+**Un événement + un réseau + une communauté + un hub d'opportunités + une vitrine internationale de la Mauritanie.**
+
+Cette évolution permettra de créer une identité durable autour de Green Mauritania, indépendamment des dates des éditions annuelles.
+
+---
+
+# 16. Feuille de route proposée
+
+### Phase 1 — Structuration
+
+**Octobre – novembre 2026**
+
+* Définition de l'identité de la plateforme ;
+* architecture du site ;
+* définition des rubriques ;
+* collecte des contenus des éditions 2025 et 2026 ;
+* définition des formulaires ;
+* définition de la base de données.
+
+### Phase 2 — Lancement
+
+**Pendant la 2ᵉ édition du Forum 2026**
+
+Lancement officiel de la plateforme Green Mauritania.
+
+La plateforme pourra être présentée comme l'une des annonces majeures du Forum.
+
+### Phase 3 — Développement du réseau
+
+**2027**
+
+* création du Green Mauritania Network ;
+* développement de l'annuaire ;
+* intégration des projets ;
+* développement des opportunités ;
+* contenus réguliers ;
+* mobilisation des partenaires internationaux.
+
+### Phase 4 — Internationalisation
+
+**2027–2028**
+
+* développement de la version multilingue ;
+* mobilisation internationale ;
+* participation d'acteurs étrangers ;
+* développement de partenariats régionaux ;
+* organisation d'activités internationales ;
+* positionnement de Green Mauritania comme plateforme régionale.
+
+---
+
+# 17. Impact attendu
+
+À moyen terme, la plateforme permettra de :
+
+* renforcer la visibilité internationale de la Mauritanie ;
+* attirer davantage de participants internationaux ;
+* faciliter les investissements verts ;
+* créer de nouvelles opportunités de partenariat ;
+* connecter les acteurs publics et privés ;
+* valoriser les initiatives locales ;
+* renforcer la participation des jeunes et des femmes ;
+* capitaliser sur les résultats du Forum ;
+* créer une communauté active toute l'année.
+
+---
+
+# 18. Vision à long terme
+
+L'ambition finale est que Green Mauritania ne soit plus uniquement identifié comme **un Forum organisé une fois par an**, mais comme **un écosystème permanent de la transition verte en Mauritanie**.
+
+La plateforme constituera ainsi le lien entre :
+
+**les idées → les acteurs → les projets → les investissements → les partenariats → l'impact.**
+
+### Green Mauritania
+
+**Un Forum aujourd'hui.
+Une communauté demain.
+Une plateforme pour la transition verte de la Mauritanie.**

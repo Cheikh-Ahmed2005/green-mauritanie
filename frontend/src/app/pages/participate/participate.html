@@ -1,0 +1,127 @@
+<section class="bg-forest py-16 text-white">
+  <div class="container-page">
+    <p class="section-eyebrow !text-gold">{{ 'participate.eyebrow' | translate }}</p>
+    <h1 class="mt-2 text-4xl font-extrabold">{{ 'form.title' | translate: { year: year() } }}</h1>
+    <p class="mt-3 max-w-2xl text-white/80">{{ 'form.intro' | translate }}</p>
+  </div>
+</section>
+
+<section class="bg-sand py-14">
+  <div class="container-page max-w-3xl">
+    @if (content() && !options().length) {
+      <div class="rounded-2xl bg-white p-10 text-center shadow-sm ring-1 ring-black/5">
+        <p class="text-lg text-ink/70">{{ 'form.closed' | translate }}</p>
+      </div>
+    } @else if (status() === 'done') {
+      <div class="rounded-2xl bg-white p-10 text-center shadow-sm ring-1 ring-black/5">
+        <div class="mx-auto flex size-16 items-center justify-center rounded-full bg-leaf/15 text-leaf">
+          <svg class="size-8" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7" /></svg>
+        </div>
+        <h2 class="mt-5 text-2xl font-extrabold text-forest">{{ 'form.successTitle' | translate }}</h2>
+        <p class="mt-2 text-ink/70">{{ 'form.success' | translate }}</p>
+        <button type="button" class="btn-leaf mt-8" (click)="reset()">{{ 'form.another' | translate }}</button>
+      </div>
+    } @else {
+      <form [formGroup]="form" (ngSubmit)="submit()" novalidate
+            class="space-y-8 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-black/5 sm:p-10">
+
+        <fieldset>
+          <legend class="field-label">{{ 'form.iam' | translate }}</legend>
+          <div class="mt-2 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+            @for (option of options(); track option.id) {
+              <label class="flex cursor-pointer items-center justify-center rounded-xl border-2 px-3 py-3 text-center text-sm font-bold transition has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-leaf"
+                     [class]="selectedType === option.type ? 'border-leaf bg-leaf/10 text-forest' : 'border-gray-200 text-ink/70 hover:border-leaf/50'">
+                <input type="radio" formControlName="type" [value]="option.type" class="sr-only" />
+                {{ option | loc: 'title' }}
+              </label>
+            }
+          </div>
+          @if (selectedOption(); as option) {
+            <p class="mt-3 text-sm text-ink/60">{{ option | loc: 'text' }}</p>
+          }
+        </fieldset>
+
+        <div class="grid gap-5 sm:grid-cols-2">
+          <div>
+            <label class="field-label" for="firstName">{{ 'form.firstName' | translate }} *</label>
+            <input id="firstName" class="field" formControlName="firstName" autocomplete="given-name" />
+            @if (showError('firstName')) { <p class="mt-1 text-sm text-flag-red">{{ 'form.required' | translate }}</p> }
+          </div>
+          <div>
+            <label class="field-label" for="lastName">{{ 'form.lastName' | translate }} *</label>
+            <input id="lastName" class="field" formControlName="lastName" autocomplete="family-name" />
+            @if (showError('lastName')) { <p class="mt-1 text-sm text-flag-red">{{ 'form.required' | translate }}</p> }
+          </div>
+          <div>
+            <label class="field-label" for="email">{{ 'form.email' | translate }} *</label>
+            <input id="email" type="email" class="field" formControlName="email" autocomplete="email" />
+            @if (showError('email')) {
+              <p class="mt-1 text-sm text-flag-red">
+                {{ (form.controls.email.value ? 'form.invalidEmail' : 'form.required') | translate }}
+              </p>
+            }
+          </div>
+          <div>
+            <label class="field-label" for="phone">{{ 'form.phone' | translate }}</label>
+            <input id="phone" type="tel" class="field" formControlName="phone" autocomplete="tel" />
+          </div>
+          <div>
+            <label class="field-label" for="organization">{{ 'form.organization' | translate }}</label>
+            <input id="organization" class="field" formControlName="organization" autocomplete="organization" />
+          </div>
+          <div>
+            <label class="field-label" for="jobTitle">{{ 'form.jobTitle' | translate }}</label>
+            <input id="jobTitle" class="field" formControlName="jobTitle" autocomplete="organization-title" />
+          </div>
+          <div>
+            <label class="field-label" for="country">{{ 'form.country' | translate }} *</label>
+            <input id="country" class="field" formControlName="country" autocomplete="country-name" />
+            @if (showError('country')) { <p class="mt-1 text-sm text-flag-red">{{ 'form.required' | translate }}</p> }
+          </div>
+
+          @if (selectedType === 'SPEAKER' || selectedType === 'EXHIBITOR') {
+            <div>
+              <label class="field-label" for="sector">{{ 'form.sector.' + selectedType | translate }}</label>
+              <input id="sector" class="field" formControlName="sector" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="field-label" for="topic">{{ 'form.topic.' + selectedType | translate }}</label>
+              <input id="topic" class="field" formControlName="topic" />
+            </div>
+          }
+
+          @if (selectedType === 'SPONSOR') {
+            <div>
+              <label class="field-label" for="sponsorPackage">{{ 'form.sponsorPackage' | translate }}</label>
+              <select id="sponsorPackage" class="field" formControlName="sponsorPackage">
+                <option value="">{{ 'form.packageUndecided' | translate }}</option>
+                @for (p of packages(); track p.id) {
+                  <option [value]="p.name">{{ p.name }}@if (p.price) { — {{ p.price }} }</option>
+                }
+              </select>
+            </div>
+          }
+
+          <div class="sm:col-span-2">
+            <label class="field-label" for="message">{{ 'form.message.' + selectedType | translate }}</label>
+            <textarea id="message" rows="5" class="field" formControlName="message"></textarea>
+          </div>
+        </div>
+
+        <label class="flex items-start gap-3 text-sm text-ink/80">
+          <input type="checkbox" formControlName="consent" class="mt-0.5 size-4 accent-leaf" />
+          <span>{{ 'form.consent' | translate }} *</span>
+        </label>
+        @if (showError('consent')) { <p class="-mt-6 text-sm text-flag-red">{{ 'form.required' | translate }}</p> }
+
+        @if (status() === 'error') {
+          <p class="rounded-lg bg-flag-red/10 px-4 py-3 text-sm font-semibold text-flag-red">{{ 'form.error' | translate }}</p>
+        }
+
+        <button type="submit" class="btn-gold w-full sm:w-auto" [disabled]="status() === 'sending'">
+          {{ (status() === 'sending' ? 'form.sending' : 'form.submit') | translate }}
+        </button>
+      </form>
+    }
+  </div>
+</section>

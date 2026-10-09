@@ -1,0 +1,160 @@
+{
+  "nav": {
+    "about": "À propos",
+    "programme": "Programme",
+    "partners": "Partenaires",
+    "media": "Médias",
+    "edition": "Édition {{year}}",
+    "contact": "Contact",
+    "participer": "Participer",
+    "menu": "Menu"
+  },
+  "hero": {
+    "eyebrow": "Forum Green Mauritania · {{year}}",
+    "ctaRegister": "Participer au Forum",
+    "ctaSponsor": "Devenir sponsor",
+    "scroll": "Défiler vers le contenu"
+  },
+  "countdown": {
+    "title": "Ouverture du Forum dans",
+    "days": "Jours",
+    "hours": "Heures",
+    "minutes": "Minutes",
+    "seconds": "Secondes",
+    "started": "Le Forum a commencé !"
+  },
+  "intro": {
+    "eyebrow": "Green Mauritania",
+    "cta": "Découvrir Green Mauritania"
+  },
+  "sectors": {
+    "eyebrow": "Thématiques",
+    "title": "Les opportunités vertes de la Mauritanie"
+  },
+  "partners": {
+    "eyebrow": "Ils nous accompagnent",
+    "title": "Partenaires & sponsors",
+    "empty": "Les partenaires de l'édition 2026 seront annoncés prochainement.",
+    "cta": "Voir tous les partenaires",
+    "intro": "Institutions, entreprises et organisations qui rendent le Forum possible."
+  },
+  "speakers": {
+    "eyebrow": "Intervenants",
+    "title": "Speakers",
+    "tba": "À annoncer",
+    "cta": "Voir le programme"
+  },
+  "participate": {
+    "eyebrow": "Participer",
+    "title": "Comment souhaitez-vous participer ?"
+  },
+  "news": {
+    "eyebrow": "Actualités",
+    "title": "Dernières nouvelles",
+    "empty": "Les premières actualités arrivent bientôt.",
+    "readMore": "Lire la suite",
+    "all": "Toutes les actualités"
+  },
+  "form": {
+    "title": "Participer au Forum {{year}}",
+    "intro": "Remplissez ce formulaire : notre équipe vous recontactera rapidement.",
+    "iam": "Je souhaite participer comme",
+    "firstName": "Prénom",
+    "lastName": "Nom",
+    "email": "Email",
+    "phone": "Téléphone",
+    "organization": "Organisation",
+    "jobTitle": "Fonction",
+    "country": "Pays",
+    "sector": {
+      "SPEAKER": "Domaine d'expertise",
+      "EXHIBITOR": "Secteur du projet"
+    },
+    "topic": {
+      "SPEAKER": "Sujet d'intervention proposé",
+      "EXHIBITOR": "Nom du projet"
+    },
+    "sponsorPackage": "Package souhaité",
+    "message": {
+      "DELEGATE": "Message (facultatif)",
+      "SPEAKER": "Courte biographie",
+      "PARTNER": "Votre proposition de collaboration",
+      "SPONSOR": "Message (facultatif)",
+      "EXHIBITOR": "Présentation du projet et besoin recherché"
+    },
+    "consent": "J'accepte que mes données soient utilisées par l'équipe Green Mauritania pour traiter ma demande.",
+    "required": "Champ obligatoire",
+    "invalidEmail": "Email invalide",
+    "submit": "Envoyer",
+    "sending": "Envoi…",
+    "successTitle": "Merci !",
+    "success": "Votre demande a bien été enregistrée. Un email de confirmation vous a été envoyé.",
+    "another": "Faire une autre demande",
+    "error": "Une erreur est survenue. Vérifiez les champs ou réessayez plus tard.",
+    "packageUndecided": "À définir avec l'équipe",
+    "closed": "Les inscriptions sont actuellement fermées. Revenez bientôt ou contactez-nous."
+  },
+  "about": {
+    "eyebrow": "À propos",
+    "title": "Green Mauritania",
+    "visionTitle": "Notre vision",
+    "missionTitle": "Notre mission",
+    "journeyTitle": "Notre trajectoire"
+  },
+  "footer": {
+    "tagline": "Un forum aujourd'hui. Une communauté demain. Une plateforme pour la transition verte de la Mauritanie.",
+    "explore": "Explorer",
+    "contact": "Contact",
+    "rights": "Tous droits réservés.",
+    "admin": "Espace équipe"
+  },
+  "why": {
+    "eyebrow": "Pourquoi participer",
+    "title": "Deux jours pour accélérer la transition verte"
+  },
+  "partnerTypes": {
+    "INSTITUTIONAL": "Partenaires institutionnels",
+    "SPONSOR": "Sponsors",
+    "PARTNER": "Partenaires",
+    "MEDIA": "Partenaires médias"
+  },
+  "programme": {
+    "eyebrow": "Édition {{year}}",
+    "title": "Programme & speakers",
+    "speakersHint": "Cliquez sur un speaker pour découvrir sa biographie.",
+    "empty": "Les speakers seront annoncés prochainement.",
+    "applySpeaker": "Proposer une intervention"
+  },
+  "sponsorship": {
+    "eyebrow": "Sponsoring",
+    "title": "Devenez sponsor du Forum",
+    "intro": "Associez votre organisation à la transition verte de la Mauritanie et gagnez en visibilité auprès des décideurs.",
+    "cta": "Choisir ce package"
+  },
+  "media": {
+    "eyebrow": "Médias",
+    "title": "Actualités & galerie",
+    "gallery": "Galerie photo",
+    "noPhotos": "Aucune photo pour le moment.",
+    "back": "Toutes les actualités",
+    "notFound": "Cet article n'existe pas ou n'est plus publié."
+  },
+  "edition": {
+    "eyebrow": "Nos éditions",
+    "title": "Édition {{year}}",
+    "empty": "Le contenu de cette édition sera bientôt disponible."
+  },
+  "contact": {
+    "title": "Contactez-nous",
+    "intro": "Une question, une proposition ? L'équipe Green Mauritania vous répond.",
+    "venue": "Lieu du Forum",
+    "message": "Votre message",
+    "send": "Envoyer le message",
+    "success": "Votre message a bien été envoyé. Nous vous répondrons rapidement.",
+    "another": "Envoyer un autre message"
+  },
+  "common": {
+    "close": "Fermer",
+    "loading": "Chargement…"
+  }
+}

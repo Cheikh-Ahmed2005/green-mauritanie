@@ -1,0 +1,11 @@
+# IDE et outils locaux
+.idea/
+.vscode/
+.claude/
+
+# Suivi local du script de données de test
+scripts/.donnees_test_ids.json
+
+# Divers
+*.log
+__pycache__/
