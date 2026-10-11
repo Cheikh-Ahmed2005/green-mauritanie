@@ -162,7 +162,7 @@ export const ENTITIES: Record<string, EntityConfig> = {
   },
   partners: {
     title: 'Partenaires & sponsors',
-    help: 'Les logos affichés sur l’accueil et la page Partenaires, regroupés par type.',
+    help: `Les logos affichés sur l'accueil et la page Partenaires, regroupés par type.`,
     addLabel: 'Ajouter un partenaire',
     endpoint: '/api/admin/partners',
     sortable: true,
@@ -213,7 +213,7 @@ export const ENTITIES: Record<string, EntityConfig> = {
   },
   photos: {
     title: 'Photos',
-    help: 'La galerie de la page Médias et des pages d’édition. Glissez les lignes pour changer l’ordre.',
+    help: `La galerie de la page Médias et des pages d'édition. Glissez les lignes pour changer l'ordre.`,
     addLabel: 'Ajouter une photo',
     endpoint: '/api/admin/photos',
     sortable: true,
@@ -236,8 +236,8 @@ export const SETTINGS_FIELDS: { section: string; fields: FieldDef[] }[] = [
   {
     section: 'Édition',
     fields: [
-      { key: 'editionYear', label: 'Année de l’édition en cours', type: 'number', required: true },
-      { key: 'previousEditionYear', label: 'Année de l’édition précédente', type: 'number', hint: 'Crée le lien « Édition N » du menu' },
+      { key: 'editionYear', label: `Année de l'édition en cours`, type: 'number', required: true },
+      { key: 'previousEditionYear', label: `Année de l'édition précédente`, type: 'number', hint: 'Crée le lien « Édition N » du menu' },
       { key: 'startDate', label: 'Ouverture (compte à rebours, heure de Nouakchott)', type: 'datetime', wide: true },
       ...fr('dates', 'Dates affichées', 'text', { hint: 'ex. 8 – 9 décembre 2026' }),
       ...fr('venue', 'Lieu'),
@@ -248,6 +248,9 @@ export const SETTINGS_FIELDS: { section: string; fields: FieldDef[] }[] = [
     fields: [
       { key: 'contactEmail', label: 'Email', type: 'email' },
       { key: 'contactPhone', label: 'Téléphone', type: 'text' },
+      { key: 'facebookUrl', label: 'Facebook (URL)', type: 'text', hint: 'https://facebook.com/…', wide: true },
+      { key: 'linkedinUrl', label: 'LinkedIn (URL)', type: 'text', hint: 'https://linkedin.com/…', wide: true },
+      { key: 'sbgazUrl', label: 'Site SBGAZ (URL)', type: 'text', hint: 'https://…', wide: true },
     ],
   },
   {

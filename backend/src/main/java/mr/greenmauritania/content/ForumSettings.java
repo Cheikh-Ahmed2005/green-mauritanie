@@ -35,6 +35,9 @@ public class ForumSettings {
 
     private String contactEmail;
     private String contactPhone;
+    private String facebookUrl;
+    private String linkedinUrl;
+    private String sbgazUrl;
 
     /** Vidéo de fond du bandeau d'accueil (MP4 ou WebM, muette, en boucle). */
     private String heroVideoUrl;

@@ -82,6 +82,9 @@ export interface ForumSettings {
   venueEn?: string;
   contactEmail?: string;
   contactPhone?: string;
+  facebookUrl?: string;
+  linkedinUrl?: string;
+  sbgazUrl?: string;
   heroVideoUrl?: string;
   heroImageUrl?: string;
   /** 0 à 80 (%) */
