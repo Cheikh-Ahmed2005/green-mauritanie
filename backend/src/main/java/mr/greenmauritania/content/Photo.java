@@ -19,6 +19,7 @@ public class Photo implements Ordered {
 
     private String captionFr;
     private String captionEn;
+    private String captionAr;
 
     private int editionYear;
 

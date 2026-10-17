@@ -13,10 +13,12 @@ import { Header } from './layout/header/header';
       <router-outlet />
     } @else {
       <app-header />
-      <main>
-        <router-outlet />
-      </main>
-      <app-footer />
+      <div class="lg:ltr:pl-64 lg:rtl:pr-64">
+        <main>
+          <router-outlet />
+        </main>
+        <app-footer />
+      </div>
     }
   `,
 })

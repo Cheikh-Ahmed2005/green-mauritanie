@@ -28,6 +28,9 @@ public class SponsorPackage implements Ordered {
     @Column(columnDefinition = "nvarchar(max)")
     private String benefitsEn;
 
+    @Column(columnDefinition = "nvarchar(max)")
+    private String benefitsAr;
+
     /** Mis en avant visuellement. */
     private boolean highlighted;
 

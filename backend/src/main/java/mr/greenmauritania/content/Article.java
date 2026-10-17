@@ -19,6 +19,7 @@ public class Article {
     @NotBlank
     private String titleFr;
     private String titleEn;
+    private String titleAr;
 
     @Column(length = 1000)
     private String summaryFr;
@@ -26,11 +27,17 @@ public class Article {
     @Column(length = 1000)
     private String summaryEn;
 
+    @Column(length = 1000)
+    private String summaryAr;
+
     @Column(columnDefinition = "nvarchar(max)")
     private String contentFr;
 
     @Column(columnDefinition = "nvarchar(max)")
     private String contentEn;
+
+    @Column(columnDefinition = "nvarchar(max)")
+    private String contentAr;
 
     private String imageUrl;
 

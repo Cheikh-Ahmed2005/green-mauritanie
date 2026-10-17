@@ -29,9 +29,11 @@ public class ForumSettings {
     /** Dates affichées, ex. « 8 – 9 décembre 2026 ». */
     private String datesFr;
     private String datesEn;
+    private String datesAr;
 
     private String venueFr;
     private String venueEn;
+    private String venueAr;
 
     private String contactEmail;
     private String contactPhone;
@@ -50,6 +52,7 @@ public class ForumSettings {
 
     private String heroTitleFr;
     private String heroTitleEn;
+    private String heroTitleAr;
 
     @Column(length = 1000)
     private String heroSubtitleFr;
@@ -57,8 +60,12 @@ public class ForumSettings {
     @Column(length = 1000)
     private String heroSubtitleEn;
 
+    @Column(length = 1000)
+    private String heroSubtitleAr;
+
     private String introTitleFr;
     private String introTitleEn;
+    private String introTitleAr;
 
     @Column(columnDefinition = "nvarchar(max)")
     private String introTextFr;
@@ -67,10 +74,16 @@ public class ForumSettings {
     private String introTextEn;
 
     @Column(columnDefinition = "nvarchar(max)")
+    private String introTextAr;
+
+    @Column(columnDefinition = "nvarchar(max)")
     private String aboutIntroFr;
 
     @Column(columnDefinition = "nvarchar(max)")
     private String aboutIntroEn;
+
+    @Column(columnDefinition = "nvarchar(max)")
+    private String aboutIntroAr;
 
     @Column(columnDefinition = "nvarchar(max)")
     private String visionFr;
@@ -79,10 +92,16 @@ public class ForumSettings {
     private String visionEn;
 
     @Column(columnDefinition = "nvarchar(max)")
+    private String visionAr;
+
+    @Column(columnDefinition = "nvarchar(max)")
     private String missionFr;
 
     @Column(columnDefinition = "nvarchar(max)")
     private String missionEn;
+
+    @Column(columnDefinition = "nvarchar(max)")
+    private String missionAr;
 
     /** Étapes de la trajectoire (page À propos), une par ligne. */
     @Column(length = 1000)
@@ -90,4 +109,7 @@ public class ForumSettings {
 
     @Column(length = 1000)
     private String journeyEn;
+
+    @Column(length = 1000)
+    private String journeyAr;
 }

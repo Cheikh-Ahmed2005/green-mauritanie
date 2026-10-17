@@ -14,5 +14,5 @@ export class Header {
   protected readonly language = inject(LanguageService);
   protected readonly menuOpen = signal(false);
   protected readonly links = navLinks();
-  protected readonly langs: Lang[] = ['fr', 'en'];
+  protected readonly langs: Lang[] = ['fr', 'en', 'ar'];
 }

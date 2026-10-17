@@ -20,6 +20,7 @@ public class Speaker implements Ordered {
     /** Fonction, ex. « Ministre de l'Énergie » / "Minister of Energy". */
     private String jobTitleFr;
     private String jobTitleEn;
+    private String jobTitleAr;
 
     private String organization;
 
@@ -28,6 +29,9 @@ public class Speaker implements Ordered {
 
     @Column(columnDefinition = "nvarchar(max)")
     private String bioEn;
+
+    @Column(columnDefinition = "nvarchar(max)")
+    private String bioAr;
 
     private String photoUrl;
 

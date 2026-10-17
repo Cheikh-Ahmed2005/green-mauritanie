@@ -31,10 +31,13 @@ public class AdminParticipationController {
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
         option.setTitleFr(changes.getTitleFr());
         option.setTitleEn(changes.getTitleEn());
+        option.setTitleAr(changes.getTitleAr());
         option.setTextFr(changes.getTextFr());
         option.setTextEn(changes.getTextEn());
+        option.setTextAr(changes.getTextAr());
         option.setCtaFr(changes.getCtaFr());
         option.setCtaEn(changes.getCtaEn());
+        option.setCtaAr(changes.getCtaAr());
         option.setAvailable(changes.isAvailable());
         return option;
     }

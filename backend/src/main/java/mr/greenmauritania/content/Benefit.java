@@ -18,12 +18,16 @@ public class Benefit implements Ordered {
     @NotBlank
     private String titleFr;
     private String titleEn;
+    private String titleAr;
 
     @Column(length = 1000)
     private String textFr;
 
     @Column(length = 1000)
     private String textEn;
+
+    @Column(length = 1000)
+    private String textAr;
 
     private int displayOrder;
 }

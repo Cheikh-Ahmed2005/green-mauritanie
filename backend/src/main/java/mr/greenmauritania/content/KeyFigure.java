@@ -21,6 +21,7 @@ public class KeyFigure implements Ordered {
     @NotBlank
     private String labelFr;
     private String labelEn;
+    private String labelAr;
 
     private int displayOrder;
 }

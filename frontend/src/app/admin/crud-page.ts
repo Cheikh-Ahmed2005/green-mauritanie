@@ -8,6 +8,7 @@ import { ENTITIES } from './fields';
 import { Toast } from './toast';
 
 type Row = Record<string, any>;
+type FormLang = 'fr' | 'en' | 'ar';
 
 /** Liste + formulaire d'édition générique, piloté par la configuration de ENTITIES. */
 @Component({
@@ -27,10 +28,25 @@ type Row = Record<string, any>;
 
     @if (editing(); as item) {
       <form #f="ngForm" (ngSubmit)="f.valid ? save(item) : null" class="mt-6 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-black/5">
-        <h2 class="text-lg font-bold text-forest">{{ item['id'] ? 'Modifier' : c.addLabel }}</h2>
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <h2 class="text-lg font-bold text-forest">{{ item['id'] ? 'Modifier' : c.addLabel }}</h2>
+          @if (hasLangFields()) {
+            <div class="flex overflow-hidden rounded-full border border-gray-200 text-xs font-bold">
+              @for (l of formLangs; track l.value) {
+                <button type="button" (click)="formLang.set(l.value)"
+                        class="px-4 py-1.5 transition"
+                        [class]="formLang() === l.value ? 'bg-forest text-white' : 'text-ink/60 hover:text-forest'">
+                  {{ l.label }}
+                </button>
+              }
+            </div>
+          }
+        </div>
         <div class="mt-5 grid gap-5 sm:grid-cols-2">
           @for (field of c.fields; track field.key) {
-            <app-field-input [field]="field" [model]="item" />
+            @if (!field.lang || field.lang === formLang()) {
+              <app-field-input [field]="field" [model]="item" />
+            }
           }
         </div>
         @if (f.submitted && f.invalid) {
@@ -122,9 +138,21 @@ export class CrudPage {
   protected readonly editing = signal<Row | null>(null);
   protected readonly saving = signal(false);
 
+  /** Langue active dans le formulaire d'édition. */
+  protected readonly formLang = signal<FormLang>('fr');
+  protected readonly formLangs: { value: FormLang; label: string }[] = [
+    { value: 'fr', label: 'FR' },
+    { value: 'en', label: 'EN' },
+    { value: 'ar', label: 'ARB' },
+  ];
+
+  /** Vrai si la config courante contient au moins un champ localisé. */
+  protected readonly hasLangFields = computed(() =>
+    this.config().fields.some((f) => f.lang != null),
+  );
+
   private readonly currentEdition = computed(() => this.site.settings()?.editionYear ?? new Date().getFullYear());
 
-  /** Éditions présentes dans la liste (+ l'édition en cours), de la plus récente à la plus ancienne. */
   protected readonly years = computed(() =>
     [...new Set([this.currentEdition(), ...this.rows().map((r) => r['editionYear'] as number)])]
       .filter(Boolean)
@@ -143,6 +171,7 @@ export class CrudPage {
       untracked(() => {
         this.editing.set(null);
         this.year.set(null);
+        this.formLang.set('fr');
         this.load(endpoint);
       });
     });
@@ -205,7 +234,6 @@ export class CrudPage {
     }
     const ordered = [...this.visibleRows()];
     moveItemInArray(ordered, event.previousIndex, event.currentIndex);
-    // Affichage immédiat, puis enregistrement du nouvel ordre.
     const others = this.rows().filter((r) => !ordered.includes(r));
     this.rows.set([...ordered, ...others]);
     this.http.put(`${this.config().endpoint}/order`, ordered.map((r) => r['id'])).subscribe({

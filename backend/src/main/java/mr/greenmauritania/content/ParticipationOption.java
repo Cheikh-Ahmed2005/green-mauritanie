@@ -28,6 +28,7 @@ public class ParticipationOption implements Ordered {
     @NotBlank
     private String titleFr;
     private String titleEn;
+    private String titleAr;
 
     @Column(length = 1000)
     private String textFr;
@@ -35,9 +36,13 @@ public class ParticipationOption implements Ordered {
     @Column(length = 1000)
     private String textEn;
 
+    @Column(length = 1000)
+    private String textAr;
+
     /** Texte du lien, ex. « S'inscrire ». */
     private String ctaFr;
     private String ctaEn;
+    private String ctaAr;
 
     /** Décoché : la carte disparaît et le formulaire refuse ce type. */
     private boolean available = true;

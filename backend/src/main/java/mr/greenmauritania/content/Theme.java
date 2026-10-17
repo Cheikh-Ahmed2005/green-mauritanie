@@ -18,12 +18,16 @@ public class Theme implements Ordered {
     @NotBlank
     private String titleFr;
     private String titleEn;
+    private String titleAr;
 
     @Column(length = 1000)
     private String textFr;
 
     @Column(length = 1000)
     private String textEn;
+
+    @Column(length = 1000)
+    private String textAr;
 
     /** Pictogramme : sun, hydrogen, water, leaf, recycle, mobility, wind, building, money, people. */
     private String icon;

@@ -5,13 +5,28 @@ import { FieldInput } from './field-input';
 import { SETTINGS_FIELDS } from './fields';
 import { Toast } from './toast';
 
+type FormLang = 'fr' | 'en' | 'ar';
+
 /** Fiche unique « Paramètres du forum » (date, lieu, textes de l'accueil et d'À propos). */
 @Component({
   selector: 'app-settings-page',
   imports: [FormsModule, FieldInput],
   template: `
-    <h1 class="text-2xl font-extrabold text-forest">Paramètres du forum</h1>
-    <p class="mt-1 text-sm text-ink/60">Ces informations alimentent l'accueil, la page À propos et le pied de page.</p>
+    <div class="flex flex-wrap items-start justify-between gap-4">
+      <div>
+        <h1 class="text-2xl font-extrabold text-forest">Paramètres du forum</h1>
+        <p class="mt-1 text-sm text-ink/60">Ces informations alimentent l'accueil, la page À propos et le pied de page.</p>
+      </div>
+      <div class="flex overflow-hidden rounded-full border border-gray-200 text-xs font-bold">
+        @for (l of formLangs; track l.value) {
+          <button type="button" (click)="formLang.set(l.value)"
+                  class="px-4 py-1.5 transition"
+                  [class]="formLang() === l.value ? 'bg-forest text-white' : 'text-ink/60 hover:text-forest'">
+            {{ l.label }}
+          </button>
+        }
+      </div>
+    </div>
 
     @if (model(); as m) {
       <form #f="ngForm" (ngSubmit)="f.valid ? save(m) : null" class="mt-6 space-y-6">
@@ -21,7 +36,9 @@ import { Toast } from './toast';
             <h2 class="text-lg font-bold text-forest">{{ section.section }}</h2>
             <div class="mt-5 grid gap-5 sm:grid-cols-2">
               @for (field of section.fields; track field.key) {
-                <app-field-input [field]="field" [model]="m" />
+                @if (!field.lang || field.lang === formLang()) {
+                  <app-field-input [field]="field" [model]="m" />
+                }
               }
             </div>
           </fieldset>
@@ -45,6 +62,13 @@ export class SettingsPage {
   protected readonly model = signal<Record<string, any> | null>(null);
   protected readonly saving = signal(false);
   private readonly toast = inject(Toast);
+
+  protected readonly formLang = signal<FormLang>('fr');
+  protected readonly formLangs: { value: FormLang; label: string }[] = [
+    { value: 'fr', label: 'FR' },
+    { value: 'en', label: 'EN' },
+    { value: 'ar', label: 'ARB' },
+  ];
 
   constructor() {
     this.http.get<Record<string, any>>('/api/admin/settings').subscribe((settings) => this.model.set(settings));

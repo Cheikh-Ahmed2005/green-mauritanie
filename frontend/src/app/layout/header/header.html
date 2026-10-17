@@ -1,20 +1,25 @@
-<header class="sticky top-0 z-40 border-b border-white/10 bg-forest-dark/95 text-white backdrop-blur">
-  <div class="container-page flex h-18 items-center justify-between gap-6">
-    <a routerLink="/" class="shrink-0" (click)="menuOpen.set(false)">
+<!-- ── Sidebar desktop (lg+) ─────────────────────────────────────── -->
+<aside class="fixed inset-y-0 z-40 hidden w-64 flex-col bg-forest-dark text-white shadow-xl lg:flex ltr:left-0 rtl:right-0">
+  <div class="flex h-full flex-col px-6 py-8">
+
+    <!-- Logo -->
+    <a routerLink="/" class="shrink-0">
       <app-logo />
     </a>
 
-    <nav class="hidden items-center gap-6 lg:flex">
+    <!-- Liens de navigation -->
+    <nav class="mt-10 flex flex-col gap-1" [attr.aria-label]="'nav.menu' | translate">
       @for (link of links(); track link.path) {
-        <a [routerLink]="link.path" routerLinkActive="!text-gold"
-           class="text-sm font-semibold tracking-wide text-white/85 uppercase hover:text-gold">
+        <a [routerLink]="link.path" routerLinkActive="!text-gold bg-white/10"
+           class="rounded-lg px-4 py-3 text-sm font-semibold uppercase tracking-wide text-white/80 hover:bg-white/10 hover:text-gold transition-colors text-start">
           {{ link.label | translate: link.params }}
         </a>
       }
     </nav>
 
-    <div class="flex items-center gap-3">
-      <div class="flex overflow-hidden rounded-full border border-white/30 text-xs font-bold">
+    <!-- Sélecteur de langue + bouton Participer (bas) -->
+    <div class="mt-auto flex flex-col gap-4">
+      <div class="flex overflow-hidden rounded-full border border-white/30 text-xs font-bold self-start">
         @for (lang of langs; track lang) {
           <button type="button" (click)="language.use(lang)"
                   class="px-3 py-1.5 uppercase transition"
@@ -24,10 +29,26 @@
           </button>
         }
       </div>
-      <a routerLink="/participer" class="btn-gold hidden !px-5 !py-2.5 sm:inline-flex">
+      <a routerLink="/participer" class="btn-gold text-center">
         {{ 'nav.participer' | translate }}
       </a>
-      <button type="button" class="rounded-lg p-2 hover:bg-white/10 lg:hidden"
+    </div>
+  </div>
+</aside>
+
+<!-- ── Top bar mobile (< lg) ─────────────────────────────────────── -->
+<header class="sticky top-0 z-40 border-b border-white/10 bg-forest-dark/95 text-white backdrop-blur lg:hidden">
+  <div class="container-page flex h-16 items-center justify-between gap-4">
+
+    <a routerLink="/" class="shrink-0" (click)="menuOpen.set(false)">
+      <app-logo />
+    </a>
+
+    <div class="flex items-center gap-3">
+      <a routerLink="/participer" class="btn-gold hidden !px-4 !py-2 sm:inline-flex text-sm">
+        {{ 'nav.participer' | translate }}
+      </a>
+      <button type="button" class="rounded-lg p-2 hover:bg-white/10"
               (click)="menuOpen.set(!menuOpen())" [attr.aria-expanded]="menuOpen()"
               [attr.aria-label]="'nav.menu' | translate">
         <svg class="size-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -40,20 +61,53 @@
       </button>
     </div>
   </div>
-
-  @if (menuOpen()) {
-    <nav class="border-t border-white/10 lg:hidden">
-      <div class="container-page flex flex-col py-3">
-        @for (link of links(); track link.path) {
-          <a [routerLink]="link.path" (click)="menuOpen.set(false)"
-             class="py-3 text-sm font-semibold uppercase text-white/90 hover:text-gold">
-            {{ link.label | translate: link.params }}
-          </a>
-        }
-        <a routerLink="/participer" (click)="menuOpen.set(false)" class="btn-gold mt-3 sm:hidden">
-          {{ 'nav.participer' | translate }}
-        </a>
-      </div>
-    </nav>
-  }
 </header>
+
+@if (menuOpen()) {
+  <!-- Backdrop -->
+  <div class="fixed inset-0 z-50 bg-black/60 lg:hidden"
+       (click)="menuOpen.set(false)"></div>
+
+  <!-- Slide-out mobile -->
+  <nav class="fixed top-0 z-[51] h-screen w-72 bg-forest-dark text-white shadow-2xl lg:hidden ltr:right-0 rtl:left-0"
+       [attr.aria-label]="'nav.menu' | translate">
+    <div class="flex h-full flex-col px-6 py-5">
+
+      <div class="mb-8 flex items-center justify-between">
+        <a routerLink="/" (click)="menuOpen.set(false)">
+          <app-logo />
+        </a>
+        <button type="button" class="rounded-lg p-2 hover:bg-white/10"
+                (click)="menuOpen.set(false)">
+          <svg class="size-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </div>
+
+      @for (link of links(); track link.path) {
+        <a [routerLink]="link.path" (click)="menuOpen.set(false)"
+           routerLinkActive="!text-gold"
+           class="border-b border-white/10 py-4 text-sm font-semibold uppercase text-white/90 hover:text-gold text-start">
+          {{ link.label | translate: link.params }}
+        </a>
+      }
+
+      <div class="mt-6 flex overflow-hidden rounded-full border border-white/30 text-xs font-bold self-start">
+        @for (lang of langs; track lang) {
+          <button type="button" (click)="language.use(lang)"
+                  class="px-3 py-1.5 uppercase transition"
+                  [class]="language.current() === lang ? 'bg-white text-forest' : 'text-white/80 hover:text-white'"
+                  [attr.aria-pressed]="language.current() === lang">
+            {{ lang }}
+          </button>
+        }
+      </div>
+
+      <a routerLink="/participer" (click)="menuOpen.set(false)"
+         class="btn-gold mt-auto text-center">
+        {{ 'nav.participer' | translate }}
+      </a>
+    </div>
+  </nav>
+}

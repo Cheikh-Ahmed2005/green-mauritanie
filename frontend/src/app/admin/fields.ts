@@ -10,6 +10,8 @@ export interface FieldDef {
   wide?: boolean;
   options?: { value: string; label: string }[];
   hint?: string;
+  /** Langue du champ. Absent = champ neutre (toujours affiché). */
+  lang?: 'fr' | 'en' | 'ar';
 }
 
 /** Une rubrique gérée par la page CRUD générique. */
@@ -34,10 +36,11 @@ export interface EntityConfig {
   canDelete?: boolean;
 }
 
-/** Paire de champs FR / EN (l'anglais est facultatif : le français s'affiche à défaut). */
+/** Triplet de champs FR / EN / AR (l'anglais et l'arabe sont facultatifs : le français s'affiche à défaut). */
 const fr = (key: string, label: string, type: FieldDef['type'] = 'text', extra: Partial<FieldDef> = {}): FieldDef[] => [
-  { key: key + 'Fr', label: label + ' (FR)', type, ...extra },
-  { key: key + 'En', label: label + ' (EN)', type, ...extra, required: false, hint: undefined },
+  { key: key + 'Fr', label: label, type, ...extra, lang: 'fr' },
+  { key: key + 'En', label: label, type, ...extra, required: false, hint: undefined, lang: 'en' },
+  { key: key + 'Ar', label: label, type, ...extra, required: false, hint: undefined, lang: 'ar' },
 ];
 
 const PARTNER_TYPES: Record<string, string> = {
