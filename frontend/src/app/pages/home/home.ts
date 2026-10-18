@@ -9,11 +9,12 @@ import { LanguageService } from '../../core/language.service';
 import { LocPipe } from '../../core/loc.pipe';
 import { SiteService } from '../../core/site.service';
 import { ArticleCard } from '../../shared/article-card';
+import { CountUp } from '../../shared/count-up';
 import { Countdown } from './countdown';
 
 @Component({
   selector: 'app-home',
-  imports: [RouterLink, TranslatePipe, LocPipe, Countdown, ArticleCard],
+  imports: [RouterLink, TranslatePipe, LocPipe, Countdown, ArticleCard, CountUp],
   templateUrl: './home.html',
 })
 export class Home {

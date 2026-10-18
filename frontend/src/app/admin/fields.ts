@@ -90,6 +90,7 @@ export const ENTITIES: Record<string, EntityConfig> = {
         type: 'select',
         options: Object.entries(THEME_ICONS).map(([value, icon]) => ({ value, label: icon.label })),
       },
+      { key: 'imageUrl', label: 'Photo illustrative (optionnelle)', type: 'image', wide: true },
     ],
     defaults: () => ({ icon: 'leaf' }),
   },

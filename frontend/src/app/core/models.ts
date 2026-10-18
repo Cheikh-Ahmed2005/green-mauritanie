@@ -122,6 +122,7 @@ export interface Theme {
   textFr?: string;
   textEn?: string;
   icon?: string;
+  imageUrl?: string;
 }
 
 export interface Benefit {

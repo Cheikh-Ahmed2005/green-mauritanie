@@ -32,5 +32,8 @@ public class Theme implements Ordered {
     /** Pictogramme : sun, hydrogen, water, leaf, recycle, mobility, wind, building, money, people. */
     private String icon;
 
+    /** URL de la photo illustrant la thématique (optionnelle). */
+    private String imageUrl;
+
     private int displayOrder;
 }

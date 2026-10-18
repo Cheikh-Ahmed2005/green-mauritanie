@@ -20,7 +20,7 @@
 
   <div class="container-page relative w-full py-20 [text-shadow:0_2px_16px_rgb(0_0_0/0.55)]">
     <p class="section-eyebrow !text-gold">{{ 'hero.eyebrow' | translate: { year: settings()?.editionYear } }}</p>
-    <h1 class="mt-4 max-w-4xl text-4xl leading-tight font-extrabold sm:text-5xl lg:text-7xl">{{ settings() | loc: 'heroTitle' }}</h1>
+    <h1 class="mt-4 whitespace-nowrap text-4xl leading-tight font-extrabold sm:text-5xl lg:text-7xl">{{ settings() | loc: 'heroTitle' }}</h1>
     <p class="mt-8 flex flex-wrap items-center gap-x-8 gap-y-2 text-lg font-semibold">
       <span class="flex items-center gap-2">
         <svg class="size-5 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M3 10h18M8 3v4m8-4v4" /></svg>
@@ -56,11 +56,18 @@
 <!-- 2. Chiffres clés -->
 @if (figures().length) {
   <section class="border-t border-white/10 bg-forest-dark text-white">
-    <div class="container-page grid grid-cols-2 gap-y-8 py-12 md:grid-cols-4">
-      @for (figure of figures(); track figure.id) {
-        <div class="text-center">
-          <div class="text-4xl font-extrabold text-gold sm:text-5xl">{{ figure.figure }}</div>
-          <div class="mt-2 text-sm font-semibold tracking-widest text-white/70 uppercase">{{ figure | loc: 'label' }}</div>
+    <div class="container-page grid grid-cols-2 gap-y-10 py-16 md:grid-cols-4">
+      @for (figure of figures(); track figure.id; let i = $index) {
+        <div class="animate-fade-in-up flex flex-col items-center gap-2 px-4 text-center"
+             [style.animation-delay]="i * 120 + 'ms'">
+          <div class="relative">
+            <div class="absolute -inset-3 rounded-full bg-gold/10 blur-md"></div>
+            <div class="relative text-5xl font-extrabold tabular-nums text-gold sm:text-6xl">
+              <app-count-up [value]="figure.figure" />
+            </div>
+          </div>
+          <div class="h-px w-10 rounded-full bg-gold/40"></div>
+          <div class="text-xs font-bold tracking-[0.25em] text-white/60 uppercase">{{ figure | loc: 'label' }}</div>
         </div>
       }
     </div>
@@ -73,7 +80,7 @@
     <div class="grid gap-10 lg:grid-cols-2 lg:items-end">
       <div>
         <p class="section-eyebrow">{{ 'intro.eyebrow' | translate }}</p>
-        <h2 class="section-title">{{ settings() | loc: 'introTitle' }}</h2>
+        <h2 class="section-title !text-leaf">{{ settings() | loc: 'introTitle' }}</h2>
       </div>
       <div>
         <p class="text-lg leading-relaxed whitespace-pre-line text-ink/80">{{ settings() | loc: 'introText' }}</p>
@@ -84,17 +91,41 @@
     </div>
 
     <p class="section-eyebrow mt-20">{{ 'sectors.eyebrow' | translate }}</p>
-    <h2 class="section-title">{{ 'sectors.title' | translate }}</h2>
+    <h2 class="section-title !text-leaf">{{ 'sectors.title' | translate }}</h2>
     <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
       @for (theme of themes(); track theme.id) {
-        <article class="group rounded-2xl bg-white p-7 shadow-sm ring-1 ring-black/5 transition hover:-translate-y-1 hover:shadow-lg">
-          <div class="flex size-14 items-center justify-center rounded-xl bg-forest text-gold transition group-hover:bg-leaf group-hover:text-white">
-            <svg class="size-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
-              <path [attr.d]="iconPath(theme.icon)" />
-            </svg>
-          </div>
-          <h3 class="mt-5 text-xl font-bold text-forest">{{ theme | loc: 'title' }}</h3>
-          <p class="mt-2 text-ink/70">{{ theme | loc: 'text' }}</p>
+        <article class="group overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-black/5 transition hover:-translate-y-1 hover:shadow-xl">
+
+          <!-- Photo si disponible -->
+          @if (theme.imageUrl) {
+            <div class="relative h-44 overflow-hidden">
+              <img [src]="theme.imageUrl" [alt]="theme | loc: 'title'"
+                   class="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+              <div class="absolute inset-0 bg-gradient-to-t from-forest/60 to-transparent"></div>
+              <!-- Icône en overlay -->
+              <div class="absolute bottom-3 ltr:left-4 rtl:right-4 flex size-10 items-center justify-center rounded-lg bg-gold text-forest-dark shadow">
+                <svg class="size-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                  <path [attr.d]="iconPath(theme.icon)" />
+                </svg>
+              </div>
+            </div>
+            <div class="p-6">
+              <h3 class="text-xl font-bold text-forest">{{ theme | loc: 'title' }}</h3>
+              <p class="mt-2 text-ink/70">{{ theme | loc: 'text' }}</p>
+            </div>
+          } @else {
+            <!-- Pas de photo : affichage icône classique -->
+            <div class="p-7">
+              <div class="flex size-14 items-center justify-center rounded-xl bg-forest text-gold transition group-hover:bg-leaf group-hover:text-white">
+                <svg class="size-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                  <path [attr.d]="iconPath(theme.icon)" />
+                </svg>
+              </div>
+              <h3 class="mt-5 text-xl font-bold text-forest">{{ theme | loc: 'title' }}</h3>
+              <p class="mt-2 text-ink/70">{{ theme | loc: 'text' }}</p>
+            </div>
+          }
+
         </article>
       }
     </div>
@@ -106,27 +137,32 @@
   <div class="container-page">
     <div class="flex flex-wrap items-end justify-between gap-4">
       <div>
-        <p class="section-eyebrow">{{ 'speakers.eyebrow' | translate }}</p>
-        <h2 class="section-title">{{ 'speakers.title' | translate }} {{ settings()?.editionYear }}</h2>
+        <p class="animate-fade-in-up section-eyebrow">{{ 'speakers.eyebrow' | translate }}</p>
+        <h2 class="animate-fade-in-up section-title !text-leaf" style="animation-delay:120ms">{{ 'speakers.title' | translate }} {{ settings()?.editionYear }}</h2>
       </div>
-      <a routerLink="/programme" class="font-bold text-leaf hover:text-forest">{{ 'speakers.cta' | translate }} →</a>
+      <a routerLink="/programme" class="animate-fade-in-up font-bold text-leaf hover:text-forest" style="animation-delay:220ms">{{ 'speakers.cta' | translate }} →</a>
     </div>
 
     <div class="mt-10 grid grid-cols-2 gap-6 md:grid-cols-4">
-      @for (speaker of speakers(); track speaker.id) {
-        <article>
-          <div class="aspect-square overflow-hidden rounded-2xl bg-sand">
+      @for (speaker of speakers(); track speaker.id; let i = $index) {
+        <article class="animate-fade-in-up group" [style.animation-delay]="i * 80 + 'ms'">
+          <div class="relative aspect-square overflow-hidden rounded-2xl bg-sand shadow-sm ring-1 ring-black/5
+                      transition duration-300 group-hover:shadow-xl group-hover:ring-leaf/30">
             @if (speaker.photoUrl) {
-              <img [src]="speaker.photoUrl" [alt]="speaker.fullName" class="size-full object-cover" loading="lazy" />
+              <img [src]="speaker.photoUrl" [alt]="speaker.fullName"
+                   class="size-full object-cover transition duration-500 group-hover:scale-105" loading="lazy" />
             }
+            <!-- Overlay dégradé au hover -->
+            <div class="absolute inset-0 bg-gradient-to-t from-forest/60 via-transparent to-transparent
+                        opacity-0 transition duration-300 group-hover:opacity-100"></div>
           </div>
-          <h3 class="mt-4 font-bold text-forest">{{ speaker.fullName }}</h3>
+          <h3 class="mt-4 font-bold text-forest transition duration-200 group-hover:text-leaf">{{ speaker.fullName }}</h3>
           <p class="text-sm text-ink/70">{{ speaker | loc: 'jobTitle' }}</p>
           <p class="text-sm font-semibold text-leaf">{{ speaker.organization }}</p>
         </article>
       } @empty {
-        @for (n of speakerPlaceholders; track n) {
-          <article>
+        @for (n of speakerPlaceholders; track n; let i = $index) {
+          <article class="animate-fade-in-up" [style.animation-delay]="i * 80 + 'ms'">
             <div class="flex aspect-square items-center justify-center rounded-2xl bg-sand ring-1 ring-black/5">
               <svg class="size-16 text-forest/20" fill="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" /><path d="M4 21a8 8 0 0 1 16 0Z" /></svg>
             </div>
@@ -139,26 +175,90 @@
 </section>
 
 <!-- 5. Partenaires -->
-<section class="border-y border-black/5 bg-white py-16">
-  <div class="container-page text-center">
-    <p class="section-eyebrow">{{ 'partners.eyebrow' | translate }}</p>
-    <h2 class="section-title">{{ 'partners.title' | translate }}</h2>
-    @if (partners()?.length) {
-      <div class="mt-10 flex flex-wrap items-center justify-center gap-x-12 gap-y-8">
-        @for (partner of partners(); track partner.id) {
-          <a [href]="partner.website || null" target="_blank" rel="noopener" class="grayscale transition hover:grayscale-0">
-            @if (partner.logoUrl) {
-              <img [src]="partner.logoUrl" [alt]="partner.name" class="h-14 w-auto object-contain" loading="lazy" />
-            } @else {
-              <span class="text-lg font-bold text-forest">{{ partner.name }}</span>
-            }
-          </a>
-        }
-      </div>
-    } @else {
-      <p class="mt-6 text-ink/60">{{ 'partners.empty' | translate }}</p>
-    }
+<section class="relative overflow-hidden bg-forest-dark py-20">
+  <!-- Blobs décoratifs d'arrière-plan -->
+  <div class="pointer-events-none absolute -top-32 -right-32 size-[28rem] rounded-full bg-leaf/10 blur-3xl" aria-hidden="true"></div>
+  <div class="pointer-events-none absolute -bottom-32 -left-32 size-[28rem] rounded-full bg-gold/8 blur-3xl" aria-hidden="true"></div>
+
+  <!-- En-tête centré -->
+  <div class="container-page relative text-center">
+
+    <!-- Icône avec halo pulsant -->
+    <div class="animate-fade-in-up mx-auto mb-5 flex size-14 items-center justify-center rounded-full bg-gold/15 ring-1 ring-gold/30 animate-soft-pulse">
+      <svg class="size-7 text-gold" fill="none" stroke="currentColor" stroke-width="1.8"
+           stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+        <path d="m11 17 2 2a1 1 0 1 0 3-3"/>
+        <path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/>
+        <path d="m21 3 1 11h-1"/>
+        <path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/>
+        <path d="M3 4h8"/>
+      </svg>
+    </div>
+
+    <p class="animate-fade-in-up section-eyebrow !text-gold" style="animation-delay:120ms">
+      {{ 'partners.eyebrow' | translate }}
+    </p>
+    <h2 class="animate-fade-in-up section-title !text-white" style="animation-delay:250ms">
+      {{ 'partners.title' | translate }}
+    </h2>
+
+    <!-- Ligne dorée qui s'étire sous le titre -->
+    <div class="animate-expand-width mx-auto mt-4 h-px bg-gradient-to-r from-transparent via-gold/70 to-transparent"
+         style="animation-delay:420ms"></div>
+
   </div>
+
+  @if (partners()?.length) {
+    <!-- Cadre décoratif avec coins en or -->
+    <div class="container-page relative mt-10">
+      <div class="relative rounded-3xl border border-white/10 bg-white/5 px-8 py-10 backdrop-blur-sm">
+        <!-- Coins lumineux -->
+        <span class="pointer-events-none absolute top-0 left-0 block size-10 rounded-tl-3xl border-t-2 border-l-2 border-gold/60 -translate-x-px -translate-y-px" aria-hidden="true"></span>
+        <span class="pointer-events-none absolute top-0 right-0 block size-10 rounded-tr-3xl border-t-2 border-r-2 border-gold/60 translate-x-px -translate-y-px" aria-hidden="true"></span>
+        <span class="pointer-events-none absolute bottom-0 left-0 block size-10 rounded-bl-3xl border-b-2 border-l-2 border-gold/60 -translate-x-px translate-y-px" aria-hidden="true"></span>
+        <span class="pointer-events-none absolute bottom-0 right-0 block size-10 rounded-br-3xl border-b-2 border-r-2 border-gold/60 translate-x-px translate-y-px" aria-hidden="true"></span>
+
+        <!-- Bande défilante avec fondu sur les bords -->
+        <div dir="ltr" class="overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]">
+          <div class="flex animate-marquee gap-5">
+            <!-- Originaux -->
+            @for (partner of partners(); track partner.id) {
+              <a [href]="partner.website || null" [attr.target]="partner.website ? '_blank' : null" rel="noopener"
+                 class="group flex h-28 w-44 shrink-0 flex-col items-center justify-center gap-2 rounded-2xl bg-white p-5
+                        ring-1 ring-black/8 shadow-sm
+                        transition duration-300 hover:-translate-y-1 hover:ring-gold/50 hover:shadow-xl hover:shadow-black/20">
+                @if (partner.logoUrl) {
+                  <img [src]="partner.logoUrl" [alt]="partner.name"
+                       class="max-h-12 w-auto max-w-full object-contain transition duration-300 group-hover:scale-105"
+                       loading="lazy" />
+                } @else {
+                  <span class="text-center text-sm font-bold text-white transition duration-300 group-hover:text-forest">{{ partner.name }}</span>
+                }
+              </a>
+            }
+            <!-- Duplicata pour boucle sans couture (aria-hidden) -->
+            @for (partner of partners(); track 'dup-' + partner.id) {
+              <a [href]="partner.website || null" [attr.target]="partner.website ? '_blank' : null" rel="noopener"
+                 aria-hidden="true" tabindex="-1"
+                 class="group flex h-28 w-44 shrink-0 flex-col items-center justify-center gap-2 rounded-2xl bg-white p-5
+                        ring-1 ring-black/8 shadow-sm
+                        transition duration-300 hover:-translate-y-1 hover:ring-gold/50 hover:shadow-xl hover:shadow-black/20">
+                @if (partner.logoUrl) {
+                  <img [src]="partner.logoUrl" [alt]=""
+                       class="max-h-12 w-auto max-w-full object-contain transition duration-300 group-hover:scale-105"
+                       loading="lazy" />
+                } @else {
+                  <span class="text-center text-sm font-bold text-white transition duration-300 group-hover:text-forest" aria-hidden="true">{{ partner.name }}</span>
+                }
+              </a>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  } @else {
+    <p class="mt-6 text-center text-white/50">{{ 'partners.empty' | translate }}</p>
+  }
 </section>
 
 <!-- 6. Pourquoi participer -->
@@ -186,7 +286,7 @@
   <div class="container-page">
     <div class="text-center">
       <p class="section-eyebrow">{{ 'participate.eyebrow' | translate }}</p>
-      <h2 class="section-title">{{ 'participate.title' | translate }}</h2>
+      <h2 class="section-title !text-leaf">{{ 'participate.title' | translate }}</h2>
     </div>
     <div class="mt-12 grid gap-5 sm:grid-cols-2" [class]="optionColumns[options().length]">
       @for (option of options(); track option.id; let first = $first) {
@@ -210,14 +310,15 @@
   <div class="container-page">
     <div class="flex flex-wrap items-end justify-between gap-4">
       <div>
-        <p class="section-eyebrow">{{ 'news.eyebrow' | translate }}</p>
-        <h2 class="section-title">{{ 'news.title' | translate }}</h2>
+        <p class="animate-fade-in-up section-eyebrow">{{ 'news.eyebrow' | translate }}</p>
+        <h2 class="animate-fade-in-up section-title !text-leaf" style="animation-delay:120ms">{{ 'news.title' | translate }}</h2>
       </div>
-      <a routerLink="/medias" class="font-bold text-leaf hover:text-forest">{{ 'news.all' | translate }} →</a>
+      <a routerLink="/medias" class="animate-fade-in-up font-bold text-leaf hover:text-forest" style="animation-delay:220ms">{{ 'news.all' | translate }} →</a>
     </div>
     <div class="mt-10 grid gap-8 md:grid-cols-3">
-      @for (article of articles(); track article.id) {
-        <app-article-card [article]="article" />
+      @for (article of articles(); track article.id; let i = $index) {
+        <app-article-card class="animate-fade-in-up block" [article]="article"
+                          [style.animation-delay]="i * 100 + 'ms'" />
       } @empty {
         <p class="text-ink/60 md:col-span-3">{{ 'news.empty' | translate }}</p>
       }

@@ -26,22 +26,23 @@ function tierColor(tier: string): string {
       <!-- En-tête de groupe -->
       <div class="mt-16 first:mt-0">
         <div class="flex items-center gap-4">
-          <div class="h-px flex-1 bg-black/10"></div>
-          <h3 class="px-3 text-xs font-extrabold tracking-[0.25em] text-ink/40 uppercase">
+          <div class="h-px flex-1 bg-leaf/20"></div>
+          <h3 class="px-4 text-base font-extrabold tracking-widest text-leaf uppercase">
             {{ 'partnerTypes.' + group.type | translate }}
           </h3>
-          <div class="h-px flex-1 bg-black/10"></div>
+          <div class="h-px flex-1 bg-leaf/20"></div>
         </div>
 
-        <!-- Institutionnels : grandes cartes sur 4 colonnes max -->
+        <!-- Institutionnels : grandes cartes centrées -->
         @if (group.type === 'INSTITUTIONAL') {
-          <div class="mt-8 grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-4">
-            @for (partner of group.partners; track partner.id) {
+          <div class="mt-8 flex flex-wrap justify-center gap-5">
+            @for (partner of group.partners; track partner.id; let i = $index) {
               <a [href]="partner.website || null" [attr.target]="partner.website ? '_blank' : null" rel="noopener"
-                 class="group relative flex h-36 flex-col items-center justify-center gap-3 overflow-hidden rounded-2xl bg-white p-5 shadow-sm ring-1 ring-black/8 transition duration-200 hover:-translate-y-1 hover:shadow-lg hover:ring-leaf/40">
+                 class="animate-fade-in-up group relative flex h-36 w-44 shrink-0 flex-col items-center justify-center gap-3 overflow-hidden rounded-2xl bg-white p-5 shadow-sm ring-1 ring-black/8 transition duration-200 hover:-translate-y-1 hover:shadow-lg hover:ring-leaf/40"
+                 [style.animation-delay]="i * 70 + 'ms'">
                 @if (partner.logoUrl) {
                   <img [src]="partner.logoUrl" [alt]="partner.name"
-                       class="max-h-16 w-auto max-w-full object-contain grayscale transition duration-300 group-hover:grayscale-0"
+                       class="max-h-16 w-auto max-w-full object-contain transition duration-300 group-hover:scale-105"
                        loading="lazy" />
                 } @else {
                   <span class="text-center text-base font-extrabold text-forest">{{ partner.name }}</span>
@@ -56,12 +57,13 @@ function tierColor(tier: string): string {
           </div>
         }
 
-        <!-- Sponsors : cartes moyennes avec badge de niveau -->
+        <!-- Sponsors : cartes moyennes centrées -->
         @if (group.type === 'SPONSOR') {
-          <div class="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
-            @for (partner of group.partners; track partner.id) {
+          <div class="mt-8 flex flex-wrap justify-center gap-4">
+            @for (partner of group.partners; track partner.id; let i = $index) {
               <a [href]="partner.website || null" [attr.target]="partner.website ? '_blank' : null" rel="noopener"
-                 class="group relative flex h-32 flex-col items-center justify-center gap-2 overflow-hidden rounded-xl bg-white p-4 shadow-sm ring-1 ring-black/8 transition duration-200 hover:-translate-y-1 hover:shadow-md hover:ring-gold/50">
+                 class="animate-fade-in-up group relative flex h-32 w-40 shrink-0 flex-col items-center justify-center gap-2 overflow-hidden rounded-xl bg-white p-4 shadow-sm ring-1 ring-black/8 transition duration-200 hover:-translate-y-1 hover:shadow-md hover:ring-gold/50"
+                 [style.animation-delay]="i * 70 + 'ms'">
                 @if (partner.tier) {
                   <span class="absolute top-2 right-2 rounded-full px-2 py-0.5 text-[9px] font-extrabold tracking-widest uppercase ring-1 {{ tierColor(partner.tier) }}">
                     {{ partner.tier }}
@@ -69,7 +71,7 @@ function tierColor(tier: string): string {
                 }
                 @if (partner.logoUrl) {
                   <img [src]="partner.logoUrl" [alt]="partner.name"
-                       class="max-h-14 w-auto max-w-full object-contain grayscale transition duration-300 group-hover:grayscale-0"
+                       class="max-h-14 w-auto max-w-full object-contain transition duration-300 group-hover:scale-105"
                        loading="lazy" />
                 } @else {
                   <span class="text-center text-sm font-bold text-forest">{{ partner.name }}</span>
@@ -79,15 +81,16 @@ function tierColor(tier: string): string {
           </div>
         }
 
-        <!-- Partenaires & Médias : petites cartes compactes -->
+        <!-- Partenaires & Médias : petites cartes centrées -->
         @if (group.type === 'PARTNER' || group.type === 'MEDIA') {
-          <div class="mt-8 grid grid-cols-3 gap-3 sm:grid-cols-4 lg:grid-cols-6">
-            @for (partner of group.partners; track partner.id) {
+          <div class="mt-8 flex flex-wrap justify-center gap-3">
+            @for (partner of group.partners; track partner.id; let i = $index) {
               <a [href]="partner.website || null" [attr.target]="partner.website ? '_blank' : null" rel="noopener"
-                 class="group flex h-24 flex-col items-center justify-center gap-1.5 rounded-xl bg-white p-3 shadow-sm ring-1 ring-black/8 transition duration-200 hover:-translate-y-0.5 hover:shadow-md hover:ring-leaf/30">
+                 class="animate-fade-in-up group flex h-24 w-32 shrink-0 flex-col items-center justify-center gap-1.5 rounded-xl bg-white p-3 shadow-sm ring-1 ring-black/8 transition duration-200 hover:-translate-y-0.5 hover:shadow-md hover:ring-leaf/30"
+                 [style.animation-delay]="i * 50 + 'ms'">
                 @if (partner.logoUrl) {
                   <img [src]="partner.logoUrl" [alt]="partner.name"
-                       class="max-h-10 w-auto max-w-full object-contain grayscale transition duration-300 group-hover:grayscale-0"
+                       class="max-h-10 w-auto max-w-full object-contain transition duration-300 group-hover:scale-105"
                        loading="lazy" />
                 } @else {
                   <span class="text-center text-xs font-bold text-forest leading-tight">{{ partner.name }}</span>

@@ -1,19 +1,34 @@
 import { Component } from '@angular/core';
 
-/** Logo provisoire (à remplacer par le logo officiel dans public/). */
+/**
+ * ─── POUR UTILISER VOTRE PROPRE LOGO ───────────────────────────────────────
+ * 1. Copiez votre fichier image dans :  frontend/public/logo.png  (ou .svg / .webp)
+ * 2. Remplacez tout le contenu du <template> par :
+ *
+ *   <img src="/logo.png" alt="Green Mauritania" class="h-12 w-auto object-contain" />
+ *
+ * C'est tout ! L'image apparaîtra dans la sidebar et sur mobile.
+ * ────────────────────────────────────────────────────────────────────────────
+ */
 @Component({
   selector: 'app-logo',
   template: `
-    <span class="flex items-center gap-2.5">
-      <svg viewBox="0 0 40 40" class="size-9" aria-hidden="true">
-        <circle cx="20" cy="20" r="19" fill="#00a86b" />
-        <path d="M11 27c0-9 6-15 18-16-1 11-7 17-16 17" fill="#e8b04a" />
-        <path d="M13 26c3-4 7-7 11-9" stroke="#0b4d3b" stroke-width="1.8" fill="none" stroke-linecap="round" />
-      </svg>
+    <span class="flex items-center gap-3">
+
+      <!-- Image logo (remplacez /logo.png par votre fichier dans public/) -->
+      <img src="/logo.png" alt="" class="h-12 w-12 shrink-0 rounded-full object-cover ring-2 ring-gold/60"
+           onerror="this.style.display='none'" />
+
+      <!-- Texte -->
       <span class="leading-none">
-        <span class="block text-lg font-extrabold tracking-tight">Green Mauritania</span>
-        <span class="block text-[10px] font-semibold tracking-[0.25em] text-gold uppercase">Forum · Platform</span>
+        <span class="block text-xl font-extrabold tracking-tight">
+          <span class="text-white">Green </span><span class="text-gold">Mauritania</span>
+        </span>
+        <span class="block mt-0.5 text-[9px] font-semibold tracking-[0.3em] text-white/50 uppercase">
+          Forum &amp; Plateforme
+        </span>
       </span>
+
     </span>
   `,
 })
