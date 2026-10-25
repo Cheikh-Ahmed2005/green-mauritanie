@@ -7,11 +7,11 @@ import { Component, input } from '@angular/core';
     <section class="bg-forest py-14 text-white sm:py-16">
       <div class="container-page">
         @if (eyebrow()) {
-          <p class="section-eyebrow !text-gold">{{ eyebrow() }}</p>
+          <p class="animate-fade-in-up section-eyebrow !text-gold">{{ eyebrow() }}</p>
         }
-        <h1 class="mt-2 text-3xl font-extrabold sm:text-4xl">{{ title() }}</h1>
+        <h1 class="animate-fade-in-up mt-2 text-3xl font-extrabold sm:text-4xl" style="animation-delay:120ms">{{ title() }}</h1>
         @if (subtitle()) {
-          <p class="mt-4 max-w-3xl text-lg whitespace-pre-line text-white/80">{{ subtitle() }}</p>
+          <p class="animate-fade-in-up mt-4 max-w-3xl text-lg whitespace-pre-line text-white/80" style="animation-delay:240ms">{{ subtitle() }}</p>
         }
         <ng-content />
       </div>

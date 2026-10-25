@@ -19,8 +19,8 @@ export class LocPipe implements PipeTransform {
     const en = values[field + 'En'] as string | undefined;
     const ar = values[field + 'Ar'] as string | undefined;
     const lang = this.language.current();
-    if (lang === 'ar' && ar) return ar;
-    if (lang === 'en' && en) return en;
+    if (lang === 'ar' && ar?.trim()) return ar;
+    if (lang === 'en' && en?.trim()) return en;
     return fr ?? '';
   }
 }

@@ -29,7 +29,6 @@ import { navLinks } from '../nav-links';
             @for (link of links(); track link.path) {
               <li><a [routerLink]="link.path" class="hover:text-gold">{{ link.label | translate: link.params }}</a></li>
             }
-            <li><a routerLink="/admin" class="text-white/40 hover:text-gold">{{ 'footer.admin' | translate }}</a></li>
           </ul>
         </div>
         <div>

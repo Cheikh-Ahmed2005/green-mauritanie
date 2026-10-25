@@ -5,9 +5,11 @@ export interface Speaker {
   fullName: string;
   jobTitleFr?: string;
   jobTitleEn?: string;
+  jobTitleAr?: string;
   organization?: string;
   bioFr?: string;
   bioEn?: string;
+  bioAr?: string;
   photoUrl?: string;
   country?: string;
   editionYear: number;
@@ -32,10 +34,13 @@ export interface Article {
   id: number;
   titleFr: string;
   titleEn?: string;
+  titleAr?: string;
   summaryFr?: string;
   summaryEn?: string;
+  summaryAr?: string;
   contentFr?: string;
   contentEn?: string;
+  contentAr?: string;
   imageUrl?: string;
   category?: string;
   publishedAt?: string;
@@ -47,6 +52,7 @@ export interface Photo {
   url: string;
   captionFr?: string;
   captionEn?: string;
+  captionAr?: string;
   editionYear: number;
 }
 
@@ -78,8 +84,10 @@ export interface ForumSettings {
   startDate?: string;
   datesFr?: string;
   datesEn?: string;
+  datesAr?: string;
   venueFr?: string;
   venueEn?: string;
+  venueAr?: string;
   contactEmail?: string;
   contactPhone?: string;
   facebookUrl?: string;
@@ -91,21 +99,29 @@ export interface ForumSettings {
   heroOverlay?: number;
   heroTitleFr?: string;
   heroTitleEn?: string;
+  heroTitleAr?: string;
   heroSubtitleFr?: string;
   heroSubtitleEn?: string;
+  heroSubtitleAr?: string;
   introTitleFr?: string;
   introTitleEn?: string;
+  introTitleAr?: string;
   introTextFr?: string;
   introTextEn?: string;
+  introTextAr?: string;
   aboutIntroFr?: string;
   aboutIntroEn?: string;
+  aboutIntroAr?: string;
   visionFr?: string;
   visionEn?: string;
+  visionAr?: string;
   missionFr?: string;
   missionEn?: string;
+  missionAr?: string;
   /** Une étape par ligne. */
   journeyFr?: string;
   journeyEn?: string;
+  journeyAr?: string;
 }
 
 export interface KeyFigure {
@@ -113,14 +129,17 @@ export interface KeyFigure {
   figure: string;
   labelFr: string;
   labelEn?: string;
+  labelAr?: string;
 }
 
 export interface Theme {
   id: number;
   titleFr: string;
   titleEn?: string;
+  titleAr?: string;
   textFr?: string;
   textEn?: string;
+  textAr?: string;
   icon?: string;
   imageUrl?: string;
 }
@@ -129,8 +148,10 @@ export interface Benefit {
   id: number;
   titleFr: string;
   titleEn?: string;
+  titleAr?: string;
   textFr?: string;
   textEn?: string;
+  textAr?: string;
 }
 
 export interface ParticipationOption {
@@ -138,10 +159,13 @@ export interface ParticipationOption {
   type: RegistrationType;
   titleFr: string;
   titleEn?: string;
+  titleAr?: string;
   textFr?: string;
   textEn?: string;
+  textAr?: string;
   ctaFr?: string;
   ctaEn?: string;
+  ctaAr?: string;
 }
 
 export interface SponsorPackage {
@@ -151,6 +175,7 @@ export interface SponsorPackage {
   /** Un avantage par ligne. */
   benefitsFr?: string;
   benefitsEn?: string;
+  benefitsAr?: string;
   highlighted: boolean;
 }
 

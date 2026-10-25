@@ -1,3 +1,4 @@
+import { DatePipe } from '@angular/common';
 import { Component, ElementRef, computed, effect, inject, viewChild } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
@@ -8,13 +9,12 @@ import { themeIconPath } from '../../core/icons';
 import { LanguageService } from '../../core/language.service';
 import { LocPipe } from '../../core/loc.pipe';
 import { SiteService } from '../../core/site.service';
-import { ArticleCard } from '../../shared/article-card';
 import { CountUp } from '../../shared/count-up';
 import { Countdown } from './countdown';
 
 @Component({
   selector: 'app-home',
-  imports: [RouterLink, TranslatePipe, LocPipe, Countdown, ArticleCard, CountUp],
+  imports: [RouterLink, TranslatePipe, LocPipe, DatePipe, Countdown, CountUp],
   templateUrl: './home.html',
 })
 export class Home {
@@ -38,7 +38,7 @@ export class Home {
   // En cas d'erreur réseau, la section concernée s'affiche simplement vide.
   protected readonly speakers = toSignal(this.api.featuredSpeakers().pipe(catchError(() => of([]))));
   protected readonly partners = toSignal(this.api.partners().pipe(catchError(() => of([]))));
-  protected readonly articles = toSignal(this.api.articles(3).pipe(catchError(() => of([]))));
+  protected readonly latestArticle = toSignal(this.api.articles(1).pipe(catchError(() => of([]))));
 
   /** Cartes « à annoncer » affichées tant qu'aucun speaker n'est publié. */
   protected readonly speakerPlaceholders = [1, 2, 3, 4];

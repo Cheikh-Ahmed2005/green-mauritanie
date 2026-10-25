@@ -16,21 +16,25 @@ import { LocPipe } from '../../core/loc.pipe';
       <article>
         <header class="bg-forest py-14 text-white">
           <div class="container-page max-w-3xl">
-            <a routerLink="/medias" class="text-sm font-semibold text-gold hover:underline">← {{ 'media.back' | translate }}</a>
-            <p class="mt-6 text-xs font-bold tracking-wider text-gold uppercase">
+            <a routerLink="/medias" class="animate-fade-in-up inline-flex items-center gap-1 text-sm font-semibold text-gold transition duration-200 hover:gap-2 hover:underline">
+              <span class="rtl:rotate-180 inline-block transition-transform duration-200">←</span>
+              {{ 'media.back' | translate }}
+            </a>
+            <p class="animate-fade-in-up mt-6 text-xs font-bold tracking-wider text-gold uppercase" style="animation-delay:100ms">
               {{ a.category }}@if (a.category && a.publishedAt) { · }{{ a.publishedAt | date: 'longDate' : undefined : language.current() }}
             </p>
-            <h1 class="mt-2 text-3xl font-extrabold sm:text-4xl">{{ a | loc: 'title' }}</h1>
+            <h1 class="animate-fade-in-up mt-2 text-3xl font-extrabold sm:text-4xl" style="animation-delay:200ms">{{ a | loc: 'title' }}</h1>
+            <div class="animate-expand-width mt-4 h-px bg-gradient-to-r from-gold/60 to-transparent rtl:bg-gradient-to-l" style="animation-delay:300ms"></div>
             @if (a | loc: 'summary'; as summary) {
-              <p class="mt-4 text-lg text-white/80">{{ summary }}</p>
+              <p class="animate-fade-in-up mt-4 text-lg text-white/80" style="animation-delay:350ms">{{ summary }}</p>
             }
           </div>
         </header>
         <div class="container-page max-w-3xl py-12">
           @if (a.imageUrl) {
-            <img [src]="a.imageUrl" alt="" class="mb-10 w-full rounded-2xl" />
+            <img [src]="a.imageUrl" alt="" class="animate-fade-in-up mb-10 w-full rounded-2xl shadow-lg" />
           }
-          <div class="text-lg leading-relaxed whitespace-pre-line text-ink/85">{{ a | loc: 'content' }}</div>
+          <div class="animate-fade-in-up text-lg leading-relaxed whitespace-pre-line text-ink/85" style="animation-delay:150ms">{{ a | loc: 'content' }}</div>
         </div>
       </article>
     } @else if (article() === null) {

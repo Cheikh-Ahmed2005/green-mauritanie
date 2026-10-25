@@ -9,18 +9,22 @@ import { Speaker } from '../core/models';
   imports: [LocPipe, TranslatePipe],
   template: `
     <div class="grid grid-cols-2 gap-6 md:grid-cols-3 lg:grid-cols-4">
-      @for (speaker of speakers(); track speaker.id) {
-        <button type="button" class="group text-left" (click)="selected.set(speaker)">
-          <div class="aspect-square overflow-hidden rounded-2xl bg-sand">
+      @for (speaker of speakers(); track speaker.id; let i = $index) {
+        <button type="button" class="animate-fade-in-up group text-left"
+                (click)="selected.set(speaker)"
+                [style.animation-delay]="i * 70 + 'ms'">
+          <div class="aspect-square overflow-hidden rounded-2xl bg-sand ring-1 ring-black/5
+                      transition duration-300 group-hover:shadow-xl group-hover:ring-leaf/30">
             @if (speaker.photoUrl) {
-              <img [src]="speaker.photoUrl" [alt]="speaker.fullName" class="size-full object-cover transition group-hover:scale-105" loading="lazy" />
+              <img [src]="speaker.photoUrl" [alt]="speaker.fullName"
+                   class="size-full object-cover transition duration-500 group-hover:scale-110" loading="lazy" />
             } @else {
               <div class="flex size-full items-center justify-center">
                 <svg class="size-16 text-forest/20" fill="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" /><path d="M4 21a8 8 0 0 1 16 0Z" /></svg>
               </div>
             }
           </div>
-          <h3 class="mt-4 font-bold text-forest group-hover:text-leaf">{{ speaker.fullName }}</h3>
+          <h3 class="mt-4 font-bold text-forest transition duration-200 group-hover:text-leaf">{{ speaker.fullName }}</h3>
           <p class="text-sm text-ink/70">{{ speaker | loc: 'jobTitle' }}</p>
           <p class="text-sm font-semibold text-leaf">{{ speaker.organization }}</p>
         </button>

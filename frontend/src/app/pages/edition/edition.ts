@@ -21,22 +21,25 @@ import { SpeakerGrid } from '../../shared/speaker-grid';
       }
       @if (d.photos.length) {
         <section class="container-page py-16">
-          <h2 class="section-title">{{ 'media.gallery' | translate }}</h2>
-          <div class="mt-8"><app-photo-gallery [photos]="d.photos" /></div>
+          <h2 class="animate-fade-in-up section-title">{{ 'media.gallery' | translate }}</h2>
+          <div class="animate-expand-width mt-3 h-0.5 rounded-full bg-gradient-to-r from-leaf to-transparent"></div>
+          <div class="animate-fade-in-up mt-8" style="animation-delay:200ms"><app-photo-gallery [photos]="d.photos" /></div>
         </section>
       }
       @if (d.speakers.length) {
         <section class="bg-sand py-16">
           <div class="container-page">
-            <h2 class="section-title">{{ 'speakers.title' | translate }}</h2>
-            <div class="mt-8"><app-speaker-grid [speakers]="d.speakers" /></div>
+            <h2 class="animate-fade-in-up section-title">{{ 'speakers.title' | translate }}</h2>
+            <div class="animate-expand-width mt-3 h-0.5 rounded-full bg-gradient-to-r from-leaf to-transparent"></div>
+            <div class="animate-fade-in-up mt-8" style="animation-delay:200ms"><app-speaker-grid [speakers]="d.speakers" /></div>
           </div>
         </section>
       }
       @if (d.partners.length) {
         <section class="container-page py-16">
-          <h2 class="section-title mb-10 text-center">{{ 'partners.title' | translate }}</h2>
-          <app-partner-logos [partners]="d.partners" />
+          <h2 class="animate-fade-in-up section-title mb-3 text-center">{{ 'partners.title' | translate }}</h2>
+          <div class="animate-expand-width mx-auto mb-10 h-0.5 rounded-full bg-gradient-to-r from-transparent via-leaf to-transparent"></div>
+          <div class="animate-fade-in-up" style="animation-delay:150ms"><app-partner-logos [partners]="d.partners" /></div>
         </section>
       }
     }

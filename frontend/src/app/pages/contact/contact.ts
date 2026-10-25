@@ -15,7 +15,7 @@ import { PageHeader } from '../../layout/page-header';
 
     <section class="bg-sand py-14">
       <div class="container-page grid gap-8 lg:grid-cols-[1fr_2fr]">
-        <aside class="space-y-5 self-start rounded-2xl bg-forest p-8 text-white">
+        <aside class="animate-slide-in-left space-y-5 self-start rounded-2xl bg-forest p-8 text-white shadow-lg">
           @if (site.settings(); as s) {
             <div>
               <p class="text-xs font-bold tracking-widest text-gold uppercase">{{ 'contact.venue' | translate }}</p>
@@ -25,19 +25,19 @@ import { PageHeader } from '../../layout/page-header';
             @if (s.contactEmail) {
               <div>
                 <p class="text-xs font-bold tracking-widest text-gold uppercase">Email</p>
-                <a [href]="'mailto:' + s.contactEmail" class="mt-1 block font-semibold hover:text-gold">{{ s.contactEmail }}</a>
+                <a [href]="'mailto:' + s.contactEmail" class="mt-1 block font-semibold hover:text-gold transition duration-200">{{ s.contactEmail }}</a>
               </div>
             }
             @if (s.contactPhone) {
               <div>
                 <p class="text-xs font-bold tracking-widest text-gold uppercase">{{ 'form.phone' | translate }}</p>
-                <a [href]="'tel:' + s.contactPhone" class="mt-1 block font-semibold hover:text-gold">{{ s.contactPhone }}</a>
+                <a [href]="'tel:' + s.contactPhone" class="mt-1 block font-semibold hover:text-gold transition duration-200">{{ s.contactPhone }}</a>
               </div>
             }
           }
         </aside>
 
-        <div class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-black/5 sm:p-10">
+        <div class="animate-slide-in-right rounded-2xl bg-white p-6 shadow-sm ring-1 ring-black/5 sm:p-10" style="animation-delay:100ms">
           @if (status() === 'done') {
             <div class="py-10 text-center">
               <h2 class="text-2xl font-extrabold text-forest">{{ 'form.successTitle' | translate }}</h2>

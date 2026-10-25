@@ -17,15 +17,19 @@ import { SpeakerGrid } from '../../shared/speaker-grid';
       <p class="mt-4 font-semibold text-white/90">{{ site.settings() | loc: 'dates' }} · {{ site.settings() | loc: 'venue' }}</p>
     </app-page-header>
 
-    <section class="container-page py-16">
-      <h2 class="section-title">{{ 'speakers.title' | translate }}</h2>
-      <p class="mt-2 text-ink/60">{{ 'programme.speakersHint' | translate }}</p>
-      <div class="mt-10">
+    <section class="relative py-16">
+      <div class="absolute inset-0 bg-cover bg-center bg-no-repeat" style="background-image: url('/programme-bg.png'); opacity: 0.9;"></div>
+
+      <div class="relative container-page">
+      <h2 class="animate-fade-in-up section-title">{{ 'speakers.title' | translate }}</h2>
+      <div class="animate-expand-width mt-3 h-0.5 rounded-full bg-gradient-to-r from-leaf to-transparent"></div>
+      <p class="animate-fade-in-up mt-3 text-ink/60" style="animation-delay:150ms">{{ 'programme.speakersHint' | translate }}</p>
+      <div class="animate-fade-in-up mt-10" style="animation-delay:250ms">
         @if (speakers(); as list) {
           @if (list.length) {
             <app-speaker-grid [speakers]="list" />
           } @else {
-            <div class="rounded-2xl bg-sand p-10 text-center">
+            <div class="text-center">
               <p class="text-lg text-ink/70">{{ 'programme.empty' | translate }}</p>
               <a routerLink="/participer" [queryParams]="{ type: 'SPEAKER' }" class="btn-leaf mt-6">{{ 'programme.applySpeaker' | translate }}</a>
             </div>
@@ -33,6 +37,7 @@ import { SpeakerGrid } from '../../shared/speaker-grid';
         } @else {
           <p class="text-ink/50">{{ 'common.loading' | translate }}</p>
         }
+      </div>
       </div>
     </section>
   `,

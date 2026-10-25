@@ -315,13 +315,57 @@
       </div>
       <a routerLink="/medias" class="animate-fade-in-up font-bold text-leaf hover:text-forest" style="animation-delay:220ms">{{ 'news.all' | translate }} →</a>
     </div>
-    <div class="mt-10 grid gap-8 md:grid-cols-3">
-      @for (article of articles(); track article.id; let i = $index) {
-        <app-article-card class="animate-fade-in-up block" [article]="article"
-                          [style.animation-delay]="i * 100 + 'ms'" />
-      } @empty {
-        <p class="text-ink/60 md:col-span-3">{{ 'news.empty' | translate }}</p>
-      }
-    </div>
+
+    @let article = latestArticle()?.[0];
+    @if (article) {
+      <div class="mt-10 overflow-hidden rounded-3xl bg-white shadow-lg ring-1 ring-black/5 lg:grid lg:grid-cols-2">
+
+        <!-- Grande photo : glisse depuis la gauche + brillance au hover -->
+        <div class="animate-slide-in-left animate-shimmer relative aspect-[4/3] overflow-hidden bg-sand lg:aspect-auto">
+          @if (article.imageUrl) {
+            <img [src]="article.imageUrl" alt=""
+                 class="size-full object-cover transition duration-700 hover:scale-105" />
+            <!-- Dégradé vert en bas -->
+            <div class="absolute inset-0 bg-gradient-to-t from-forest/50 to-transparent"></div>
+            <!-- Barre verte animée en bas -->
+            <div class="absolute bottom-0 inset-x-0 h-1 bg-gradient-to-r from-leaf via-gold to-leaf
+                        animate-expand-width origin-left"></div>
+          } @else {
+            <div class="flex size-full items-center justify-center bg-sand">
+              <svg class="size-24 text-forest/20" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M21 19V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2zM8.5 13.5l2.5 3 3.5-4.5 4.5 6H5l3.5-4.5z"/>
+              </svg>
+            </div>
+          }
+        </div>
+
+        <!-- Description : glisse depuis la droite avec délai -->
+        <div class="animate-slide-in-right flex flex-col justify-center p-10 lg:p-14" style="animation-delay:150ms">
+          @if (article.category) {
+            <p class="animate-fade-in-up text-xs font-bold tracking-wider text-leaf uppercase" style="animation-delay:300ms">
+              {{ article.category }}
+            </p>
+          }
+          <h3 class="animate-fade-in-up mt-4 text-2xl font-extrabold leading-snug text-forest lg:text-3xl" style="animation-delay:400ms">
+            {{ article | loc:'title' }}
+          </h3>
+          <p class="animate-fade-in-up mt-5 text-base leading-relaxed text-ink/70" style="animation-delay:500ms">
+            {{ article | loc:'summary' }}
+          </p>
+          <a [routerLink]="['/medias', article.id]"
+             class="animate-fade-in-up mt-8 inline-flex w-fit items-center gap-2 rounded-full bg-forest px-7 py-3
+                    text-sm font-bold text-white transition duration-300 hover:bg-leaf hover:shadow-lg hover:gap-3"
+             style="animation-delay:620ms">
+            {{ 'news.readMore' | translate }}
+            <svg class="size-4 transition-all duration-300" fill="none" stroke="currentColor"
+                 stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+              <path d="M5 12h14M13 6l6 6-6 6"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    } @else {
+      <p class="mt-10 text-ink/60">{{ 'news.empty' | translate }}</p>
+    }
   </div>
 </section>
