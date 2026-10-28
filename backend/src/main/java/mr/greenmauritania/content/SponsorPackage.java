@@ -31,6 +31,9 @@ public class SponsorPackage implements Ordered {
     @Column(columnDefinition = "nvarchar(max)")
     private String benefitsAr;
 
+    /** URL du logo du sponsor. */
+    private String logoUrl;
+
     /** Mis en avant visuellement. */
     private boolean highlighted;
 

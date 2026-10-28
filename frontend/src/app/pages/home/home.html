@@ -12,6 +12,8 @@
     @if (settings()?.heroImageUrl || heroVideo()) {
       <!-- Assombrissement neutre réglable dans /admin : garde les couleurs de la vidéo, rend le texte lisible -->
       <div class="absolute inset-0 bg-black" [style.opacity]="overlay()"></div>
+      <!-- Dégradé en bas pour transition douce vers la section suivante -->
+      <div class="absolute bottom-0 inset-x-0 h-32 bg-gradient-to-t from-forest-dark/80 to-transparent"></div>
     } @else {
       <div class="absolute -top-32 -right-24 size-[28rem] rounded-full bg-gold/25 blur-3xl"></div>
       <div class="absolute -bottom-40 -left-20 size-[30rem] rounded-full bg-leaf/30 blur-3xl"></div>
@@ -55,19 +57,19 @@
 
 <!-- 2. Chiffres clés -->
 @if (figures().length) {
-  <section class="border-t border-white/10 bg-forest-dark text-white">
-    <div class="container-page grid grid-cols-2 gap-y-10 py-16 md:grid-cols-4">
+  <section class="border-t border-white/8 bg-forest-dark text-white">
+    <div class="container-page grid grid-cols-2 gap-px py-0 md:grid-cols-4">
       @for (figure of figures(); track figure.id; let i = $index) {
-        <div class="animate-fade-in-up flex flex-col items-center gap-2 px-4 text-center"
+        <div class="animate-fade-in-up flex flex-col items-center gap-3 px-6 py-14 text-center"
              [style.animation-delay]="i * 120 + 'ms'">
           <div class="relative">
-            <div class="absolute -inset-3 rounded-full bg-gold/10 blur-md"></div>
-            <div class="relative text-5xl font-extrabold tabular-nums text-gold sm:text-6xl">
+            <div class="absolute -inset-4 rounded-full bg-gold/15 blur-xl"></div>
+            <div class="relative text-5xl font-extrabold tabular-nums text-gold drop-shadow-lg sm:text-6xl">
               <app-count-up [value]="figure.figure" />
             </div>
           </div>
-          <div class="h-px w-10 rounded-full bg-gold/40"></div>
-          <div class="text-xs font-bold tracking-[0.25em] text-white/60 uppercase">{{ figure | loc: 'label' }}</div>
+          <div class="h-0.5 w-8 rounded-full bg-gradient-to-r from-gold/60 to-transparent"></div>
+          <div class="text-[10px] font-extrabold tracking-[0.3em] text-white/55 uppercase">{{ figure | loc: 'label' }}</div>
         </div>
       }
     </div>
@@ -84,8 +86,11 @@
       </div>
       <div>
         <p class="text-lg leading-relaxed whitespace-pre-line text-ink/80">{{ settings() | loc: 'introText' }}</p>
-        <a routerLink="/a-propos" class="mt-5 inline-flex items-center gap-2 font-bold text-leaf hover:text-forest">
-          {{ 'intro.cta' | translate }} <span aria-hidden="true">→</span>
+        <a routerLink="/a-propos"
+           class="mt-6 inline-flex items-center gap-2 font-bold text-leaf transition-all duration-200
+                  hover:text-forest hover:gap-3">
+          {{ 'intro.cta' | translate }}
+          <svg class="size-4 transition-transform duration-200 group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
       </div>
     </div>
@@ -116,13 +121,14 @@
           } @else {
             <!-- Pas de photo : affichage icône classique -->
             <div class="p-7">
-              <div class="flex size-14 items-center justify-center rounded-xl bg-forest text-gold transition group-hover:bg-leaf group-hover:text-white">
+              <div class="flex size-14 items-center justify-center rounded-2xl bg-leaf-muted text-leaf shadow-sm
+                          transition-all duration-300 group-hover:bg-leaf group-hover:text-white group-hover:shadow-md group-hover:shadow-leaf/20">
                 <svg class="size-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
                   <path [attr.d]="iconPath(theme.icon)" />
                 </svg>
               </div>
-              <h3 class="mt-5 text-xl font-bold text-forest">{{ theme | loc: 'title' }}</h3>
-              <p class="mt-2 text-ink/70">{{ theme | loc: 'text' }}</p>
+              <h3 class="mt-5 text-xl font-bold text-forest transition-colors duration-200 group-hover:text-leaf">{{ theme | loc: 'title' }}</h3>
+              <p class="mt-2 leading-relaxed text-ink/65">{{ theme | loc: 'text' }}</p>
             </div>
           }
 
@@ -145,21 +151,30 @@
 
     <div class="mt-10 grid grid-cols-2 gap-6 md:grid-cols-4">
       @for (speaker of speakers(); track speaker.id; let i = $index) {
-        <article class="animate-fade-in-up group" [style.animation-delay]="i * 80 + 'ms'">
+        <button type="button" class="animate-fade-in-up group text-left" [style.animation-delay]="i * 80 + 'ms'"
+                (click)="selectedSpeaker.set(speaker)">
           <div class="relative aspect-square overflow-hidden rounded-2xl bg-sand shadow-sm ring-1 ring-black/5
                       transition duration-300 group-hover:shadow-xl group-hover:ring-leaf/30">
             @if (speaker.photoUrl) {
               <img [src]="speaker.photoUrl" [alt]="speaker.fullName"
                    class="size-full object-cover transition duration-500 group-hover:scale-105" loading="lazy" />
             }
-            <!-- Overlay dégradé au hover -->
             <div class="absolute inset-0 bg-gradient-to-t from-forest/60 via-transparent to-transparent
                         opacity-0 transition duration-300 group-hover:opacity-100"></div>
+            <!-- Icône "voir" au hover -->
+            <div class="absolute inset-0 flex items-center justify-center opacity-0 transition duration-300 group-hover:opacity-100">
+              <span class="rounded-full bg-white/20 p-3 backdrop-blur-sm ring-1 ring-white/30">
+                <svg class="size-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/>
+                </svg>
+              </span>
+            </div>
           </div>
           <h3 class="mt-4 font-bold text-forest transition duration-200 group-hover:text-leaf">{{ speaker.fullName }}</h3>
           <p class="text-sm text-ink/70">{{ speaker | loc: 'jobTitle' }}</p>
           <p class="text-sm font-semibold text-leaf">{{ speaker.organization }}</p>
-        </article>
+        </button>
       } @empty {
         @for (n of speakerPlaceholders; track n; let i = $index) {
           <article class="animate-fade-in-up" [style.animation-delay]="i * 80 + 'ms'">
@@ -173,6 +188,81 @@
     </div>
   </div>
 </section>
+
+<!-- ── Modale biographie speaker ── -->
+@if (selectedSpeaker(); as s) {
+  <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/55"
+       (click)="selectedSpeaker.set(null)">
+    <div class="animate-fade-in-up w-full max-w-md overflow-hidden rounded-3xl bg-white shadow-2xl"
+         (click)="$event.stopPropagation()"
+         role="dialog" aria-modal="true" [attr.aria-label]="s.fullName">
+
+      <!-- Photo -->
+      <div class="relative w-full overflow-hidden bg-gradient-to-br from-forest to-forest-mid"
+           style="height: 300px;">
+        @if (s.photoUrl) {
+          <img [src]="s.photoUrl" [alt]="s.fullName"
+               class="size-full object-cover object-top" />
+        } @else {
+          <div class="flex size-full items-center justify-center">
+            <span class="text-8xl font-black text-white/20 select-none">{{ s.fullName.charAt(0) }}</span>
+          </div>
+        }
+
+        <div class="absolute inset-0 bg-gradient-to-t from-forest-dark/90 via-forest-dark/20 to-transparent"></div>
+
+        <!-- Bouton fermer -->
+        <button type="button" (click)="selectedSpeaker.set(null)"
+                class="absolute top-4 right-4 flex size-8 items-center justify-center
+                       rounded-full bg-white/15 text-white backdrop-blur-sm ring-1 ring-white/20
+                       transition hover:bg-white/30">
+          <svg class="size-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/>
+          </svg>
+        </button>
+
+        <!-- Nom + poste -->
+        <div class="absolute bottom-0 inset-x-0 p-5">
+          <h2 class="text-xl font-black text-white leading-snug">{{ s.fullName }}</h2>
+          @if (s | loc: 'jobTitle'; as job) {
+            <p class="mt-0.5 text-xs font-medium text-white/75 uppercase tracking-wide">{{ job }}</p>
+          }
+        </div>
+      </div>
+
+      <!-- Corps -->
+      <div class="p-5">
+
+        <!-- Badges -->
+        <div class="flex flex-wrap gap-2">
+          @if (s.organization) {
+            <span class="rounded-full bg-leaf/10 px-3 py-1 text-xs font-bold text-leaf ring-1 ring-leaf/20">
+              {{ s.organization }}
+            </span>
+          }
+          @if (s.country) {
+            <span class="rounded-full bg-sand px-3 py-1 text-xs text-ink/55 ring-1 ring-black/8">
+              📍 {{ s.country }}
+            </span>
+          }
+        </div>
+
+        <!-- Biographie -->
+        @if (s | loc: 'bio'; as bio) {
+          <div class="mt-4 border-t border-gray-100 pt-4">
+            <p class="text-[10px] font-extrabold tracking-[0.2em] text-gold/80 uppercase mb-2">Biographie</p>
+            <p class="text-sm leading-relaxed text-ink/70 whitespace-pre-line line-clamp-6">{{ bio }}</p>
+          </div>
+        }
+
+        <button type="button" class="btn-leaf mt-5 w-full" (click)="selectedSpeaker.set(null)">
+          Fermer
+        </button>
+      </div>
+
+    </div>
+  </div>
+}
 
 <!-- 5. Partenaires -->
 <section class="relative overflow-hidden bg-forest-dark py-20">
@@ -267,12 +357,13 @@
   <div class="container-page">
     <p class="section-eyebrow !text-gold">{{ 'why.eyebrow' | translate }}</p>
     <h2 class="section-title !text-white">{{ 'why.title' | translate }}</h2>
-    <div class="mt-12 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+    <div class="mt-12 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
       @for (benefit of benefits(); track benefit.id; let i = $index) {
-        <div class="border-t-2 border-gold pt-5">
-          <span class="text-sm font-bold text-gold">{{ i + 1 < 10 ? '0' : '' }}{{ i + 1 }}</span>
-          <h3 class="mt-2 text-xl font-bold">{{ benefit | loc: 'title' }}</h3>
-          <p class="mt-2 text-white/75">{{ benefit | loc: 'text' }}</p>
+        <div class="animate-fade-in-up group border-t-2 border-gold/70 pt-5 transition-all duration-300 hover:border-gold"
+             [style.animation-delay]="i * 80 + 'ms'">
+          <span class="text-xs font-extrabold tracking-widest text-gold/70">{{ i + 1 < 10 ? '0' : '' }}{{ i + 1 }}</span>
+          <h3 class="mt-2 text-lg font-extrabold transition-colors duration-200 group-hover:text-gold">{{ benefit | loc: 'title' }}</h3>
+          <p class="mt-2 leading-relaxed text-white/70">{{ benefit | loc: 'text' }}</p>
         </div>
       }
     </div>

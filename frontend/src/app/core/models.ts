@@ -172,6 +172,7 @@ export interface SponsorPackage {
   id: number;
   name: string;
   price?: string;
+  logoUrl?: string;
   /** Un avantage par ligne. */
   benefitsFr?: string;
   benefitsEn?: string;

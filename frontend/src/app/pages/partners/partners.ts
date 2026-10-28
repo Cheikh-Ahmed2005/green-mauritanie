@@ -56,7 +56,7 @@ import { PartnerLogos } from '../../shared/partner-logos';
         @if (partners(); as list) {
           @if (list.length) {
             <!-- Cadre décoratif avec coins dorés -->
-            <div class="relative rounded-3xl border border-black/8 bg-white p-8 shadow-sm sm:p-12">
+            <div class="relative rounded-3xl border border-gray-300 bg-gray-300 p-8 shadow-sm sm:p-12">
               <span class="pointer-events-none absolute top-0 left-0 block size-10 rounded-tl-3xl border-t-2 border-l-2 border-leaf/50 -translate-x-px -translate-y-px" aria-hidden="true"></span>
               <span class="pointer-events-none absolute top-0 right-0 block size-10 rounded-tr-3xl border-t-2 border-r-2 border-leaf/50 translate-x-px -translate-y-px" aria-hidden="true"></span>
               <span class="pointer-events-none absolute bottom-0 left-0 block size-10 rounded-bl-3xl border-b-2 border-l-2 border-leaf/50 -translate-x-px translate-y-px" aria-hidden="true"></span>

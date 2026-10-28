@@ -11,6 +11,7 @@ export const ADMIN_ROUTES: Routes = [
       { path: '', loadComponent: () => import('./dashboard').then((m) => m.Dashboard) },
       { path: 'inscriptions', loadComponent: () => import('./registrations').then((m) => m.Registrations) },
       { path: 'parametres', loadComponent: () => import('./settings-page').then((m) => m.SettingsPage) },
+      { path: 'administrateurs', loadComponent: () => import('./admin-users').then((m) => m.AdminUsers) },
       ...[
         ['chiffres-cles', 'keyFigures'],
         ['thematiques', 'themes'],

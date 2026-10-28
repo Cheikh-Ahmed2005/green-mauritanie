@@ -128,6 +128,7 @@ export const ENTITIES: Record<string, EntityConfig> = {
     endpoint: '/api/admin/sponsor-packages',
     sortable: true,
     columns: [
+      { key: 'logoUrl', label: '', image: true },
       { key: 'name', label: 'Nom' },
       { key: 'price', label: 'Montant' },
       { key: 'highlighted', label: 'Mis en avant' },
@@ -135,6 +136,7 @@ export const ENTITIES: Record<string, EntityConfig> = {
     fields: [
       { key: 'name', label: 'Nom', type: 'text', required: true, hint: 'ex. Platinum' },
       { key: 'price', label: 'Montant affiché', type: 'text', hint: 'ex. 50 000 € ou « Sur demande »' },
+      { key: 'logoUrl', label: 'Logo du sponsor', type: 'image', wide: true },
       ...fr('benefits', 'Avantages', 'textarea', { hint: 'Un avantage par ligne' }),
       { key: 'highlighted', label: 'Mettre en avant (carte verte)', type: 'checkbox', wide: true },
     ],

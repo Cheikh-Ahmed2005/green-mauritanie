@@ -1,5 +1,5 @@
 import { DatePipe } from '@angular/common';
-import { Component, ElementRef, computed, effect, inject, viewChild } from '@angular/core';
+import { Component, ElementRef, computed, effect, inject, signal, viewChild } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -8,6 +8,7 @@ import { ApiService } from '../../core/api.service';
 import { themeIconPath } from '../../core/icons';
 import { LanguageService } from '../../core/language.service';
 import { LocPipe } from '../../core/loc.pipe';
+import { Speaker } from '../../core/models';
 import { SiteService } from '../../core/site.service';
 import { CountUp } from '../../shared/count-up';
 import { Countdown } from './countdown';
@@ -16,6 +17,7 @@ import { Countdown } from './countdown';
   selector: 'app-home',
   imports: [RouterLink, TranslatePipe, LocPipe, DatePipe, Countdown, CountUp],
   templateUrl: './home.html',
+  host: { '(document:keydown.escape)': 'selectedSpeaker.set(null)' },
 })
 export class Home {
   private readonly api = inject(ApiService);
@@ -43,6 +45,9 @@ export class Home {
   /** Cartes « à annoncer » affichées tant qu'aucun speaker n'est publié. */
   protected readonly speakerPlaceholders = [1, 2, 3, 4];
 
+  /** Speaker sélectionné pour la modale biographie. */
+  protected readonly selectedSpeaker = signal<Speaker | null>(null);
+
   protected readonly iconPath = themeIconPath;
 
   constructor() {
@@ -62,3 +67,4 @@ export class Home {
   /** Classes écrites en entier pour que Tailwind les génère. */
   protected readonly optionColumns = ['', 'lg:grid-cols-1', 'lg:grid-cols-2', 'lg:grid-cols-3', 'lg:grid-cols-4', 'lg:grid-cols-5'];
 }
+

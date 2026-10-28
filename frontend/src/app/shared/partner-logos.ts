@@ -1,4 +1,4 @@
-import { Component, computed, input } from '@angular/core';
+import { AfterViewInit, Component, computed, ElementRef, input, OnDestroy } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { Partner, PartnerType } from '../core/models';
 
@@ -38,8 +38,8 @@ function tierColor(tier: string): string {
           <div class="mt-8 flex flex-wrap justify-center gap-5">
             @for (partner of group.partners; track partner.id; let i = $index) {
               <a [href]="partner.website || null" [attr.target]="partner.website ? '_blank' : null" rel="noopener"
-                 class="animate-fade-in-up group relative flex h-36 w-44 shrink-0 flex-col items-center justify-center gap-3 overflow-hidden rounded-2xl bg-white p-5 shadow-sm ring-1 ring-black/8 transition duration-200 hover:-translate-y-1 hover:shadow-lg hover:ring-leaf/40"
-                 [style.animation-delay]="i * 70 + 'ms'">
+                 class="animate-logo-in group relative flex h-36 w-44 shrink-0 flex-col items-center justify-center gap-3 overflow-hidden rounded-2xl bg-white p-5 shadow-sm ring-1 ring-black/8 transition duration-200 hover:-translate-y-1 hover:shadow-lg hover:ring-leaf/40"
+                 [style.animation-delay]="i * 150 + 'ms'">
                 @if (partner.logoUrl) {
                   <img [src]="partner.logoUrl" [alt]="partner.name"
                        class="max-h-16 w-auto max-w-full object-contain transition duration-300 group-hover:scale-105"
@@ -62,8 +62,8 @@ function tierColor(tier: string): string {
           <div class="mt-8 flex flex-wrap justify-center gap-4">
             @for (partner of group.partners; track partner.id; let i = $index) {
               <a [href]="partner.website || null" [attr.target]="partner.website ? '_blank' : null" rel="noopener"
-                 class="animate-fade-in-up group relative flex h-32 w-40 shrink-0 flex-col items-center justify-center gap-2 overflow-hidden rounded-xl bg-white p-4 shadow-sm ring-1 ring-black/8 transition duration-200 hover:-translate-y-1 hover:shadow-md hover:ring-gold/50"
-                 [style.animation-delay]="i * 70 + 'ms'">
+                 class="animate-logo-in group relative flex h-32 w-40 shrink-0 flex-col items-center justify-center gap-2 overflow-hidden rounded-xl bg-white p-4 shadow-sm ring-1 ring-black/8 transition duration-200 hover:-translate-y-1 hover:shadow-md hover:ring-gold/50"
+                 [style.animation-delay]="i * 150 + 'ms'">
                 @if (partner.tier) {
                   <span class="absolute top-2 right-2 rounded-full px-2 py-0.5 text-[9px] font-extrabold tracking-widest uppercase ring-1 {{ tierColor(partner.tier) }}">
                     {{ partner.tier }}
@@ -86,8 +86,8 @@ function tierColor(tier: string): string {
           <div class="mt-8 flex flex-wrap justify-center gap-3">
             @for (partner of group.partners; track partner.id; let i = $index) {
               <a [href]="partner.website || null" [attr.target]="partner.website ? '_blank' : null" rel="noopener"
-                 class="animate-fade-in-up group flex h-24 w-32 shrink-0 flex-col items-center justify-center gap-1.5 rounded-xl bg-white p-3 shadow-sm ring-1 ring-black/8 transition duration-200 hover:-translate-y-0.5 hover:shadow-md hover:ring-leaf/30"
-                 [style.animation-delay]="i * 50 + 'ms'">
+                 class="animate-logo-in group flex h-24 w-32 shrink-0 flex-col items-center justify-center gap-1.5 rounded-xl bg-white p-3 shadow-sm ring-1 ring-black/8 transition duration-200 hover:-translate-y-0.5 hover:shadow-md hover:ring-leaf/30"
+                 [style.animation-delay]="i * 120 + 'ms'">
                 @if (partner.logoUrl) {
                   <img [src]="partner.logoUrl" [alt]="partner.name"
                        class="max-h-10 w-auto max-w-full object-contain transition duration-300 group-hover:scale-105"
@@ -104,7 +104,7 @@ function tierColor(tier: string): string {
     }
   `,
 })
-export class PartnerLogos {
+export class PartnerLogos implements AfterViewInit, OnDestroy {
   readonly partners = input.required<Partner[]>();
 
   protected readonly tierColor = tierColor;
@@ -114,4 +114,29 @@ export class PartnerLogos {
       (g) => g.partners.length,
     ),
   );
+
+  private observer?: IntersectionObserver;
+
+  constructor(private el: ElementRef) {}
+
+  ngAfterViewInit(): void {
+    this.observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in-view');
+            this.observer?.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.15 },
+    );
+
+    const cards = this.el.nativeElement.querySelectorAll('.animate-logo-in');
+    cards.forEach((card: Element) => this.observer!.observe(card));
+  }
+
+  ngOnDestroy(): void {
+    this.observer?.disconnect();
+  }
 }

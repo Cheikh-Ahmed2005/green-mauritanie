@@ -69,6 +69,7 @@ export class AdminLayout {
       items: [
         { path: '/admin', label: 'Tableau de bord' },
         { path: '/admin/inscriptions', label: 'Inscriptions' },
+        { path: '/admin/administrateurs', label: 'Administrateurs' },
       ],
     },
     {

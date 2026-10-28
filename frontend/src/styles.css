@@ -1,16 +1,24 @@
 @import "tailwindcss";
 
-/* Identité Green Mauritania : vert profond, vert vif, or sable (inspiré de la structure IAE). */
+/* Identité Green Mauritania — palette raffinée 2025 */
 @theme {
-  --color-forest: #0b4d3b;
-  --color-forest-dark: #073528;
-  --color-leaf: #00a86b;
-  --color-leaf-dark: #00895a;
-  --color-gold: #e8b04a;
-  --color-gold-dark: #c99530;
-  --color-flag-red: #c8102e;
-  --color-sand: #f7f4ee;
-  --color-ink: #1f2a26;
+  /* ── Verts ─────────────────────────────────────────────────────── */
+  --color-forest:      #0e4d38;   /* Vert forêt riche, légèrement plus lumineux */
+  --color-forest-dark: #072d1e;   /* Vert nuit profond pour sidebar & sections sombres */
+  --color-forest-mid:  #1a6b50;   /* Niveau intermédiaire pour hover/variations */
+  --color-leaf:        #12b76a;   /* Vert émeraude vibrant — liens, accents, icônes */
+  --color-leaf-dark:   #0d9355;   /* Hover des éléments leaf */
+  --color-leaf-muted:  #d1fae5;   /* Fond vert très léger pour badges/tags */
+
+  /* ── Ors ────────────────────────────────────────────────────────── */
+  --color-gold:        #f5a623;   /* Or chaud et saturé — CTA principal, chiffres clés */
+  --color-gold-dark:   #d48c0f;   /* Hover bouton or */
+  --color-gold-light:  #fef3c7;   /* Fond doré très clair */
+
+  /* ── Drapeau & neutres ──────────────────────────────────────────── */
+  --color-flag-red:    #c8102e;   /* Rouge du drapeau mauritanien — inchangé */
+  --color-sand:        #f3f0e8;   /* Sable chaud légèrement plus contrasté */
+  --color-ink:         #182420;   /* Presque noir verdâtre — texte principal */
 
   --font-sans: "Figtree", "Cairo", ui-sans-serif, system-ui, sans-serif;
 }
@@ -36,41 +44,46 @@ body {
 }
 
 @utility section-eyebrow {
-  @apply text-sm font-bold tracking-[0.2em] text-leaf uppercase;
+  @apply text-xs font-extrabold tracking-[0.25em] text-leaf uppercase;
 }
 
 @utility section-title {
-  @apply mt-2 text-3xl font-extrabold text-forest sm:text-4xl;
+  @apply mt-2 text-3xl font-extrabold leading-tight text-forest sm:text-4xl lg:text-[2.6rem];
 }
 
 @utility btn {
-  @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-bold tracking-wide uppercase transition;
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-bold tracking-wide uppercase transition-all duration-200;
 }
 
 @utility btn-gold {
-  @apply btn bg-gold text-forest-dark hover:bg-gold-dark;
+  @apply btn bg-gold text-forest-dark shadow-md shadow-gold/25
+         hover:bg-gold-dark hover:shadow-lg hover:shadow-gold/35 hover:-translate-y-px active:translate-y-0;
 }
 
 @utility btn-leaf {
-  @apply btn bg-leaf text-white hover:bg-leaf-dark;
+  @apply btn bg-leaf text-white shadow-md shadow-leaf/20
+         hover:bg-leaf-dark hover:shadow-lg hover:shadow-leaf/30 hover:-translate-y-px active:translate-y-0;
 }
 
 @utility btn-outline-light {
-  @apply btn border-2 border-white/70 text-white hover:bg-white hover:text-forest;
+  @apply btn border-2 border-white/60 text-white
+         hover:bg-white hover:text-forest hover:border-white hover:-translate-y-px active:translate-y-0;
 }
 
 @utility field {
-  @apply block w-full rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-ink outline-none focus:border-leaf focus:ring-2 focus:ring-leaf/30;
+  @apply block w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-ink
+         outline-none transition-all duration-200
+         focus:border-leaf focus:ring-2 focus:ring-leaf/20 focus:shadow-sm;
 }
 
 @utility field-label {
-  @apply mb-1 block text-sm font-semibold text-forest;
+  @apply mb-1.5 block text-sm font-semibold text-forest;
 }
 
 /* Animation d'apparition (chiffres clés, cartes…) */
 @keyframes fadeInUp {
   from { opacity: 0; transform: translateY(28px); }
-  to   { opacity: 1; transform: translateY(0); }
+  to   { opacity: 1; transform: none; }
 }
 .animate-fade-in-up {
   animation: fadeInUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -111,7 +124,7 @@ body {
 /* Glissement depuis la gauche */
 @keyframes slideInLeft {
   from { opacity: 0; transform: translateX(-48px); }
-  to   { opacity: 1; transform: translateX(0); }
+  to   { opacity: 1; transform: none; }
 }
 .animate-slide-in-left {
   animation: slideInLeft 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -120,7 +133,7 @@ body {
 /* Glissement depuis la droite */
 @keyframes slideInRight {
   from { opacity: 0; transform: translateX(48px); }
-  to   { opacity: 1; transform: translateX(0); }
+  to   { opacity: 1; transform: none; }
 }
 .animate-slide-in-right {
   animation: slideInRight 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -141,6 +154,69 @@ body {
 .animate-shimmer:hover::after {
   animation: shimmer 0.75s ease forwards;
 }
+
+/* Animation logo partenaires : scale + fade, déclenchée au scroll */
+@keyframes logoIn {
+  from { opacity: 0; transform: scale(0.6) translateY(24px); }
+  to   { opacity: 1; transform: scale(1)   translateY(0); }
+}
+.animate-logo-in {
+  opacity: 0;
+}
+.animate-logo-in.in-view {
+  animation: logoIn 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* Blob flottant lent (décoratif) */
+@keyframes floatBlob {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50%       { transform: translateY(-24px) scale(1.06); }
+}
+.animate-float-blob {
+  animation: floatBlob 8s ease-in-out infinite;
+}
+.animate-float-blob-slow {
+  animation: floatBlob 12s ease-in-out infinite reverse;
+}
+
+/* Rotation lente (cercle décoratif) */
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+.animate-spin-slow {
+  animation: spinSlow 18s linear infinite;
+}
+
+/* ── Dialog speaker ─────────────────────────────────────────── */
+@keyframes dialogIn {
+  from { opacity: 0; transform: scale(0.88) translateY(32px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes backdropIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+dialog[open] {
+  animation: dialogIn 0.4s cubic-bezier(0.34, 1.3, 0.64, 1) both;
+}
+dialog[open]::backdrop {
+  animation: backdropIn 0.3s ease both;
+}
+
+/* ── Transitions de page ──────────────────────────────────────── */
+main {
+  view-transition-name: main;
+}
+
+/* ── Scrollbar discrète ───────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--color-forest); border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-leaf); }
+
+/* Sélection de texte aux couleurs de la plateforme */
+::selection { background: var(--color-leaf); color: #fff; }
 
 /* Tailwind v4 : les bordures prennent la couleur du texte par défaut ; on revient à un gris discret. */
 @layer base {

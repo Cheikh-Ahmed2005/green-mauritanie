@@ -47,6 +47,26 @@ export class AdminAuth {
     }
     this.router.navigateByUrl('/admin/login');
   }
+
+  /** Met à jour le token après un changement de mot de passe. */
+  updateToken(username: string, newPassword: string): void {
+    const token = btoa(unescape(encodeURIComponent(`${username}:${newPassword}`)));
+    this.token.set(token);
+    try {
+      sessionStorage.setItem(STORAGE_KEY, token);
+    } catch {
+      // ignore
+    }
+  }
+
+  /** Nom d'utilisateur extrait du token courant. */
+  get currentUsername(): string {
+    try {
+      return decodeURIComponent(escape(atob(this.token() ?? ''))).split(':')[0];
+    } catch {
+      return '';
+    }
+  }
 }
 
 /** Ajoute l'authentification aux appels /api/admin et renvoie vers la connexion si elle expire. */

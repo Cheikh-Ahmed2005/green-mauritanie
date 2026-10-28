@@ -8,12 +8,15 @@ import { SiteService } from '../../core/site.service';
   selector: 'app-about',
   imports: [TranslatePipe, LocPipe, LinesPipe],
   template: `
-    <section class="bg-forest py-16 text-white">
-      <div class="container-page">
+    <section class="relative overflow-hidden bg-forest py-20 text-white">
+      <!-- Blobs décoratifs -->
+      <div class="pointer-events-none absolute -top-24 -right-20 size-96 rounded-full bg-gold/15 blur-3xl" aria-hidden="true"></div>
+      <div class="pointer-events-none absolute -bottom-24 -left-20 size-96 rounded-full bg-leaf/20 blur-3xl" aria-hidden="true"></div>
+      <div class="container-page relative">
         <p class="animate-fade-in-up section-eyebrow !text-gold">{{ 'about.eyebrow' | translate }}</p>
-        <h1 class="animate-fade-in-up mt-2 text-4xl font-extrabold" style="animation-delay:120ms">{{ 'about.title' | translate }}</h1>
+        <h1 class="animate-fade-in-up mt-2 text-4xl font-extrabold sm:text-5xl" style="animation-delay:120ms">{{ 'about.title' | translate }}</h1>
         <div class="animate-expand-width mt-4 h-px bg-gradient-to-r from-gold/60 to-transparent" style="animation-delay:200ms"></div>
-        <p class="animate-fade-in-up mt-4 max-w-3xl text-lg whitespace-pre-line text-white/80" style="animation-delay:280ms">{{ settings() | loc: 'aboutIntro' }}</p>
+        <p class="animate-fade-in-up mt-6 max-w-3xl text-lg leading-relaxed whitespace-pre-line text-white/80" style="animation-delay:280ms">{{ settings() | loc: 'aboutIntro' }}</p>
       </div>
     </section>
 
