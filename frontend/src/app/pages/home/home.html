@@ -20,22 +20,110 @@
     }
   </div>
 
-  <div class="container-page relative w-full py-20 [text-shadow:0_2px_16px_rgb(0_0_0/0.55)]">
-    <p class="section-eyebrow !text-gold">{{ 'hero.eyebrow' | translate: { year: settings()?.editionYear } }}</p>
-    <h1 class="mt-4 whitespace-nowrap text-4xl leading-tight font-extrabold sm:text-5xl lg:text-7xl">{{ settings() | loc: 'heroTitle' }}</h1>
-    <p class="mt-8 flex flex-wrap items-center gap-x-8 gap-y-2 text-lg font-semibold">
-      <span class="flex items-center gap-2">
-        <svg class="size-5 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M3 10h18M8 3v4m8-4v4" /></svg>
-        {{ settings() | loc: 'dates' }}
+  <div class="container-page relative w-full py-20">
+    <!-- Eyebrow : glisse depuis le haut + typewriter -->
+    <p class="animate-fade-in-down !tracking-[0.3em] font-extrabold uppercase drop-shadow-lg
+              text-xl sm:text-2xl lg:text-3xl
+              bg-gradient-to-r from-gold via-yellow-300 to-gold bg-clip-text text-transparent">
+      {{ typewriterEyebrow() }}<span
+        class="inline-block w-[2px] align-middle rounded-full bg-gold ml-0.5 transition-opacity duration-500 delay-700"
+        style="height:0.8em"
+        [class.animate-blink-cursor]="!typewriterEyebrowDone()"
+        [class.opacity-0]="typewriterEyebrowDone()"></span>
+    </p>
+
+    <!-- Séparateur décoratif doré -->
+    <div class="animate-fade-in-down mt-4 h-px w-16 rounded-full bg-gradient-to-r from-gold to-transparent opacity-70" style="animation-delay:120ms"></div>
+
+    <!-- Titre principal : zoom + lueur dorée pulsante + typewriter lettre par lettre -->
+    <h1 class="animate-fade-in-scale animate-hero-glow mt-5 whitespace-nowrap text-5xl leading-[1.1] font-extrabold
+               sm:text-6xl lg:text-7xl xl:text-8xl
+               [text-shadow:0_3px_24px_rgb(0_0_0/0.7)]"
+        style="animation-delay:200ms">
+      {{ typewriterTitle() }}<span
+        class="inline-block w-[3px] align-middle rounded-full bg-gold/80 ml-1 transition-opacity duration-700 delay-[1200ms]"
+        style="height:0.85em; vertical-align:-0.05em"
+        [class.animate-blink-cursor]="!typewriterDone()"
+        [class.opacity-0]="typewriterDone()"></span>
+    </h1>
+
+    <!-- Date & lieu : plus grands, animés -->
+    <p class="animate-fade-in-up mt-8 flex flex-wrap items-center gap-x-10 gap-y-3 text-2xl sm:text-3xl font-semibold
+              [text-shadow:0_2px_14px_rgb(0_0_0/0.6)]"
+       style="animation-delay:420ms">
+      <span class="flex items-center gap-3">
+        <svg class="size-6 shrink-0 text-gold drop-shadow" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <rect x="3" y="5" width="18" height="16" rx="2" /><path d="M3 10h18M8 3v4m8-4v4" />
+        </svg>
+        {{ typewriterDates() }}<span
+          class="inline-block w-[2px] align-middle rounded-full bg-gold/70 ml-0.5 transition-opacity duration-500 delay-700"
+          style="height:0.75em"
+          [class.animate-blink-cursor]="!typewriterDatesDone()"
+          [class.opacity-0]="typewriterDatesDone()"></span>
       </span>
-      <span class="flex items-center gap-2">
-        <svg class="size-5 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z" /><circle cx="12" cy="9" r="2.5" /></svg>
+      <span class="flex items-center gap-3">
+        <svg class="size-6 shrink-0 text-gold drop-shadow" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z" /><circle cx="12" cy="9" r="2.5" />
+        </svg>
         {{ settings() | loc: 'venue' }}
       </span>
     </p>
-    <div class="mt-10 flex flex-wrap gap-4 [text-shadow:none]">
-      <a routerLink="/participer" class="btn-gold">{{ 'hero.ctaRegister' | translate }}</a>
-      <a routerLink="/participer" [queryParams]="{ type: 'SPONSOR' }" class="btn-outline-light">{{ 'hero.ctaSponsor' | translate }}</a>
+
+    <!-- Boutons CTA : apparaissent en dernier -->
+    <div class="animate-fade-in-up mt-14 flex flex-wrap gap-6 [text-shadow:none]" style="animation-delay:620ms">
+
+      <!-- ── Participer au Forum ── -->
+      <a routerLink="/participer"
+         class="group relative inline-flex items-center gap-3 overflow-hidden rounded-2xl
+                bg-gold px-10 py-5 text-lg font-extrabold uppercase tracking-wider text-forest-dark
+                shadow-xl shadow-gold/40 transition-all duration-300
+                hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-gold/55 hover:bg-gold-dark
+                active:translate-y-0 active:shadow-md">
+        <!-- Shimmer au survol -->
+        <span aria-hidden="true"
+              class="pointer-events-none absolute inset-0 -translate-x-full skew-x-[-20deg]
+                     bg-white/25 transition-transform duration-500 group-hover:translate-x-[200%]"></span>
+        <!-- Icône gauche -->
+        <svg class="size-6 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2"
+             stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+          <circle cx="9" cy="7" r="4"/>
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+        </svg>
+        {{ 'hero.ctaRegister' | translate }}
+        <!-- Flèche droite animée -->
+        <svg class="size-5 shrink-0 transition-transform duration-300 group-hover:translate-x-1.5"
+             fill="none" stroke="currentColor" stroke-width="2.5"
+             stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+          <path d="M5 12h14M13 6l6 6-6 6"/>
+        </svg>
+      </a>
+
+      <!-- ── Devenir Sponsor ── -->
+      <a routerLink="/participer" [queryParams]="{ type: 'SPONSOR' }"
+         class="group relative inline-flex items-center gap-3 overflow-hidden rounded-2xl
+                bg-gradient-to-r from-leaf via-leaf-dark to-forest-mid px-10 py-5
+                text-lg font-extrabold uppercase tracking-wider text-white
+                shadow-xl shadow-leaf/40 transition-all duration-300
+                hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-leaf/55
+                active:translate-y-0 active:shadow-md">
+        <!-- Shimmer au survol -->
+        <span aria-hidden="true"
+              class="pointer-events-none absolute inset-0 -translate-x-full skew-x-[-20deg]
+                     bg-white/20 transition-transform duration-500 group-hover:translate-x-[200%]"></span>
+        <!-- Étoile -->
+        <svg class="size-6 shrink-0" fill="none" stroke="currentColor"
+             stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+          <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+        </svg>
+        {{ 'hero.ctaSponsor' | translate }}
+        <svg class="size-5 shrink-0 transition-transform duration-300 group-hover:translate-x-1.5"
+             fill="none" stroke="currentColor" stroke-width="2.5"
+             stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+          <path d="M5 12h14M13 6l6 6-6 6"/>
+        </svg>
+      </a>
+
     </div>
   </div>
 
@@ -58,18 +146,18 @@
 <!-- 2. Chiffres clés -->
 @if (figures().length) {
   <section class="border-t border-white/8 bg-forest-dark text-white">
-    <div class="container-page grid grid-cols-2 gap-px py-0 md:grid-cols-4">
+    <div class="container-page grid grid-cols-3 gap-px py-0">
       @for (figure of figures(); track figure.id; let i = $index) {
-        <div class="animate-fade-in-up flex flex-col items-center gap-3 px-6 py-14 text-center"
-             [style.animation-delay]="i * 120 + 'ms'">
+        <div class="animate-fade-in-up flex flex-col items-center gap-4 px-6 py-16 text-center"
+             [style.animation-delay]="i * 150 + 'ms'">
           <div class="relative">
-            <div class="absolute -inset-4 rounded-full bg-gold/15 blur-xl"></div>
-            <div class="relative text-5xl font-extrabold tabular-nums text-gold drop-shadow-lg sm:text-6xl">
+            <div class="absolute -inset-6 rounded-full bg-gold/20 blur-2xl"></div>
+            <div class="relative text-6xl font-extrabold tabular-nums text-gold drop-shadow-xl sm:text-7xl lg:text-8xl">
               <app-count-up [value]="figure.figure" />
             </div>
           </div>
-          <div class="h-0.5 w-8 rounded-full bg-gradient-to-r from-gold/60 to-transparent"></div>
-          <div class="text-[10px] font-extrabold tracking-[0.3em] text-white/55 uppercase">{{ figure | loc: 'label' }}</div>
+          <div class="h-0.5 w-12 rounded-full bg-gradient-to-r from-gold/70 to-transparent"></div>
+          <div class="text-lg font-extrabold tracking-[0.2em] text-white/80 uppercase sm:text-xl lg:text-2xl">{{ figure | loc: 'label' }}</div>
         </div>
       }
     </div>
@@ -77,58 +165,128 @@
 }
 
 <!-- 3. Présentation + thématiques -->
-<section class="bg-sand py-20 lg:py-28">
+<section id="themes-section" class="bg-sand py-20 lg:py-28">
   <div class="container-page">
-    <div class="grid gap-10 lg:grid-cols-2 lg:items-end">
+    <div id="intro-section" class="grid gap-10 lg:grid-cols-2 lg:items-end">
       <div>
-        <p class="section-eyebrow">{{ 'intro.eyebrow' | translate }}</p>
-        <h2 class="section-title !text-leaf">{{ settings() | loc: 'introTitle' }}</h2>
+        <p class="section-eyebrow">
+          {{ typewriterIntroEyebrow() }}<span
+            class="inline-block w-[2px] align-middle rounded-full bg-leaf/70 ml-0.5 transition-opacity duration-500 delay-500"
+            style="height:0.75em"
+            [class.animate-blink-cursor]="!typewriterIntroEyebrowDone()"
+            [class.opacity-0]="typewriterIntroEyebrowDone()"></span>
+        </p>
+        <h2 class="section-title !text-leaf">
+          {{ typewriterIntroTitle() }}<span
+            class="inline-block w-[3px] align-middle rounded-full bg-leaf/80 ml-1 transition-opacity duration-700 delay-[800ms]"
+            style="height:0.8em"
+            [class.animate-blink-cursor]="!typewriterIntroTitleDone()"
+            [class.opacity-0]="typewriterIntroTitleDone()"></span>
+        </h2>
       </div>
       <div>
-        <p class="text-lg leading-relaxed whitespace-pre-line text-ink/80">{{ settings() | loc: 'introText' }}</p>
+        <p class="text-lg leading-relaxed whitespace-pre-line text-ink/80">
+          {{ typewriterIntroText() }}<span
+            class="inline-block w-[2px] align-middle rounded-full bg-ink/40 ml-0.5 transition-opacity duration-500 delay-500"
+            style="height:0.75em"
+            [class.animate-blink-cursor]="!typewriterIntroTextDone()"
+            [class.opacity-0]="typewriterIntroTextDone()"></span>
+        </p>
         <a routerLink="/a-propos"
            class="mt-6 inline-flex items-center gap-2 font-bold text-leaf transition-all duration-200
                   hover:text-forest hover:gap-3">
-          {{ 'intro.cta' | translate }}
-          <svg class="size-4 transition-transform duration-200 group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          {{ typewriterIntroCta() }}<span
+            class="inline-block w-[2px] align-middle rounded-full bg-leaf/70 ml-0.5 transition-opacity duration-500 delay-500"
+            style="height:0.75em"
+            [class.animate-blink-cursor]="!typewriterIntroCtaDone()"
+            [class.opacity-0]="typewriterIntroCtaDone()"></span>
+          <svg class="size-4" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
       </div>
     </div>
 
-    <p class="section-eyebrow mt-20">{{ 'sectors.eyebrow' | translate }}</p>
-    <h2 class="section-title !text-leaf">{{ 'sectors.title' | translate }}</h2>
-    <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      @for (theme of themes(); track theme.id) {
-        <article class="group overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-black/5 transition hover:-translate-y-1 hover:shadow-xl">
+    <p class="section-eyebrow mt-20 !text-lg !tracking-[0.35em]">
+      {{ typewriterSectorsEyebrow() }}<span
+        class="inline-block w-[2px] align-middle rounded-full bg-leaf/70 ml-0.5 transition-opacity duration-500 delay-500"
+        style="height:0.75em"
+        [class.animate-blink-cursor]="!typewriterSectorsEyebrowDone()"
+        [class.opacity-0]="typewriterSectorsEyebrowDone()"></span>
+    </p>
+    <h2 class="mt-4 text-5xl font-extrabold leading-tight !text-leaf sm:text-6xl lg:text-7xl">
+      {{ typewriterSectorsTitle() }}<span
+        class="inline-block w-[3px] align-middle rounded-full bg-leaf/80 ml-1 transition-opacity duration-700 delay-[1000ms]"
+        style="height:0.8em"
+        [class.animate-blink-cursor]="!typewriterSectorsTitleDone()"
+        [class.opacity-0]="typewriterSectorsTitleDone()"></span>
+    </h2>
+    <div class="mt-10 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+      @for (theme of themes(); track theme.id; let i = $index) {
+        <article class="theme-card float-card group relative flex flex-col overflow-hidden rounded-3xl bg-white
+                        ring-1 ring-black/8 shadow-md
+                        transition-shadow duration-300 hover:shadow-2xl hover:ring-leaf/30"
+                 [style.--float-delay]="(i * 0.65) + 's'">
 
-          <!-- Photo si disponible -->
+          <!-- Barre colorée en bas qui s'étire au survol -->
+          <div class="absolute bottom-0 inset-x-0 h-1 origin-left scale-x-0 rounded-full
+                      bg-gradient-to-r from-leaf via-gold to-leaf
+                      transition-transform duration-500 group-hover:scale-x-100"></div>
+
           @if (theme.imageUrl) {
-            <div class="relative h-44 overflow-hidden">
+            <!-- ── Carte avec photo ── -->
+            <div class="relative h-56 overflow-hidden">
               <img [src]="theme.imageUrl" [alt]="theme | loc: 'title'"
-                   class="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
-              <div class="absolute inset-0 bg-gradient-to-t from-forest/60 to-transparent"></div>
-              <!-- Icône en overlay -->
-              <div class="absolute bottom-3 ltr:left-4 rtl:right-4 flex size-10 items-center justify-center rounded-lg bg-gold text-forest-dark shadow">
-                <svg class="size-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                   class="h-full w-full object-cover transition duration-700 group-hover:scale-110" />
+              <div class="absolute inset-0 bg-gradient-to-t from-forest/85 via-forest/20 to-transparent"></div>
+              <!-- Numéro décoratif -->
+              <span class="absolute top-3 right-4 text-5xl font-black text-white/15 select-none leading-none">
+                {{ i + 1 < 10 ? '0' : '' }}{{ i + 1 }}
+              </span>
+              <!-- Icône -->
+              <div class="absolute bottom-4 ltr:left-5 rtl:right-5
+                          flex size-12 items-center justify-center rounded-2xl
+                          bg-gradient-to-br from-gold to-gold-dark text-forest-dark shadow-xl">
+                <svg class="size-6" fill="none" stroke="currentColor" stroke-width="2"
+                     stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
                   <path [attr.d]="iconPath(theme.icon)" />
                 </svg>
               </div>
             </div>
-            <div class="p-6">
-              <h3 class="text-xl font-bold text-forest">{{ theme | loc: 'title' }}</h3>
-              <p class="mt-2 text-ink/70">{{ theme | loc: 'text' }}</p>
+            <div class="flex flex-1 flex-col p-7">
+              <h3 class="text-2xl font-extrabold text-forest transition-colors duration-200 group-hover:text-leaf">
+                {{ theme | loc: 'title' }}
+              </h3>
+              <p class="mt-3 flex-1 text-base leading-relaxed text-ink/65">{{ theme | loc: 'text' }}</p>
             </div>
+
           } @else {
-            <!-- Pas de photo : affichage icône classique -->
-            <div class="p-7">
-              <div class="flex size-14 items-center justify-center rounded-2xl bg-leaf-muted text-leaf shadow-sm
-                          transition-all duration-300 group-hover:bg-leaf group-hover:text-white group-hover:shadow-md group-hover:shadow-leaf/20">
-                <svg class="size-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+            <!-- ── Carte sans photo ── -->
+            <div class="flex flex-1 flex-col p-8">
+              <!-- Numéro décoratif en fond -->
+              <span class="pointer-events-none absolute -top-2 -right-1 text-[7rem] font-black
+                           leading-none text-leaf/7 select-none transition-colors duration-300
+                           group-hover:text-leaf/12">
+                {{ i + 1 < 10 ? '0' : '' }}{{ i + 1 }}
+              </span>
+
+              <!-- Icône avec dégradé vert -->
+              <div class="relative flex size-16 items-center justify-center rounded-2xl
+                          bg-gradient-to-br from-leaf to-forest-mid text-white
+                          shadow-lg shadow-leaf/25
+                          transition-all duration-300 group-hover:scale-110 group-hover:shadow-xl group-hover:shadow-leaf/35">
+                <svg class="size-8" fill="none" stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
                   <path [attr.d]="iconPath(theme.icon)" />
                 </svg>
               </div>
-              <h3 class="mt-5 text-xl font-bold text-forest transition-colors duration-200 group-hover:text-leaf">{{ theme | loc: 'title' }}</h3>
-              <p class="mt-2 leading-relaxed text-ink/65">{{ theme | loc: 'text' }}</p>
+
+              <!-- Trait doré -->
+              <div class="mt-5 h-1 w-10 rounded-full bg-gradient-to-r from-gold to-leaf
+                          transition-all duration-300 group-hover:w-16"></div>
+
+              <h3 class="mt-4 text-2xl font-extrabold text-forest transition-colors duration-200 group-hover:text-leaf">
+                {{ theme | loc: 'title' }}
+              </h3>
+              <p class="mt-3 flex-1 text-base leading-relaxed text-ink/65">{{ theme | loc: 'text' }}</p>
             </div>
           }
 
@@ -238,11 +396,6 @@
           @if (s.organization) {
             <span class="rounded-full bg-leaf/10 px-3 py-1 text-xs font-bold text-leaf ring-1 ring-leaf/20">
               {{ s.organization }}
-            </span>
-          }
-          @if (s.country) {
-            <span class="rounded-full bg-sand px-3 py-1 text-xs text-ink/55 ring-1 ring-black/8">
-              📍 {{ s.country }}
             </span>
           }
         </div>

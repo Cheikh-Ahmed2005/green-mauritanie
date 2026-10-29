@@ -158,7 +158,6 @@ export const ENTITIES: Record<string, EntityConfig> = {
       { key: 'fullName', label: 'Nom complet', type: 'text', required: true },
       { key: 'organization', label: 'Organisation', type: 'text' },
       ...fr('jobTitle', 'Fonction'),
-      { key: 'country', label: 'Pays', type: 'text' },
       editionField,
       { key: 'photoUrl', label: 'Photo (carrée de préférence)', type: 'image', wide: true },
       ...fr('bio', 'Biographie', 'textarea'),

@@ -89,6 +89,121 @@ body {
   animation: fadeInUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+/* Apparition depuis le haut (eyebrow hero) */
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-18px); }
+  to   { opacity: 1; transform: none; }
+}
+.animate-fade-in-down {
+  animation: fadeInDown 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Zoom léger depuis le centre (titre hero) */
+@keyframes fadeInScale {
+  from { opacity: 0; transform: scale(0.92) translateY(20px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+.animate-fade-in-scale {
+  animation: fadeInScale 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ── Slide reveal gauche / droite (cartes About) ─────────────────────── */
+.slide-reveal-left {
+  opacity: 0;
+  transform: translateX(-52px);
+  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.slide-reveal-right {
+  opacity: 0;
+  transform: translateX(52px);
+  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.slide-reveal-left.in-view,
+.slide-reveal-right.in-view {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* ── Flottement des cartes opportunités ──────────────────────────────── */
+@keyframes floatCard {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-12px); }
+}
+.float-card {
+  animation: floatCard 3.8s ease-in-out infinite;
+  animation-delay: var(--float-delay, 0s);
+  will-change: transform;
+}
+.float-card:hover {
+  animation-play-state: paused;
+  transform: translateY(-14px) !important;
+}
+
+/* ── Timeline trajectoire ────────────────────────────────────────────── */
+@keyframes popIn {
+  0%   { opacity: 0; transform: scale(0.2) translateY(24px); }
+  65%  { transform: scale(1.18) translateY(-6px); }
+  82%  { transform: scale(0.94) translateY(2px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+.journey-step {
+  opacity: 0;
+  transform: scale(0.2) translateY(24px);
+  transition: none;
+}
+.journey-step.in-view {
+  animation: popIn 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes drawLine {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+.journey-line {
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.journey-line.in-view {
+  animation: drawLine 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ── Scroll reveal (thématiques) ─────────────────────────────────────── */
+/* Caché par défaut ; la classe .in-view est ajoutée par IntersectionObserver */
+.section-reveal,
+.theme-card,
+.journey-step {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.section-reveal.in-view,
+.theme-card.in-view,
+.journey-step.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Clignotement du curseur typewriter */
+@keyframes blinkCursor {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+.animate-blink-cursor {
+  animation: blinkCursor 0.75s step-end infinite;
+}
+
+/* Lueur dorée pulsante sur le titre hero */
+@keyframes heroGlow {
+  0%, 100% { text-shadow: 0 2px 20px rgb(0 0 0/0.65); }
+  50%       { text-shadow: 0 2px 20px rgb(0 0 0/0.65), 0 0 60px rgba(245,166,35,0.18), 0 0 120px rgba(245,166,35,0.08); }
+}
+.animate-hero-glow {
+  animation: heroGlow 5s ease-in-out infinite;
+}
+
 /* Ligne dorée qui s'étire (section partenaires) */
 @keyframes expandWidth {
   from { width: 0; opacity: 0; }
