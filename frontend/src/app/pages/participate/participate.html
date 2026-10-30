@@ -8,6 +8,19 @@
   <!-- Orbes -->
   <div class="pointer-events-none absolute -top-40 -right-40 size-[36rem] rounded-full bg-gold/12 blur-3xl" aria-hidden="true"></div>
   <div class="pointer-events-none absolute -bottom-40 -left-40 size-[30rem] rounded-full bg-leaf/15 blur-3xl" aria-hidden="true"></div>
+  <div class="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 size-[22rem] rounded-full bg-forest/25 blur-3xl" aria-hidden="true"></div>
+
+  <!-- Cercles décoratifs -->
+  <div class="pointer-events-none absolute top-12 right-16 opacity-60" aria-hidden="true">
+    <div class="size-64 rounded-full border-[3px] border-dashed border-gold animate-spin-slow" style="animation-duration:30s"></div>
+    <div class="absolute inset-6 rounded-full border-2 border-dashed border-leaf animate-spin-slow" style="animation-direction:reverse;animation-duration:20s"></div>
+    <div class="absolute inset-14 rounded-full border-2 border-dashed border-white/70 animate-spin-slow" style="animation-duration:15s"></div>
+  </div>
+  <div class="pointer-events-none absolute bottom-24 left-12 opacity-45" aria-hidden="true">
+    <div class="size-40 rounded-full border-2 border-dashed border-white animate-spin-slow" style="animation-duration:25s"></div>
+    <div class="absolute inset-5 rounded-full border-2 border-dashed border-gold/80 animate-spin-slow" style="animation-direction:reverse;animation-duration:18s"></div>
+    <div class="absolute inset-10 rounded-full border border-dashed border-leaf/70 animate-spin-slow" style="animation-duration:12s"></div>
+  </div>
 
   <!-- Grille décorative -->
   <div class="pointer-events-none absolute inset-0 opacity-[0.04]"
@@ -42,8 +55,12 @@
     </p>
   </div>
 
-  <!-- Vague de transition -->
-  <div class="absolute bottom-0 inset-x-0 h-16 bg-gradient-to-t from-forest-dark/40 to-transparent"></div>
+  <!-- Vague de transition SVG -->
+  <div class="pointer-events-none absolute bottom-0 inset-x-0" style="height:80px;margin-bottom:-1px" aria-hidden="true">
+    <svg viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" class="h-full w-full">
+      <path d="M0,40 C360,80 720,0 1080,40 C1260,60 1350,30 1440,40 L1440,80 L0,80 Z" fill="#0e4d38"/>
+    </svg>
+  </div>
 </section>
 
 <!-- ══════════════════════════════════════
@@ -52,6 +69,24 @@
 <section class="relative overflow-hidden bg-gradient-to-br from-forest via-forest-mid to-leaf py-16">
   <div class="pointer-events-none absolute -top-32 right-0 size-[28rem] rounded-full bg-leaf/40 blur-3xl" aria-hidden="true"></div>
   <div class="pointer-events-none absolute -bottom-32 left-0 size-[24rem] rounded-full bg-forest-dark/50 blur-3xl" aria-hidden="true"></div>
+  <div class="pointer-events-none absolute top-1/2 right-1/4 size-[18rem] rounded-full bg-gold/8 blur-3xl" aria-hidden="true"></div>
+
+  <!-- Cercles décoratifs -->
+  <div class="pointer-events-none absolute top-16 left-8 opacity-50" aria-hidden="true">
+    <div class="size-56 rounded-full border-[3px] border-dashed border-leaf animate-spin-slow" style="animation-duration:35s"></div>
+    <div class="absolute inset-6 rounded-full border-2 border-dashed border-gold/80 animate-spin-slow" style="animation-direction:reverse;animation-duration:22s"></div>
+    <div class="absolute inset-14 rounded-full border-2 border-dashed border-white/60 animate-spin-slow" style="animation-duration:16s"></div>
+  </div>
+  <div class="pointer-events-none absolute bottom-16 right-12 opacity-40" aria-hidden="true">
+    <div class="size-44 rounded-full border-2 border-dashed border-white animate-spin-slow" style="animation-duration:28s"></div>
+    <div class="absolute inset-5 rounded-full border-2 border-dashed border-gold/80 animate-spin-slow" style="animation-direction:reverse;animation-duration:20s"></div>
+    <div class="absolute inset-11 rounded-full border border-dashed border-leaf/70 animate-spin-slow" style="animation-duration:14s"></div>
+  </div>
+
+  <!-- Grille décorative -->
+  <div class="pointer-events-none absolute inset-0 opacity-[0.03]"
+       style="background-image:linear-gradient(rgba(255,255,255,.5) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.5) 1px,transparent 1px);background-size:60px 60px"
+       aria-hidden="true"></div>
 
   <div class="container-page relative max-w-5xl">
 

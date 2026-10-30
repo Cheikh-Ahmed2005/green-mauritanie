@@ -6,11 +6,25 @@ import { Photo } from '../core/models';
 @Component({
   selector: 'app-photo-gallery',
   imports: [LocPipe],
+  styles: [`
+    @keyframes photoIn {
+      from { opacity: 0; transform: translateY(32px) scale(0.94); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .photo-item {
+      animation: photoIn 0.6s cubic-bezier(0.34, 1.3, 0.64, 1) both;
+    }
+  `],
   template: `
     <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
       @for (photo of photos(); track photo.id; let i = $index) {
-        <button type="button" class="group aspect-[4/3] overflow-hidden rounded-xl bg-sand" (click)="index.set(i)">
-          <img [src]="photo.url" [alt]="photo | loc: 'caption'" class="size-full object-cover transition group-hover:scale-105" loading="lazy" />
+        <button type="button"
+                class="photo-item group aspect-[4/3] overflow-hidden rounded-xl bg-sand shadow-sm hover:shadow-xl transition-shadow duration-300"
+                [style.animation-delay]="(i * 80) + 'ms'"
+                (click)="index.set(i)">
+          <img [src]="photo.url" [alt]="photo | loc: 'caption'"
+               class="size-full object-cover transition duration-500 group-hover:scale-110"
+               loading="lazy" />
         </button>
       }
     </div>

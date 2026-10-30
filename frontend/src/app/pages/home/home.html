@@ -131,6 +131,13 @@
      [attr.aria-label]="'hero.scroll' | translate">
     <svg class="size-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6" /></svg>
   </a>
+
+  <!-- Vague → section Forum -->
+  <div class="pointer-events-none absolute bottom-0 inset-x-0 z-0" style="height:60px; margin-bottom:-1px;">
+    <svg viewBox="0 0 1440 60" preserveAspectRatio="none" style="width:100%;height:100%;display:block;" fill="#072d1e">
+      <path d="M0,30 C480,60 960,0 1440,30 L1440,60 L0,60 Z"/>
+    </svg>
+  </div>
 </section>
 
 <!-- 1 bis. Sous la vidéo : présentation courte + compte à rebours -->
@@ -145,7 +152,7 @@
 
 <!-- 2. Chiffres clés -->
 @if (figures().length) {
-  <section class="border-t border-white/8 bg-forest-dark text-white">
+  <section class="relative overflow-hidden border-t border-white/8 bg-forest-dark text-white">
     <div class="container-page grid grid-cols-3 gap-px py-0">
       @for (figure of figures(); track figure.id; let i = $index) {
         <div class="animate-fade-in-up flex flex-col items-center gap-4 px-6 py-16 text-center"
@@ -161,11 +168,18 @@
         </div>
       }
     </div>
+
+    <!-- Vague → section Thématiques -->
+    <div class="pointer-events-none absolute bottom-0 inset-x-0" style="height:60px; margin-bottom:-1px;">
+      <svg viewBox="0 0 1440 60" preserveAspectRatio="none" style="width:100%;height:100%;display:block;" fill="#f3f0e8">
+        <path d="M0,30 C240,60 480,0 720,30 C960,60 1200,0 1440,30 L1440,60 L0,60 Z"/>
+      </svg>
+    </div>
   </section>
 }
 
 <!-- 3. Présentation + thématiques -->
-<section id="themes-section" class="bg-sand py-20 lg:py-28">
+<section id="themes-section" class="relative overflow-hidden bg-sand py-20 lg:py-28">
   <div class="container-page">
     <div id="intro-section" class="grid gap-10 lg:grid-cols-2 lg:items-end">
       <div>
@@ -294,10 +308,17 @@
       }
     </div>
   </div>
+
+  <!-- Vague → section Speakers -->
+  <div class="pointer-events-none absolute bottom-0 inset-x-0" style="height:60px; margin-bottom:-1px;">
+    <svg viewBox="0 0 1440 60" preserveAspectRatio="none" style="width:100%;height:100%;display:block;" fill="#ffffff">
+      <path d="M0,30 C360,0 1080,60 1440,30 L1440,60 L0,60 Z"/>
+    </svg>
+  </div>
 </section>
 
 <!-- 4. Speakers -->
-<section class="py-20 lg:py-28">
+<section class="relative overflow-hidden bg-white py-20 lg:py-28">
   <div class="container-page">
     <div class="flex flex-wrap items-end justify-between gap-4">
       <div>
@@ -344,6 +365,13 @@
         }
       }
     </div>
+  </div>
+
+  <!-- Vague → section Partenaires -->
+  <div class="pointer-events-none absolute bottom-0 inset-x-0" style="height:60px; margin-bottom:-1px;">
+    <svg viewBox="0 0 1440 60" preserveAspectRatio="none" style="width:100%;height:100%;display:block;" fill="#072d1e">
+      <path d="M0,30 C240,60 480,0 720,30 C960,60 1200,0 1440,30 L1440,60 L0,60 Z"/>
+    </svg>
   </div>
 </section>
 
@@ -502,6 +530,13 @@
   } @else {
     <p class="mt-6 text-center text-white/50">{{ 'partners.empty' | translate }}</p>
   }
+
+  <!-- Vague → section Pourquoi participer -->
+  <div class="pointer-events-none absolute bottom-0 inset-x-0" style="height:60px; margin-bottom:-1px;">
+    <svg viewBox="0 0 1440 60" preserveAspectRatio="none" style="width:100%;height:100%;display:block;" fill="#0e4d38">
+      <path d="M0,30 C480,0 960,60 1440,30 L1440,60 L0,60 Z"/>
+    </svg>
+  </div>
 </section>
 
 <!-- 6. Pourquoi participer -->
@@ -544,12 +579,19 @@
       }
     </div>
   </div>
+
+  <!-- Vague → section Façons de participer -->
+  <div class="pointer-events-none absolute bottom-0 inset-x-0" style="height:60px; margin-bottom:-1px;">
+    <svg viewBox="0 0 1440 60" preserveAspectRatio="none" style="width:100%;height:100%;display:block;" fill="#f3f0e8">
+      <path d="M0,30 C240,60 480,0 720,30 C960,60 1200,0 1440,30 L1440,60 L0,60 Z"/>
+    </svg>
+  </div>
 </section>
 }
 
 <!-- 7. Les façons de participer (seulement les types ouverts) -->
 @if (options().length) {
-<section class="bg-sand py-24 lg:py-36">
+<section class="relative overflow-hidden bg-sand py-24 lg:py-36">
   <div class="container-page">
     <div class="text-center">
       <p class="animate-fade-in-up section-eyebrow !text-xl !tracking-[0.3em]">{{ 'participate.eyebrow' | translate }}</p>
@@ -572,6 +614,13 @@
         </a>
       }
     </div>
+  </div>
+
+  <!-- Vague → section Actualités -->
+  <div class="pointer-events-none absolute bottom-0 inset-x-0" style="height:60px; margin-bottom:-1px;">
+    <svg viewBox="0 0 1440 60" preserveAspectRatio="none" style="width:100%;height:100%;display:block;" fill="#ffffff">
+      <path d="M0,30 C360,0 1080,60 1440,30 L1440,60 L0,60 Z"/>
+    </svg>
   </div>
 </section>
 }

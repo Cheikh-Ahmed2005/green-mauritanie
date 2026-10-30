@@ -20,81 +20,132 @@ function tierColor(tier: string): string {
 @Component({
   selector: 'app-partner-logos',
   imports: [TranslatePipe],
+  styles: [`
+    @keyframes partnerIn {
+      from { opacity: 0; transform: translateY(32px) scale(0.92); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .partner-card {
+      opacity: 0;
+    }
+    .partner-card.in-view {
+      animation: partnerIn 0.6s cubic-bezier(0.34, 1.3, 0.64, 1) both;
+    }
+    .partner-card::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(18,183,106,0.06), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.3s;
+      pointer-events: none;
+    }
+    .partner-card:hover::after { opacity: 1; }
+
+    .group-header-line {
+      height: 1px;
+      flex: 1;
+      background: linear-gradient(90deg, transparent, rgba(245,166,35,0.4), transparent);
+    }
+  `],
   template: `
     @for (group of groups(); track group.type) {
-
-      <!-- En-tête de groupe -->
       <div class="mt-16 first:mt-0">
-        <div class="flex items-center gap-4">
-          <div class="h-px flex-1 bg-leaf/20"></div>
-          <h3 class="px-4 text-base font-extrabold tracking-widest text-leaf uppercase">
-            {{ 'partnerTypes.' + group.type | translate }}
-          </h3>
-          <div class="h-px flex-1 bg-leaf/20"></div>
+
+        <!-- En-tête de groupe premium -->
+        <div class="flex items-center gap-4 mb-10">
+          <div class="group-header-line"></div>
+          <div class="flex items-center gap-2.5 rounded-full px-5 py-2"
+               style="background: rgba(245,166,35,0.08); border: 1px solid rgba(245,166,35,0.25);">
+            <span class="relative flex size-2">
+              <span class="absolute inline-flex size-full animate-ping rounded-full bg-gold/60 opacity-75"></span>
+              <span class="relative inline-flex size-2 rounded-full bg-gold"></span>
+            </span>
+            <h3 class="text-xs font-extrabold tracking-[0.3em] uppercase"
+                style="color: #d48c0f;">
+              {{ 'partnerTypes.' + group.type | translate }}
+            </h3>
+          </div>
+          <div class="group-header-line"></div>
         </div>
 
-        <!-- Institutionnels : grandes cartes centrées -->
+        <!-- Institutionnels : grandes cartes -->
         @if (group.type === 'INSTITUTIONAL') {
-          <div class="mt-8 flex flex-wrap justify-center gap-5">
+          <div class="flex flex-wrap justify-center gap-6">
             @for (partner of group.partners; track partner.id; let i = $index) {
               <a [href]="partner.website || null" [attr.target]="partner.website ? '_blank' : null" rel="noopener"
-                 class="animate-logo-in group relative flex h-64 w-80 shrink-0 overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-black/8 transition duration-200 hover:-translate-y-1 hover:shadow-lg hover:ring-leaf/40"
-                 [style.animation-delay]="i * 150 + 'ms'">
-                @if (partner.logoUrl) {
-                  <img [src]="partner.logoUrl" [alt]="partner.name"
-                       class="h-full w-full object-cover transition duration-300 group-hover:scale-105"
-                       loading="lazy" />
-                } @else {
-                  <span class="text-center text-base font-extrabold text-forest">{{ partner.name }}</span>
-                }
-                @if (partner.tier) {
-                  <span class="rounded-full px-2.5 py-0.5 text-[10px] font-bold tracking-widest uppercase ring-1 {{ tierColor(partner.tier) }}">
-                    {{ partner.tier }}
-                  </span>
-                }
-              </a>
-            }
-          </div>
-        }
-
-        <!-- Sponsors : cartes moyennes centrées -->
-        @if (group.type === 'SPONSOR') {
-          <div class="mt-8 flex flex-wrap justify-center gap-4">
-            @for (partner of group.partners; track partner.id; let i = $index) {
-              <a [href]="partner.website || null" [attr.target]="partner.website ? '_blank' : null" rel="noopener"
-                 class="animate-logo-in group relative flex h-44 w-56 shrink-0 overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-black/8 transition duration-200 hover:-translate-y-1 hover:shadow-md hover:ring-gold/50"
-                 [style.animation-delay]="i * 150 + 'ms'">
-                @if (partner.tier) {
-                  <span class="absolute top-2 right-2 z-10 rounded-full px-2 py-0.5 text-[9px] font-extrabold tracking-widest uppercase ring-1 {{ tierColor(partner.tier) }}">
-                    {{ partner.tier }}
-                  </span>
-                }
-                @if (partner.logoUrl) {
-                  <img [src]="partner.logoUrl" [alt]="partner.name"
-                       class="h-full w-full object-cover transition duration-300 group-hover:scale-105"
-                       loading="lazy" />
-                } @else {
-                  <span class="text-center text-sm font-bold text-forest">{{ partner.name }}</span>
-                }
-              </a>
-            }
-          </div>
-        }
-
-        <!-- Partenaires & Médias : petites cartes centrées -->
-        @if (group.type === 'PARTNER' || group.type === 'MEDIA') {
-          <div class="mt-8 flex flex-wrap justify-center gap-3">
-            @for (partner of group.partners; track partner.id; let i = $index) {
-              <a [href]="partner.website || null" [attr.target]="partner.website ? '_blank' : null" rel="noopener"
-                 class="animate-logo-in group flex h-36 w-44 shrink-0 overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-black/8 transition duration-200 hover:-translate-y-0.5 hover:shadow-md hover:ring-leaf/30"
+                 class="partner-card group relative flex h-64 w-80 shrink-0 items-center justify-center
+                        overflow-hidden rounded-3xl bg-white
+                        transition-all duration-400 hover:-translate-y-2 hover:shadow-2xl"
+                 style="box-shadow: 0 4px 24px rgba(0,0,0,0.08); border: 1px solid rgba(0,0,0,0.06);"
                  [style.animation-delay]="i * 120 + 'ms'">
                 @if (partner.logoUrl) {
                   <img [src]="partner.logoUrl" [alt]="partner.name"
-                       class="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+                       class="h-full w-full object-contain p-6 transition duration-500 group-hover:scale-105"
                        loading="lazy" />
                 } @else {
-                  <span class="text-center text-xs font-bold text-forest leading-tight">{{ partner.name }}</span>
+                  <span class="text-center text-base font-extrabold text-forest px-4">{{ partner.name }}</span>
                 }
+                @if (partner.tier) {
+                  <span class="absolute top-3 right-3 rounded-full px-2.5 py-1 text-[10px] font-extrabold tracking-widest uppercase ring-1 {{ tierColor(partner.tier) }}">
+                    {{ partner.tier }}
+                  </span>
+                }
+                <!-- Bordure verte au bas au hover -->
+                <div class="absolute bottom-0 inset-x-0 h-[3px] origin-left scale-x-0 transition-transform duration-400 group-hover:scale-x-100"
+                     style="background: linear-gradient(90deg, #12b76a, #f5a623);"></div>
+              </a>
+            }
+          </div>
+        }
+
+        <!-- Sponsors : cartes moyennes -->
+        @if (group.type === 'SPONSOR') {
+          <div class="flex flex-wrap justify-center gap-5">
+            @for (partner of group.partners; track partner.id; let i = $index) {
+              <a [href]="partner.website || null" [attr.target]="partner.website ? '_blank' : null" rel="noopener"
+                 class="partner-card group relative flex h-44 w-56 shrink-0 items-center justify-center
+                        overflow-hidden rounded-2xl bg-white
+                        transition-all duration-400 hover:-translate-y-2 hover:shadow-xl"
+                 style="box-shadow: 0 3px 16px rgba(0,0,0,0.07); border: 1px solid rgba(245,166,35,0.15);"
+                 [style.animation-delay]="i * 110 + 'ms'">
+                @if (partner.tier) {
+                  <span class="absolute top-2.5 right-2.5 z-10 rounded-full px-2 py-0.5 text-[9px] font-extrabold tracking-widest uppercase ring-1 {{ tierColor(partner.tier) }}">
+                    {{ partner.tier }}
+                  </span>
+                }
+                @if (partner.logoUrl) {
+                  <img [src]="partner.logoUrl" [alt]="partner.name"
+                       class="h-full w-full object-contain p-5 transition duration-500 group-hover:scale-105"
+                       loading="lazy" />
+                } @else {
+                  <span class="text-center text-sm font-bold text-forest px-3">{{ partner.name }}</span>
+                }
+                <div class="absolute bottom-0 inset-x-0 h-[2px] origin-left scale-x-0 transition-transform duration-400 group-hover:scale-x-100"
+                     style="background: linear-gradient(90deg, #f5a623, #12b76a);"></div>
+              </a>
+            }
+          </div>
+        }
+
+        <!-- Partenaires & Médias : petites cartes -->
+        @if (group.type === 'PARTNER' || group.type === 'MEDIA') {
+          <div class="flex flex-wrap justify-center gap-4">
+            @for (partner of group.partners; track partner.id; let i = $index) {
+              <a [href]="partner.website || null" [attr.target]="partner.website ? '_blank' : null" rel="noopener"
+                 class="partner-card group relative flex h-32 w-44 shrink-0 items-center justify-center
+                        overflow-hidden rounded-2xl bg-white
+                        transition-all duration-400 hover:-translate-y-1.5 hover:shadow-lg"
+                 style="box-shadow: 0 2px 12px rgba(0,0,0,0.06); border: 1px solid rgba(0,0,0,0.06);"
+                 [style.animation-delay]="i * 90 + 'ms'">
+                @if (partner.logoUrl) {
+                  <img [src]="partner.logoUrl" [alt]="partner.name"
+                       class="h-full w-full object-contain p-4 transition duration-500 group-hover:scale-108"
+                       loading="lazy" />
+                } @else {
+                  <span class="text-center text-xs font-bold text-forest leading-tight px-3">{{ partner.name }}</span>
+                }
+                <div class="absolute bottom-0 inset-x-0 h-[2px] origin-left scale-x-0 transition-transform duration-400 group-hover:scale-x-100"
+                     style="background: linear-gradient(90deg, #12b76a, #f5a623);"></div>
               </a>
             }
           </div>
@@ -132,7 +183,7 @@ export class PartnerLogos implements AfterViewInit, OnDestroy {
       { threshold: 0.15 },
     );
 
-    const cards = this.el.nativeElement.querySelectorAll('.animate-logo-in');
+    const cards = this.el.nativeElement.querySelectorAll('.partner-card');
     cards.forEach((card: Element) => this.observer!.observe(card));
   }
 
