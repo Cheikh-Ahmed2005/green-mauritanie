@@ -183,12 +183,12 @@ import { SiteService } from '../../core/site.service';
           </p>
         </div>
 
-        <div class="grid gap-8 lg:gap-10 lg:grid-cols-[1fr_2fr] items-start">
+        <div class="grid grid-cols-1 gap-8 lg:gap-10 lg:grid-cols-[1fr_2fr] items-start">
 
           <!-- ══════════════════════════════════
                CARTE INFOS — glassmorphisme
           ══════════════════════════════════ -->
-          <aside class="animate-slide-in-left self-start rounded-3xl p-8 text-white shadow-2xl
+          <aside class="animate-slide-in-left min-w-0 self-start rounded-3xl p-6 text-white shadow-2xl sm:p-8
                         transition-all duration-500 space-y-5"
                  style="background: linear-gradient(145deg, #0e4d38 0%, #1a6b50 50%, #072d1e 100%);
                         border: 1px solid rgba(245,166,35,0.25);
@@ -230,7 +230,7 @@ import { SiteService } from '../../core/site.service';
                   </div>
                   <div>
                     <p class="text-xs font-bold tracking-widest text-gold/70 uppercase">Email</p>
-                    <p class="text-base font-semibold text-white mt-0.5">{{ s.contactEmail }}</p>
+                    <p class="text-base font-semibold text-white mt-0.5 break-all">{{ s.contactEmail }}</p>
                   </div>
                 </a>
               }
@@ -283,7 +283,7 @@ import { SiteService } from '../../core/site.service';
           <!-- ══════════════════════════════════
                FORMULAIRE — glassmorphisme
           ══════════════════════════════════ -->
-          <div class="animate-slide-in-right rounded-3xl p-8 shadow-2xl sm:p-10 transition-all duration-500"
+          <div class="animate-slide-in-right min-w-0 rounded-3xl p-6 shadow-2xl sm:p-10 transition-all duration-500"
                style="animation-delay:150ms; background: rgba(255,255,255,0.92); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.8);">
 
             @if (status() === 'done') {

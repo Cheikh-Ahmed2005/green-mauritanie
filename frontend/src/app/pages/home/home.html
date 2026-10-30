@@ -36,7 +36,7 @@
     <div class="animate-fade-in-down mt-4 h-px w-16 rounded-full bg-gradient-to-r from-gold to-transparent opacity-70" style="animation-delay:120ms"></div>
 
     <!-- Titre principal : zoom + lueur dorée pulsante + typewriter lettre par lettre -->
-    <h1 class="animate-fade-in-scale animate-hero-glow mt-5 whitespace-nowrap text-5xl leading-[1.1] font-extrabold
+    <h1 class="animate-fade-in-scale animate-hero-glow mt-5 text-balance text-4xl leading-[1.1] font-extrabold
                sm:text-6xl lg:text-7xl xl:text-8xl
                [text-shadow:0_3px_24px_rgb(0_0_0/0.7)]"
         style="animation-delay:200ms">
@@ -160,16 +160,16 @@
   <section class="relative overflow-hidden border-t border-white/8 bg-forest-dark text-white">
     <div class="container-page grid grid-cols-3 gap-px py-0">
       @for (figure of figures(); track figure.id; let i = $index) {
-        <div class="animate-fade-in-up flex flex-col items-center gap-4 px-6 py-16 text-center"
+        <div class="animate-fade-in-up flex min-w-0 flex-col items-center gap-3 px-1 py-10 text-center sm:gap-4 sm:px-6 sm:py-16"
              [style.animation-delay]="i * 150 + 'ms'">
           <div class="relative">
             <div class="absolute -inset-6 rounded-full bg-gold/20 blur-2xl"></div>
-            <div class="relative text-6xl font-extrabold tabular-nums text-gold drop-shadow-xl sm:text-7xl lg:text-8xl">
+            <div class="relative text-3xl font-extrabold tabular-nums text-gold drop-shadow-xl sm:text-7xl lg:text-8xl">
               <app-count-up [value]="figure.figure" />
             </div>
           </div>
           <div class="h-0.5 w-12 rounded-full bg-gradient-to-r from-gold/70 to-transparent"></div>
-          <div class="text-lg font-extrabold tracking-[0.2em] text-white/80 uppercase sm:text-xl lg:text-2xl">{{ figure | loc: 'label' }}</div>
+          <div class="text-[10px] font-extrabold tracking-[0.1em] text-white/80 uppercase sm:text-xl sm:tracking-[0.2em] lg:text-2xl">{{ figure | loc: 'label' }}</div>
         </div>
       }
     </div>

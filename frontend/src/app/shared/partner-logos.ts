@@ -73,7 +73,7 @@ function tierColor(tier: string): string {
           <div class="flex flex-wrap justify-center gap-6">
             @for (partner of group.partners; track partner.id; let i = $index) {
               <a [href]="partner.website || null" [attr.target]="partner.website ? '_blank' : null" rel="noopener"
-                 class="partner-card group relative flex h-64 w-80 shrink-0 items-center justify-center
+                 class="partner-card group relative flex h-48 w-full max-w-80 shrink-0 items-center sm:h-64 sm:w-80 justify-center
                         overflow-hidden rounded-3xl bg-white
                         transition-all duration-400 hover:-translate-y-2 hover:shadow-2xl"
                  style="box-shadow: 0 4px 24px rgba(0,0,0,0.08); border: 1px solid rgba(0,0,0,0.06);"
@@ -103,7 +103,7 @@ function tierColor(tier: string): string {
           <div class="flex flex-wrap justify-center gap-5">
             @for (partner of group.partners; track partner.id; let i = $index) {
               <a [href]="partner.website || null" [attr.target]="partner.website ? '_blank' : null" rel="noopener"
-                 class="partner-card group relative flex h-44 w-56 shrink-0 items-center justify-center
+                 class="partner-card group relative flex h-32 w-[calc(50%-0.625rem)] shrink-0 items-center sm:h-44 sm:w-56 justify-center
                         overflow-hidden rounded-2xl bg-white
                         transition-all duration-400 hover:-translate-y-2 hover:shadow-xl"
                  style="box-shadow: 0 3px 16px rgba(0,0,0,0.07); border: 1px solid rgba(245,166,35,0.15);"
@@ -132,7 +132,7 @@ function tierColor(tier: string): string {
           <div class="flex flex-wrap justify-center gap-4">
             @for (partner of group.partners; track partner.id; let i = $index) {
               <a [href]="partner.website || null" [attr.target]="partner.website ? '_blank' : null" rel="noopener"
-                 class="partner-card group relative flex h-32 w-44 shrink-0 items-center justify-center
+                 class="partner-card group relative flex h-28 w-[calc(50%-0.5rem)] shrink-0 items-center sm:h-32 sm:w-44 justify-center
                         overflow-hidden rounded-2xl bg-white
                         transition-all duration-400 hover:-translate-y-1.5 hover:shadow-lg"
                  style="box-shadow: 0 2px 12px rgba(0,0,0,0.06); border: 1px solid rgba(0,0,0,0.06);"
