@@ -9,3 +9,6 @@ scripts/.donnees_test_ids.json
 # Divers
 *.log
 __pycache__/
+
+# Accès serveur (secrets, jamais versionné)
+server.txt

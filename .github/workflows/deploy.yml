@@ -1,0 +1,58 @@
+name: Déploiement
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency: deploiement
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: maven
+
+      - name: Build du front
+        working-directory: frontend
+        run: |
+          npm ci
+          npx ng build --output-path dist
+
+      - name: Build du backend
+        working-directory: backend
+        run: sh mvnw -B -DskipTests package
+
+      - name: Accès SSH
+        run: |
+          install -m 700 -d ~/.ssh
+          echo "${{ secrets.DEPLOY_SSH_KEY }}" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          echo "${{ secrets.DEPLOY_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
+
+      - name: Envoi sur le serveur
+        env:
+          SERVER: springapp@${{ secrets.DEPLOY_HOST }}
+        run: |
+          rsync -az --delete frontend/dist/browser/ $SERVER:/var/www/greenmauritania/
+          rsync -az --delete frontend/dist/browser/ $SERVER:/var/www/greenmauritania-admin/
+          rsync -az backend/target/backend-0.0.1-SNAPSHOT.jar $SERVER:/home/greenmauritania/be/app.jar.new
+          ssh $SERVER 'mv /home/greenmauritania/be/app.jar.new /home/greenmauritania/be/app.jar && sudo /usr/bin/systemctl restart greenmauritania-be'
+
+      - name: Vérification
+        env:
+          SERVER: springapp@${{ secrets.DEPLOY_HOST }}
+        run: |
+          ssh $SERVER 'for i in $(seq 1 30); do curl -fs -o /dev/null http://127.0.0.1:8080/api/public/site && exit 0; sleep 3; done; journalctl -u greenmauritania-be -n 50 --no-pager; exit 1'
