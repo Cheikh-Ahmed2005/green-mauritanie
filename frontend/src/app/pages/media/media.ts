@@ -13,22 +13,58 @@ import { PhotoGallery } from '../../shared/photo-gallery';
   selector: 'app-media',
   imports: [PageHeader, PhotoGallery, TranslatePipe, RouterLink, LocPipe],
   template: `
-    <app-page-header [eyebrow]="'media.eyebrow' | translate" [title]="'media.title' | translate" />
+    <app-page-header [eyebrow]="'media.eyebrow' | translate" [title]="'media.title' | translate" bgImage="/media-bg.jpeg" />
 
-    <!-- ── Section Actualités : fond blanc avec décoration subtile ───── -->
-    <section class="relative overflow-hidden bg-white py-20">
-      <!-- Blobs décoratifs très discrets -->
-      <div class="pointer-events-none absolute -top-32 -right-32 size-[30rem] rounded-full bg-leaf/5 blur-3xl" aria-hidden="true"></div>
-      <div class="pointer-events-none absolute -bottom-32 -left-32 size-[30rem] rounded-full bg-forest/4 blur-3xl" aria-hidden="true"></div>
-      <!-- Ligne dégradée en bas de section -->
-      <div class="pointer-events-none absolute bottom-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-leaf/20 to-transparent" aria-hidden="true"></div>
+    <!-- ── Section Actualités ───── -->
+    <section class="relative overflow-hidden py-24 lg:py-36 min-h-[500px] bg-gradient-to-br from-leaf/8 via-white to-gold/8">
 
-      <div class="container-page relative">
-        <p class="animate-fade-in-up section-eyebrow">{{ 'media.eyebrow' | translate }}</p>
-        <h2 class="animate-fade-in-up section-title !text-leaf" style="animation-delay:100ms">{{ 'news.title' | translate }}</h2>
-        <div class="animate-expand-width mt-3 h-0.5 rounded-full bg-gradient-to-r from-leaf to-transparent" style="animation-delay:200ms"></div>
+      <!-- Orbes décoratifs -->
+      <div aria-hidden="true" class="pointer-events-none absolute -top-40 -left-40 size-[35rem] rounded-full bg-leaf/15 blur-3xl"></div>
+      <div aria-hidden="true" class="pointer-events-none absolute -bottom-40 -right-40 size-[35rem] rounded-full bg-gold/10 blur-3xl"></div>
+      <div aria-hidden="true" class="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 size-[50rem] rounded-full bg-forest/5 blur-3xl"></div>
 
-        <div class="mt-14 flex flex-col gap-10">
+      <!-- Cercles décoratifs tournants -->
+      <div aria-hidden="true" class="pointer-events-none absolute top-12 right-12 hidden lg:block">
+        <div class="animate-spin-slow size-48 rounded-full border-2 border-dashed border-leaf/20"></div>
+      </div>
+      <div aria-hidden="true" class="pointer-events-none absolute bottom-16 left-16 hidden lg:block">
+        <div class="animate-spin-slow size-32 rounded-full border-2 border-dashed border-gold/20" style="animation-direction:reverse"></div>
+      </div>
+
+      <!-- Points décoratifs -->
+      <div aria-hidden="true" class="pointer-events-none absolute top-24 left-1/4 hidden lg:grid grid-cols-3 gap-3">
+        @for (n of [1,2,3,4,5,6,7,8,9]; track n) {
+          <div class="size-2 rounded-full bg-forest/20"></div>
+        }
+      </div>
+
+      <div class="relative container-page">
+
+        <!-- Badge eyebrow -->
+        <div class="animate-fade-in-up inline-flex items-center gap-3 rounded-full border border-leaf/30 bg-white px-6 py-3 shadow-md">
+          <span class="relative flex size-3">
+            <span class="absolute inline-flex size-full animate-ping rounded-full bg-leaf/60 opacity-75"></span>
+            <span class="relative inline-flex size-3 rounded-full bg-leaf"></span>
+          </span>
+          <svg class="size-5 text-forest" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 7.5h1.5m-1.5 3h1.5m-7.5 3h7.5m-7.5 3h7.5m3-9h3.375c.621 0 1.125.504 1.125 1.125V18a2.25 2.25 0 0 1-2.25 2.25M16.5 7.5V18a2.25 2.25 0 0 0 2.25 2.25M16.5 7.5V4.875c0-.621-.504-1.125-1.125-1.125H4.125C3.504 3.75 3 4.254 3 4.875V18a2.25 2.25 0 0 0 2.25 2.25h13.5M6 7.5h3v3H6v-3Z"/>
+          </svg>
+          <span class="text-sm font-extrabold tracking-[0.2em] text-forest uppercase">
+            {{ 'media.eyebrow' | translate }}
+          </span>
+        </div>
+
+        <!-- Titre -->
+        <h2 class="animate-fade-in-up mt-6 text-5xl font-black sm:text-6xl lg:text-7xl" style="animation-delay:100ms">
+          <span class="bg-gradient-to-r from-forest via-forest-mid to-leaf bg-clip-text text-transparent">
+            {{ 'news.title' | translate }}
+          </span>
+        </h2>
+
+        <!-- Ligne animée -->
+        <div class="animate-expand-width mt-5 h-1.5 w-40 rounded-full bg-gradient-to-r from-gold via-leaf to-forest" style="animation-delay:200ms"></div>
+
+        <div class="animate-fade-in-up mt-14 flex flex-col gap-10" style="animation-delay:300ms">
           @for (article of articles(); track article.id; let i = $index) {
             <a [routerLink]="['/medias', article.id]"
                class="group overflow-hidden rounded-3xl bg-white shadow-md ring-1 ring-black/6

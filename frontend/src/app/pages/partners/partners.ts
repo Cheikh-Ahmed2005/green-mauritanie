@@ -15,14 +15,16 @@ import { PartnerLogos } from '../../shared/partner-logos';
   template: `
 
     <!-- ── Header personnalisé avec icône poignée de main ── -->
-    <section class="relative overflow-hidden bg-forest py-16 text-white sm:py-20">
+    <section class="relative overflow-hidden bg-forest py-24 text-white sm:py-32">
+      <div class="absolute inset-0 bg-cover bg-center bg-no-repeat" style="background-image: url('/partners-bg.jpeg')"></div>
+      <div class="absolute inset-0 bg-forest-dark/50"></div>
       <div class="pointer-events-none absolute -top-24 -right-24 size-80 rounded-full bg-leaf/15 blur-3xl" aria-hidden="true"></div>
       <div class="pointer-events-none absolute -bottom-24 -left-24 size-80 rounded-full bg-gold/10 blur-3xl" aria-hidden="true"></div>
 
       <div class="container-page relative">
         <!-- Icône poignée de main avec halo -->
-        <div class="animate-fade-in-up mb-6 flex size-16 items-center justify-center rounded-2xl bg-gold/15 ring-1 ring-gold/30 animate-soft-pulse">
-          <svg class="size-8 text-gold" fill="none" stroke="currentColor" stroke-width="1.8"
+        <div class="animate-fade-in-up mb-8 flex size-20 items-center justify-center rounded-2xl bg-gold/15 ring-1 ring-gold/30 animate-soft-pulse">
+          <svg class="size-10 text-gold" fill="none" stroke="currentColor" stroke-width="1.8"
                stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
             <path d="m11 17 2 2a1 1 0 1 0 3-3"/>
             <path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/>
@@ -32,18 +34,18 @@ import { PartnerLogos } from '../../shared/partner-logos';
           </svg>
         </div>
 
-        <p class="animate-fade-in-up section-eyebrow !text-gold" style="animation-delay:100ms">
+        <p class="animate-fade-in-up section-eyebrow !text-gold !text-2xl !tracking-[0.3em]" style="animation-delay:100ms">
           {{ 'partners.eyebrow' | translate }}
         </p>
-        <h1 class="animate-fade-in-up mt-2 text-3xl font-extrabold sm:text-4xl" style="animation-delay:220ms">
+        <h1 class="animate-fade-in-up mt-3 text-5xl font-black sm:text-6xl lg:text-7xl" style="animation-delay:220ms">
           {{ 'partners.title' | translate }}
         </h1>
-        <p class="animate-fade-in-up mt-4 max-w-3xl text-lg whitespace-pre-line text-white/80" style="animation-delay:340ms">
+        <p class="animate-fade-in-up mt-6 max-w-4xl text-xl leading-relaxed whitespace-pre-line text-white/85 sm:text-2xl" style="animation-delay:340ms">
           {{ 'partners.intro' | translate }}
         </p>
 
         <!-- Ligne dorée animée -->
-        <div class="animate-expand-width mt-6 h-px bg-gradient-to-r from-transparent via-gold/60 to-transparent"
+        <div class="animate-expand-width mt-8 h-1 rounded-full bg-gradient-to-r from-transparent via-gold/60 to-transparent"
              style="animation-delay:480ms"></div>
       </div>
     </section>

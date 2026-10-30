@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="600" viewBox="0 0 1920 600">
+  <defs>
+    <radialGradient id="bg1" cx="25%" cy="40%" r="70%">
+      <stop offset="0%" stop-color="#1a4a2e"/>
+      <stop offset="100%" stop-color="#0a1a10"/>
+    </radialGradient>
+    <radialGradient id="bg2" cx="80%" cy="60%" r="55%">
+      <stop offset="0%" stop-color="#2a5c3e" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#0a1a10" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow1" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#c9a227" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#c9a227" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="35"/></filter>
+    <filter id="med"><feGaussianBlur stdDeviation="18"/></filter>
+    <filter id="light"><feGaussianBlur stdDeviation="8"/></filter>
+  </defs>
+
+  <!-- Fond principal -->
+  <rect width="1920" height="600" fill="url(#bg1)"/>
+  <rect width="1920" height="600" fill="url(#bg2)"/>
+
+  <!-- Orbes lumineux -->
+  <ellipse cx="300" cy="200" rx="400" ry="300" fill="#2d7a4a" opacity="0.20" filter="url(#soft)"/>
+  <ellipse cx="1650" cy="450" rx="380" ry="280" fill="#1e5c35" opacity="0.22" filter="url(#soft)"/>
+  <ellipse cx="960" cy="300" rx="500" ry="250" fill="#c9a227" opacity="0.07" filter="url(#soft)"/>
+  <ellipse cx="1400" cy="80" rx="250" ry="180" fill="#4aaa6a" opacity="0.12" filter="url(#soft)"/>
+  <ellipse cx="150" cy="500" rx="200" ry="150" fill="#c9a227" opacity="0.10" filter="url(#med)"/>
+
+  <!-- Grille fine -->
+  <g opacity="0.05" stroke="#ffffff" stroke-width="0.8" fill="none">
+    <line x1="0" y1="100" x2="1920" y2="100"/>
+    <line x1="0" y1="200" x2="1920" y2="200"/>
+    <line x1="0" y1="300" x2="1920" y2="300"/>
+    <line x1="0" y1="400" x2="1920" y2="400"/>
+    <line x1="0" y1="500" x2="1920" y2="500"/>
+    <line x1="192" y1="0" x2="192" y2="600"/>
+    <line x1="384" y1="0" x2="384" y2="600"/>
+    <line x1="576" y1="0" x2="576" y2="600"/>
+    <line x1="768" y1="0" x2="768" y2="600"/>
+    <line x1="960" y1="0" x2="960" y2="600"/>
+    <line x1="1152" y1="0" x2="1152" y2="600"/>
+    <line x1="1344" y1="0" x2="1344" y2="600"/>
+    <line x1="1536" y1="0" x2="1536" y2="600"/>
+    <line x1="1728" y1="0" x2="1728" y2="600"/>
+  </g>
+
+  <!-- Poignées de main stylisées (motif partenariat) -->
+  <g opacity="0.08" fill="none" stroke="#c9a227" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Grande poignée gauche -->
+    <g transform="translate(120, 180) scale(3.5)">
+      <path d="m11 17 2 2a1 1 0 1 0 3-3"/>
+      <path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25"/>
+      <path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/>
+      <path d="M3 4h8"/>
+    </g>
+    <!-- Grande poignée droite -->
+    <g transform="translate(1680, 120) scale(3.5)">
+      <path d="m11 17 2 2a1 1 0 1 0 3-3"/>
+      <path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25"/>
+      <path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/>
+      <path d="M3 4h8"/>
+    </g>
+  </g>
+
+  <!-- Hexagones réseau (symbolise les connexions) -->
+  <g opacity="0.10" stroke="#c9a227" stroke-width="1.5" fill="none">
+    <polygon points="960,40 1005,65 1005,115 960,140 915,115 915,65"/>
+    <polygon points="1060,90 1105,115 1105,165 1060,190 1015,165 1015,115"/>
+    <polygon points="860,90 905,115 905,165 860,190 815,165 815,115"/>
+    <polygon points="960,140 1005,165 1005,215 960,240 915,215 915,165"/>
+  </g>
+  <!-- Lignes de connexion entre hexagones -->
+  <g opacity="0.06" stroke="#c9a227" stroke-width="1" fill="none">
+    <line x1="960" y1="140" x2="1060" y2="90"/>
+    <line x1="960" y1="140" x2="860" y2="90"/>
+    <line x1="960" y1="240" x2="1060" y2="190"/>
+    <line x1="960" y1="240" x2="860" y2="190"/>
+  </g>
+
+  <!-- Feuilles décoratives -->
+  <g opacity="0.10">
+    <!-- Feuille bas gauche -->
+    <path d="M0,550 C0,550 150,380 320,340 C260,460 100,620 0,550 Z" fill="#4aaa6a"/>
+    <path d="M0,550 C80,460 190,390 320,340" stroke="#4aaa6a" stroke-width="2" fill="none"/>
+    <!-- Feuille haut droite -->
+    <path d="M1920,50 C1920,50 1780,220 1620,260 C1680,140 1830,-20 1920,50 Z" fill="#4aaa6a"/>
+    <path d="M1920,50 C1840,140 1730,210 1620,260" stroke="#4aaa6a" stroke-width="2" fill="none"/>
+    <!-- Petite feuille centre -->
+    <path d="M480,520 C480,520 560,430 640,410 C610,490 510,570 480,520 Z" fill="#c9a227"/>
+    <path d="M480,520 C520,460 580,430 640,410" stroke="#c9a227" stroke-width="1.5" fill="none"/>
+    <path d="M1440,80 C1440,80 1360,170 1280,190 C1310,110 1410,40 1440,80 Z" fill="#c9a227"/>
+    <path d="M1440,80 C1400,140 1340,170 1280,190" stroke="#c9a227" stroke-width="1.5" fill="none"/>
+  </g>
+
+  <!-- Cercles concentriques décoratifs -->
+  <g opacity="0.06" stroke="#ffffff" stroke-width="1" fill="none">
+    <circle cx="1820" cy="560" r="50"/>
+    <circle cx="1820" cy="560" r="90"/>
+    <circle cx="1820" cy="560" r="130"/>
+    <circle cx="100" cy="40" r="40"/>
+    <circle cx="100" cy="40" r="80"/>
+    <circle cx="100" cy="40" r="120"/>
+  </g>
+
+  <!-- Points lumineux dorés -->
+  <g fill="#c9a227" opacity="0.30">
+    <circle cx="350" cy="60" r="2.5"/>
+    <circle cx="580" cy="30" r="2"/>
+    <circle cx="750" cy="80" r="3"/>
+    <circle cx="1100" cy="40" r="2"/>
+    <circle cx="1350" cy="70" r="2.5"/>
+    <circle cx="1600" cy="30" r="2"/>
+    <circle cx="200" cy="450" r="2.5"/>
+    <circle cx="450" cy="530" r="2"/>
+    <circle cx="700" cy="560" r="3"/>
+    <circle cx="1220" cy="540" r="2"/>
+    <circle cx="1500" cy="500" r="2.5"/>
+    <circle cx="1750" cy="430" r="2"/>
+  </g>
+
+  <!-- Lignes diagonales subtiles -->
+  <line x1="0" y1="600" x2="500" y2="0" stroke="#c9a227" stroke-width="1" opacity="0.05"/>
+  <line x1="300" y1="600" x2="800" y2="0" stroke="#4aaa6a" stroke-width="1" opacity="0.04"/>
+  <line x1="1120" y1="600" x2="1920" y2="100" stroke="#c9a227" stroke-width="1" opacity="0.05"/>
+  <line x1="1420" y1="600" x2="1920" y2="300" stroke="#4aaa6a" stroke-width="1" opacity="0.04"/>
+
+  <!-- Vague de transition bas -->
+  <path d="M0,520 C480,580 960,470 1440,550 C1680,590 1800,540 1920,560 L1920,600 L0,600 Z" fill="#0a1a10" opacity="0.3"/>
+</svg>

@@ -1,4 +1,4 @@
-import { Component, DestroyRef, afterNextRender, computed, inject, signal } from '@angular/core';
+import { Component, DestroyRef, afterNextRender, computed, effect, inject, signal } from '@angular/core';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { LinesPipe } from '../../core/lines.pipe';
 import { LanguageService } from '../../core/language.service';
@@ -10,6 +10,8 @@ import { SiteService } from '../../core/site.service';
   imports: [TranslatePipe, LocPipe, LinesPipe],
   template: `
     <section class="relative overflow-hidden bg-forest py-20 text-white">
+      <div class="absolute inset-0 bg-cover bg-center bg-no-repeat" style="background-image: url('/about-hero-bg.jpeg')"></div>
+      <div class="absolute inset-0 bg-forest-dark/50"></div>
       <div class="pointer-events-none absolute -top-24 -right-20 size-96 rounded-full bg-gold/15 blur-3xl" aria-hidden="true"></div>
       <div class="pointer-events-none absolute -bottom-24 -left-20 size-96 rounded-full bg-leaf/20 blur-3xl" aria-hidden="true"></div>
       <div class="container-page relative">
@@ -34,14 +36,15 @@ import { SiteService } from '../../core/site.service';
 
         <div class="animate-expand-width mt-4 h-px bg-gradient-to-r from-gold/60 to-transparent" style="animation-delay:200ms"></div>
 
-        <!-- Intro : lettre par lettre -->
+        <!-- Description : lettre par lettre -->
         <p class="mt-6 max-w-4xl text-2xl leading-relaxed whitespace-pre-line text-white/80 sm:text-3xl">
-          {{ twIntro() }}<span
+          {{ twDesc() }}<span
             class="inline-block w-[2px] align-middle rounded-full bg-white/50 ml-0.5 transition-opacity duration-500 delay-300"
             style="height:0.75em"
-            [class.animate-blink-cursor]="!twIntroDone()"
-            [class.opacity-0]="twIntroDone()"></span>
+            [class.animate-blink-cursor]="!twDescDone()"
+            [class.opacity-0]="twDescDone()"></span>
         </p>
+
       </div>
     </section>
 
@@ -102,32 +105,50 @@ export class About {
   protected readonly twEyebrowDone = signal(false);
   protected readonly twTitle     = signal('');
   protected readonly twTitleDone = signal(false);
-  protected readonly twIntro     = signal('');
-  protected readonly twIntroDone = signal(false);
+  protected readonly twDesc      = signal('');
+  protected readonly twDescDone  = signal(false);
 
   private timers: ReturnType<typeof setTimeout>[] = [];
 
   constructor() {
-    this.timers.push(setTimeout(() => {
-      const eyebrow = this.translate.instant('about.eyebrow');
-      const title   = this.translate.instant('about.title');
-      const intro   = this.locField('aboutIntro');
+    effect(() => {
+      this.language.current(); // réagit au changement de langue
 
-      this.typeText(eyebrow, 40,
-        (v) => this.twEyebrow.set(v),
-        (v) => this.twEyebrowDone.set(v),
-        () => this.typeText(title, 55,
-          (v) => this.twTitle.set(v),
-          (v) => this.twTitleDone.set(v),
-          () => this.typeText(intro, 12,
-            (v) => this.twIntro.set(v),
-            (v) => this.twIntroDone.set(v)
+      // annule les timers en cours
+      this.timers.forEach(t => clearTimeout(t));
+      this.timers = [];
+
+      this.timers.push(setTimeout(() => {
+        const eyebrow = this.translate.instant('about.eyebrow');
+        const title   = this.translate.instant('about.title');
+        const desc    = this.translate.instant('about.description');
+
+        this.typeText(eyebrow, 40,
+          (v) => this.twEyebrow.set(v),
+          (v) => this.twEyebrowDone.set(v),
+          () => this.typeText(title, 55,
+            (v) => this.twTitle.set(v),
+            (v) => this.twTitleDone.set(v),
+            () => this.typeText(desc, 18,
+              (v) => this.twDesc.set(v),
+              (v) => this.twDescDone.set(v)
+            )
           )
-        )
-      );
-    }, 350));
+        );
+      }, 350));
+    });
 
     this.destroyRef.onDestroy(() => this.timers.forEach(t => clearTimeout(t)));
+
+    afterNextRender(() => {
+      const observer = new IntersectionObserver(
+        (entries) => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in-view'); observer.unobserve(e.target); } }),
+        { threshold: 0.15 }
+      );
+      document.querySelectorAll('.slide-reveal-left, .slide-reveal-right')
+        .forEach(el => observer.observe(el));
+      this.destroyRef.onDestroy(() => observer.disconnect());
+    });
   }
 
   private locField(field: string): string {

@@ -45,8 +45,16 @@
           </button>
         }
       </div>
-      <a routerLink="/participer" class="btn-gold text-center">
+      <a routerLink="/participer"
+         class="group relative flex items-center justify-center gap-2 overflow-hidden rounded-xl
+                bg-gradient-to-r from-gold via-amber-400 to-gold bg-[length:200%_100%]
+                px-5 py-3 text-sm font-extrabold text-forest shadow-lg shadow-gold/30
+                transition-all duration-500 hover:bg-right hover:shadow-gold/50 hover:shadow-xl hover:-translate-y-0.5">
+        <svg class="size-4 shrink-0 transition-transform duration-300 group-hover:rotate-12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M18 20V10M12 20V4M6 20v-6"/>
+        </svg>
         {{ 'nav.participer' | translate }}
+        <span class="pointer-events-none absolute inset-0 rounded-xl ring-2 ring-gold/40 ring-offset-1 ring-offset-forest-dark opacity-0 transition-opacity duration-300 group-hover:opacity-100"></span>
       </a>
     </div>
   </div>
@@ -72,7 +80,14 @@
     </a>
 
     <div class="flex items-center gap-3">
-      <a routerLink="/participer" class="btn-gold hidden !px-4 !py-2 sm:inline-flex text-sm">
+      <a routerLink="/participer"
+         class="group hidden sm:inline-flex items-center gap-1.5 overflow-hidden rounded-xl
+                bg-gradient-to-r from-gold via-amber-400 to-gold bg-[length:200%_100%]
+                px-4 py-2 text-sm font-extrabold text-forest shadow-md shadow-gold/30
+                transition-all duration-500 hover:bg-right hover:shadow-gold/40 hover:shadow-lg hover:-translate-y-0.5">
+        <svg class="size-3.5 shrink-0 transition-transform duration-300 group-hover:rotate-12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M18 20V10M12 20V4M6 20v-6"/>
+        </svg>
         {{ 'nav.participer' | translate }}
       </a>
       <button type="button" class="rounded-lg p-2 hover:bg-white/10"
@@ -133,7 +148,13 @@
       </div>
 
       <a routerLink="/participer" (click)="menuOpen.set(false)"
-         class="btn-gold mt-auto text-center">
+         class="group mt-auto flex items-center justify-center gap-2 overflow-hidden rounded-xl
+                bg-gradient-to-r from-gold via-amber-400 to-gold bg-[length:200%_100%]
+                px-5 py-3 text-sm font-extrabold text-forest shadow-lg shadow-gold/30
+                transition-all duration-500 hover:bg-right hover:shadow-gold/50 hover:shadow-xl">
+        <svg class="size-4 shrink-0 transition-transform duration-300 group-hover:rotate-12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M18 20V10M12 20V4M6 20v-6"/>
+        </svg>
         {{ 'nav.participer' | translate }}
       </a>
     </div>

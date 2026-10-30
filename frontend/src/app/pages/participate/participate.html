@@ -2,6 +2,9 @@
      HERO
 ══════════════════════════════════════ -->
 <section class="relative overflow-hidden bg-gradient-to-br from-forest-dark via-forest to-forest-mid py-24 text-white sm:py-32">
+  <!-- Photo de fond -->
+  <div class="absolute inset-0 bg-cover bg-center bg-no-repeat" style="background-image: url('/participer-bg.png')"></div>
+  <div class="absolute inset-0 bg-forest-dark/15"></div>
   <!-- Orbes -->
   <div class="pointer-events-none absolute -top-40 -right-40 size-[36rem] rounded-full bg-gold/12 blur-3xl" aria-hidden="true"></div>
   <div class="pointer-events-none absolute -bottom-40 -left-40 size-[30rem] rounded-full bg-leaf/15 blur-3xl" aria-hidden="true"></div>
@@ -13,21 +16,29 @@
 
   <div class="container-page relative">
     <!-- Badge glassmorphism -->
-    <div class="animate-fade-in-up mb-6 inline-flex items-center gap-3 rounded-2xl border border-white/15 bg-white/8 px-5 py-3 backdrop-blur-md">
-      <div class="flex size-8 items-center justify-center rounded-lg bg-gold/20 ring-1 ring-gold/40">
-        <svg class="size-4 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+    <div class="animate-fade-in-up mb-8 inline-flex items-center gap-4 rounded-2xl border border-white/20 bg-white/10 px-7 py-4 backdrop-blur-md">
+      <div class="flex size-11 items-center justify-center rounded-lg bg-gold/20 ring-1 ring-gold/40">
+        <svg class="size-6 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M18 20V10M12 20V4M6 20v-6"/>
         </svg>
       </div>
-      <span class="text-xs font-extrabold tracking-[0.2em] text-gold uppercase">{{ 'participate.eyebrow' | translate }}</span>
+      <span class="text-xl font-extrabold tracking-[0.2em] text-gold uppercase">{{ 'participate.eyebrow' | translate }}</span>
     </div>
 
-    <h1 class="animate-fade-in-up text-5xl font-black leading-tight sm:text-6xl" style="animation-delay:120ms">
-      {{ 'form.title' | translate: { year: year() } }}
+    <h1 class="text-7xl font-black leading-tight sm:text-8xl lg:text-9xl">
+      {{ twTitle() }}<span
+        class="inline-block w-[5px] align-middle rounded-full bg-gold/80 ml-1 transition-opacity duration-700"
+        style="height:0.85em"
+        [class.animate-blink-cursor]="!twTitleDone()"
+        [class.opacity-0]="twTitleDone()"></span>
     </h1>
-    <div class="mt-4 h-1 w-28 rounded-full bg-gradient-to-r from-gold via-leaf to-transparent" style="animation-delay:220ms"></div>
-    <p class="animate-fade-in-up mt-5 max-w-2xl text-lg leading-relaxed text-white/75" style="animation-delay:300ms">
-      {{ 'form.intro' | translate }}
+    <div class="mt-6 h-2 w-48 rounded-full bg-gradient-to-r from-gold via-leaf to-transparent"></div>
+    <p class="mt-8 max-w-4xl text-3xl leading-relaxed text-white/90 sm:text-4xl">
+      {{ twIntro() }}<span
+        class="inline-block w-[3px] align-middle rounded-full bg-white/60 ml-0.5 transition-opacity duration-500"
+        style="height:0.75em"
+        [class.animate-blink-cursor]="!twIntroDone()"
+        [class.opacity-0]="twIntroDone()"></span>
     </p>
   </div>
 
@@ -38,11 +49,11 @@
 <!-- ══════════════════════════════════════
      FORMULAIRE
 ══════════════════════════════════════ -->
-<section class="relative overflow-hidden bg-sand py-16">
-  <div class="pointer-events-none absolute -top-32 right-0 size-[28rem] rounded-full bg-leaf/6 blur-3xl" aria-hidden="true"></div>
-  <div class="pointer-events-none absolute -bottom-32 left-0 size-[24rem] rounded-full bg-gold/6 blur-3xl" aria-hidden="true"></div>
+<section class="relative overflow-hidden bg-gradient-to-br from-forest via-forest-mid to-leaf py-16">
+  <div class="pointer-events-none absolute -top-32 right-0 size-[28rem] rounded-full bg-leaf/40 blur-3xl" aria-hidden="true"></div>
+  <div class="pointer-events-none absolute -bottom-32 left-0 size-[24rem] rounded-full bg-forest-dark/50 blur-3xl" aria-hidden="true"></div>
 
-  <div class="container-page relative max-w-3xl">
+  <div class="container-page relative max-w-5xl">
 
     <!-- Formulaire fermé -->
     @if (content() && !options().length) {
@@ -72,14 +83,14 @@
     <!-- Formulaire principal -->
     } @else {
       <form [formGroup]="form" (ngSubmit)="submit()" novalidate
-            class="animate-fade-in-up space-y-0 overflow-hidden rounded-3xl border border-black/5 bg-white shadow-xl"
+            class="animate-fade-in-up space-y-0 overflow-hidden rounded-3xl border-2 border-leaf bg-white shadow-2xl ring-4 ring-leaf/30"
             style="animation-delay:100ms">
 
         <!-- Barre de couleur en haut -->
-        <div class="h-1.5 w-full bg-gradient-to-r from-leaf via-gold to-leaf"></div>
+        <div class="h-3 w-full bg-gradient-to-r from-forest-dark via-leaf to-forest-dark"></div>
 
         <!-- En-tête du formulaire -->
-        <div class="border-b border-gray-100 bg-gray-50 px-6 py-5 sm:px-10">
+        <div class="border-b border-leaf/30 bg-gradient-to-r from-forest/15 via-leaf/15 to-forest/15 px-6 py-5 sm:px-10">
           <div class="flex items-center gap-3">
             <div class="flex size-10 items-center justify-center rounded-xl bg-gold/15 ring-1 ring-gold/25">
               <svg class="size-5 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -93,18 +104,18 @@
           </div>
         </div>
 
-        <div class="space-y-0 divide-y divide-gray-100">
+        <div class="space-y-0 divide-y divide-leaf/10">
 
           <!-- ── SECTION 1 : Type de participation ── -->
           <div class="animate-slide-in-left px-6 py-7 sm:px-10" style="animation-delay:200ms">
             <div class="mb-5 flex items-center gap-3">
-              <span class="flex size-7 items-center justify-center rounded-full bg-gold/15 text-xs font-extrabold text-gold ring-1 ring-gold/25">1</span>
-              <h3 class="text-sm font-extrabold tracking-widest text-forest uppercase">{{ 'form.iam' | translate }}</h3>
+              <span class="flex size-10 items-center justify-center rounded-full bg-gold/15 text-base font-extrabold text-gold ring-1 ring-gold/25">1</span>
+              <h3 class="text-base font-extrabold tracking-widest text-forest uppercase">{{ 'form.iam' | translate }}</h3>
             </div>
             <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
               @for (option of options(); track option.id; let i = $index) {
                 <label class="animate-fade-in-up group relative flex cursor-pointer flex-col items-center justify-center
-                              gap-1.5 rounded-2xl border-2 px-3 py-4 text-center text-sm font-bold
+                              gap-2 rounded-2xl border-2 px-4 py-6 text-center text-base font-bold
                               transition duration-300 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-leaf
                               hover:-translate-y-1 hover:shadow-lg"
                        [class]="selectedType === option.type
@@ -124,7 +135,7 @@
               }
             </div>
             @if (selectedOption(); as option) {
-              <p class="animate-fade-in-up mt-4 rounded-xl border border-leaf/15 bg-leaf/5 px-4 py-3 text-sm text-forest/80">
+              <p class="animate-fade-in-up mt-4 rounded-xl border border-leaf/15 bg-leaf/5 px-5 py-4 text-base text-forest/80">
                 {{ option | loc: 'text' }}
               </p>
             }
@@ -133,8 +144,8 @@
           <!-- ── SECTION 2 : Coordonnées ── -->
           <div class="animate-slide-in-right px-6 py-7 sm:px-10" style="animation-delay:300ms">
             <div class="mb-5 flex items-center gap-3">
-              <span class="flex size-7 items-center justify-center rounded-full bg-leaf/15 text-xs font-extrabold text-leaf ring-1 ring-leaf/25">2</span>
-              <h3 class="text-sm font-extrabold tracking-widest text-forest uppercase">Vos coordonnées</h3>
+              <span class="flex size-10 items-center justify-center rounded-full bg-leaf/15 text-base font-extrabold text-leaf ring-1 ring-leaf/25">2</span>
+              <h3 class="text-base font-extrabold tracking-widest text-forest uppercase">Vos coordonnées</h3>
             </div>
             <div class="grid gap-4 sm:grid-cols-2">
               <div class="animate-fade-in-up" style="animation-delay:350ms">
@@ -200,8 +211,8 @@
           <!-- ── SECTION 3 : Message ── -->
           <div class="animate-fade-in-up px-6 py-7 sm:px-10" style="animation-delay:600ms">
             <div class="mb-5 flex items-center gap-3">
-              <span class="flex size-7 items-center justify-center rounded-full bg-gold/15 text-xs font-extrabold text-gold ring-1 ring-gold/25">3</span>
-              <h3 class="text-sm font-extrabold tracking-widest text-forest uppercase">Votre message</h3>
+              <span class="flex size-10 items-center justify-center rounded-full bg-gold/15 text-base font-extrabold text-gold ring-1 ring-gold/25">3</span>
+              <h3 class="text-base font-extrabold tracking-widest text-forest uppercase">Votre message</h3>
             </div>
             <label class="field-label" for="message">{{ 'form.message.' + selectedType | translate }}</label>
             <textarea id="message" rows="5" formControlName="message"
@@ -209,10 +220,10 @@
           </div>
 
           <!-- ── SECTION 4 : Consentement + Submit ── -->
-          <div class="animate-fade-in-up bg-gray-50 px-6 py-7 sm:px-10" style="animation-delay:680ms">
-            <label class="flex cursor-pointer items-start gap-3 rounded-xl border border-gray-200 bg-white p-4 text-sm text-ink/80
+          <div class="animate-fade-in-up bg-gradient-to-r from-forest/15 via-leaf/15 to-forest/15 px-6 py-7 sm:px-10" style="animation-delay:680ms">
+            <label class="flex cursor-pointer items-start gap-3 rounded-xl border border-gray-200 bg-white p-5 text-base text-ink/80
                           transition duration-200 hover:border-leaf/30 hover:bg-leaf/5">
-              <input type="checkbox" formControlName="consent" class="mt-0.5 size-4 accent-leaf"/>
+              <input type="checkbox" formControlName="consent" class="mt-0.5 size-5 accent-leaf"/>
               <span>{{ 'form.consent' | translate }} *</span>
             </label>
             @if (showError('consent')) { <p class="mt-2 text-xs text-flag-red">{{ 'form.required' | translate }}</p> }

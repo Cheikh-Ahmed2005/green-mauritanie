@@ -17,17 +17,36 @@ import { Photo } from '../core/models';
 
     @if (index() !== null) {
       @let photo = photos()[index()!];
-      <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4" (click)="index.set(null)" role="dialog" aria-modal="true">
-        <figure class="max-w-5xl" (click)="$event.stopPropagation()">
-          <img [src]="photo.url" [alt]="photo | loc: 'caption'" class="max-h-[80vh] w-auto rounded-lg" />
-          @if (photo | loc: 'caption'; as caption) {
-            <figcaption class="mt-3 text-center text-white/80">{{ caption }}</figcaption>
-          }
-        </figure>
-        <button type="button" class="absolute top-4 right-4 rounded-full bg-white/10 p-3 text-white hover:bg-white/20" (click)="index.set(null)" aria-label="Fermer">✕</button>
+      <div class="fixed inset-0 z-50 flex items-center justify-center bg-black" (click)="index.set(null)" role="dialog" aria-modal="true">
+
+        <!-- Photo plein écran -->
+        <img [src]="photo.url" [alt]="photo | loc: 'caption'"
+             class="h-screen w-screen object-contain"
+             (click)="$event.stopPropagation()" />
+
+        <!-- Légende -->
+        @if (photo | loc: 'caption'; as caption) {
+          <figcaption class="absolute bottom-6 left-0 right-0 text-center text-lg text-white/80 drop-shadow">{{ caption }}</figcaption>
+        }
+
+        <!-- Bouton fermer -->
+        <button type="button"
+                class="absolute top-4 right-4 flex size-12 items-center justify-center rounded-full bg-white/15 text-xl text-white backdrop-blur hover:bg-white/30 transition"
+                (click)="index.set(null)" aria-label="Fermer">✕</button>
+
+        <!-- Compteur -->
+        <span class="absolute top-4 left-1/2 -translate-x-1/2 rounded-full bg-black/40 px-4 py-1.5 text-sm text-white/80 backdrop-blur">
+          {{ (index() ?? 0) + 1 }} / {{ photos().length }}
+        </span>
+
+        <!-- Navigation -->
         @if (photos().length > 1) {
-          <button type="button" class="absolute left-4 rounded-full bg-white/10 p-3 text-2xl text-white hover:bg-white/20" (click)="move(-1); $event.stopPropagation()" aria-label="Précédente">‹</button>
-          <button type="button" class="absolute right-4 rounded-full bg-white/10 p-3 text-2xl text-white hover:bg-white/20" (click)="move(1); $event.stopPropagation()" aria-label="Suivante">›</button>
+          <button type="button"
+                  class="absolute left-4 top-1/2 -translate-y-1/2 flex size-14 items-center justify-center rounded-full bg-white/15 text-3xl text-white backdrop-blur hover:bg-white/30 transition"
+                  (click)="move(-1); $event.stopPropagation()" aria-label="Précédente">‹</button>
+          <button type="button"
+                  class="absolute right-4 top-1/2 -translate-y-1/2 flex size-14 items-center justify-center rounded-full bg-white/15 text-3xl text-white backdrop-blur hover:bg-white/30 transition"
+                  (click)="move(1); $event.stopPropagation()" aria-label="Suivante">›</button>
         }
       </div>
     }

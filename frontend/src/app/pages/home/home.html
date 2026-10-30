@@ -467,15 +467,15 @@
             <!-- Originaux -->
             @for (partner of partners(); track partner.id) {
               <a [href]="partner.website || null" [attr.target]="partner.website ? '_blank' : null" rel="noopener"
-                 class="group flex h-28 w-44 shrink-0 flex-col items-center justify-center gap-2 rounded-2xl bg-white p-5
+                 class="group relative flex h-64 w-80 shrink-0 overflow-hidden rounded-2xl bg-white
                         ring-1 ring-black/8 shadow-sm
-                        transition duration-300 hover:-translate-y-1 hover:ring-gold/50 hover:shadow-xl hover:shadow-black/20">
+                        transition duration-300 hover:-translate-y-1 hover:shadow-lg hover:ring-leaf/40">
                 @if (partner.logoUrl) {
                   <img [src]="partner.logoUrl" [alt]="partner.name"
-                       class="max-h-12 w-auto max-w-full object-contain transition duration-300 group-hover:scale-105"
+                       class="h-full w-full object-cover transition duration-300 group-hover:scale-105"
                        loading="lazy" />
                 } @else {
-                  <span class="text-center text-sm font-bold text-white transition duration-300 group-hover:text-forest">{{ partner.name }}</span>
+                  <span class="m-auto text-center text-base font-extrabold text-forest">{{ partner.name }}</span>
                 }
               </a>
             }
@@ -483,15 +483,15 @@
             @for (partner of partners(); track 'dup-' + partner.id) {
               <a [href]="partner.website || null" [attr.target]="partner.website ? '_blank' : null" rel="noopener"
                  aria-hidden="true" tabindex="-1"
-                 class="group flex h-28 w-44 shrink-0 flex-col items-center justify-center gap-2 rounded-2xl bg-white p-5
+                 class="group relative flex h-64 w-80 shrink-0 overflow-hidden rounded-2xl bg-white
                         ring-1 ring-black/8 shadow-sm
-                        transition duration-300 hover:-translate-y-1 hover:ring-gold/50 hover:shadow-xl hover:shadow-black/20">
+                        transition duration-300 hover:-translate-y-1 hover:shadow-lg hover:ring-leaf/40">
                 @if (partner.logoUrl) {
                   <img [src]="partner.logoUrl" [alt]=""
-                       class="max-h-12 w-auto max-w-full object-contain transition duration-300 group-hover:scale-105"
+                       class="h-full w-full object-cover transition duration-300 group-hover:scale-105"
                        loading="lazy" />
                 } @else {
-                  <span class="text-center text-sm font-bold text-white transition duration-300 group-hover:text-forest" aria-hidden="true">{{ partner.name }}</span>
+                  <span class="m-auto text-center text-base font-extrabold text-forest" aria-hidden="true">{{ partner.name }}</span>
                 }
               </a>
             }
@@ -506,17 +506,40 @@
 
 <!-- 6. Pourquoi participer -->
 @if (benefits().length) {
-<section class="bg-forest py-20 text-white lg:py-28">
-  <div class="container-page">
-    <p class="section-eyebrow !text-gold">{{ 'why.eyebrow' | translate }}</p>
-    <h2 class="section-title !text-white">{{ 'why.title' | translate }}</h2>
-    <div class="mt-12 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+<section class="relative overflow-hidden bg-forest py-24 text-white lg:py-36">
+  <!-- Background SVG -->
+  <div class="absolute inset-0 bg-cover bg-center bg-no-repeat" style="background-image: url('/why-bg.svg')"></div>
+  <div class="absolute inset-0 bg-forest/40"></div>
+  <!-- Orbes de fond -->
+  <div class="pointer-events-none absolute -top-40 -right-40 size-[40rem] rounded-full bg-gold/10 blur-3xl" aria-hidden="true"></div>
+  <div class="pointer-events-none absolute -bottom-40 -left-40 size-[40rem] rounded-full bg-leaf/15 blur-3xl" aria-hidden="true"></div>
+
+  <div class="container-page relative">
+    <!-- Eyebrow + titre agrandis -->
+    <p class="animate-fade-in-up section-eyebrow !text-gold !text-xl !tracking-[0.3em]">{{ 'why.eyebrow' | translate }}</p>
+    <h2 class="animate-fade-in-up mt-3 text-4xl font-black !text-white sm:text-5xl lg:text-6xl" style="animation-delay:120ms">
+      {{ 'why.title' | translate }}
+    </h2>
+    <div class="animate-expand-width mt-4 h-1 w-32 rounded-full bg-gradient-to-r from-gold to-transparent" style="animation-delay:250ms"></div>
+
+    <!-- Grille des bénéfices -->
+    <div class="mt-16 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
       @for (benefit of benefits(); track benefit.id; let i = $index) {
-        <div class="animate-fade-in-up group border-t-2 border-gold/70 pt-5 transition-all duration-300 hover:border-gold"
-             [style.animation-delay]="i * 80 + 'ms'">
-          <span class="text-xs font-extrabold tracking-widest text-gold/70">{{ i + 1 < 10 ? '0' : '' }}{{ i + 1 }}</span>
-          <h3 class="mt-2 text-lg font-extrabold transition-colors duration-200 group-hover:text-gold">{{ benefit | loc: 'title' }}</h3>
-          <p class="mt-2 leading-relaxed text-white/70">{{ benefit | loc: 'text' }}</p>
+        <div class="animate-fade-in-up group relative overflow-hidden rounded-3xl border border-white/10 bg-white/5 p-10
+                    backdrop-blur-sm transition-all duration-300 hover:-translate-y-2 hover:border-gold/40 hover:bg-white/10 hover:shadow-2xl"
+             [style.animation-delay]="i * 100 + 'ms'">
+          <!-- Numéro grand en filigrane -->
+          <span class="pointer-events-none absolute -top-4 -right-2 text-[9rem] font-black text-white/5 select-none transition duration-300 group-hover:text-gold/10 leading-none">
+            {{ i + 1 < 10 ? '0' : '' }}{{ i + 1 }}
+          </span>
+          <!-- Numéro visible -->
+          <span class="text-2xl font-black tracking-widest text-gold">{{ i + 1 < 10 ? '0' : '' }}{{ i + 1 }}</span>
+          <!-- Ligne dorée animée au hover -->
+          <div class="mt-4 h-1 w-10 rounded-full bg-gold/50 transition-all duration-300 group-hover:w-20 group-hover:bg-gold"></div>
+          <h3 class="mt-5 text-2xl font-extrabold leading-snug transition-colors duration-200 group-hover:text-gold">
+            {{ benefit | loc: 'title' }}
+          </h3>
+          <p class="mt-4 text-lg leading-relaxed text-white/75">{{ benefit | loc: 'text' }}</p>
         </div>
       }
     </div>
@@ -526,20 +549,24 @@
 
 <!-- 7. Les façons de participer (seulement les types ouverts) -->
 @if (options().length) {
-<section class="bg-sand py-20 lg:py-28">
+<section class="bg-sand py-24 lg:py-36">
   <div class="container-page">
     <div class="text-center">
-      <p class="section-eyebrow">{{ 'participate.eyebrow' | translate }}</p>
-      <h2 class="section-title !text-leaf">{{ 'participate.title' | translate }}</h2>
+      <p class="animate-fade-in-up section-eyebrow !text-xl !tracking-[0.3em]">{{ 'participate.eyebrow' | translate }}</p>
+      <h2 class="animate-fade-in-up mt-3 text-4xl font-black !text-leaf sm:text-5xl lg:text-6xl" style="animation-delay:120ms">
+        {{ 'participate.title' | translate }}
+      </h2>
+      <div class="animate-expand-width mx-auto mt-4 h-1 w-32 rounded-full bg-gradient-to-r from-transparent via-leaf to-transparent" style="animation-delay:250ms"></div>
     </div>
-    <div class="mt-12 grid gap-5 sm:grid-cols-2" [class]="optionColumns[options().length]">
-      @for (option of options(); track option.id; let first = $first) {
+    <div class="mt-16 grid gap-6 sm:grid-cols-2" [class]="optionColumns[options().length]">
+      @for (option of options(); track option.id; let first = $first; let i = $index) {
         <a routerLink="/participer" [queryParams]="{ type: option.type }"
-           class="group flex flex-col rounded-2xl p-6 ring-1 transition hover:-translate-y-1 hover:shadow-lg"
-           [class]="first ? 'bg-forest text-white ring-forest' : 'bg-white ring-black/5'">
-          <h3 class="text-lg font-bold" [class.text-forest]="!first">{{ option | loc: 'title' }}</h3>
-          <p class="mt-2 flex-1 text-sm" [class]="first ? 'text-white/75' : 'text-ink/70'">{{ option | loc: 'text' }}</p>
-          <span class="mt-5 text-sm font-bold tracking-wide uppercase" [class]="first ? 'text-gold' : 'text-leaf'">
+           class="animate-fade-in-up group flex flex-col rounded-3xl p-10 ring-2 transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl"
+           [class]="first ? 'bg-forest text-white ring-forest shadow-lg' : 'bg-white ring-black/5'"
+           [style.animation-delay]="i * 80 + 'ms'">
+          <h3 class="text-2xl font-extrabold" [class.text-forest]="!first">{{ option | loc: 'title' }}</h3>
+          <p class="mt-4 flex-1 text-lg leading-relaxed" [class]="first ? 'text-white/80' : 'text-ink/70'">{{ option | loc: 'text' }}</p>
+          <span class="mt-8 text-base font-extrabold tracking-wide uppercase" [class]="first ? 'text-gold' : 'text-leaf'">
             {{ option | loc: 'cta' }} →
           </span>
         </a>
