@@ -41,6 +41,33 @@ java -jar target/backend-0.0.1-SNAPSHOT.jar
 
 Un seul fichier `.jar` contient tout le site.
 
+## Production
+
+Chaque push sur `main` lance le déploiement (`.github/workflows/deploy.yml`) sur le serveur Ubuntu :
+site dans `/var/www/greenmauritania` et `/var/www/greenmauritania-admin`, API via le service
+`greenmauritania-be` (jar dans `/home/greenmauritania/be`), nginx renvoie `/greenbe/` vers l'API.
+Configuration de référence dans `deploy/`.
+
+### HTTPS avec Let's Encrypt
+
+Le domaine passe par Cloudflare (DNS et proxy).
+
+1. **Cloudflare → DNS** : enregistrements `A` `@`, `www` et `admin` vers l'IP du serveur, proxy activé.
+2. **Sur le serveur** (en root) :
+
+   ```bash
+   certbot --nginx --redirect -m <email> --agree-tos \
+     -d greenmauritania.mr -d www.greenmauritania.mr -d admin.greenmauritania.mr
+   ```
+
+   certbot crée le certificat, ajoute HTTPS à `/etc/nginx/sites-available/greenmauritania.conf`
+   et redirige HTTP vers HTTPS.
+3. **Cloudflare → SSL/TLS** : mode **Full (strict)** (en « Flexible », le site boucle sur la redirection).
+4. **Vérifier** : `certbot certificates` (date d'expiration) et `certbot renew --dry-run`.
+
+Le certificat dure 90 jours et se renouvelle tout seul (`certbot.timer`). Pour ajouter un nom :
+relancer la commande de l'étape 2 avec le nouveau `-d` (certbot propose d'étendre le certificat).
+
 ## Gérer le contenu : `/admin`
 
 Tout le contenu vient de la base et se modifie dans l'administration (`/admin`, compte défini par

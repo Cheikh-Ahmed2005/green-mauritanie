@@ -37,7 +37,7 @@ import { ToastOutlet } from './toast';
           }
           <div class="mt-6 border-t border-white/10 pt-4">
             <a href="/" target="_blank" class="block rounded-lg px-3 py-2 text-sm text-white/70 hover:text-white">Voir le site ↗</a>
-            <button type="button" (click)="auth.logout()" class="w-full rounded-lg px-3 py-2 text-left text-sm text-white/70 hover:text-white">Se déconnecter</button>
+            <button type="button" (click)="logout()" class="w-full rounded-lg px-3 py-2 text-left text-sm text-white/70 hover:text-white">Se déconnecter</button>
           </div>
         </nav>
       </aside>
@@ -93,4 +93,10 @@ export class AdminLayout {
       ],
     },
   ];
+
+  protected logout(): void {
+    if (confirm("Se déconnecter de l'administration ?")) {
+      this.auth.logout();
+    }
+  }
 }
