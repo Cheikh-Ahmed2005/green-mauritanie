@@ -19,7 +19,7 @@ import { navLinks } from '../nav-links';
       </div>
       <!-- Ligne décorative subtile -->
       <div class="h-px bg-gradient-to-r from-transparent via-white/8 to-transparent"></div>
-      <div class="container-page grid gap-10 py-14 md:grid-cols-3">
+      <div class="container-page grid gap-10 py-14 md:grid-cols-3 lg:grid-cols-4">
         <div>
           <app-logo />
           <p class="mt-5 max-w-xs text-sm leading-relaxed text-white/70">{{ 'footer.tagline' | translate }}</p>
@@ -71,6 +71,12 @@ import { navLinks } from '../nav-links';
               </a>
             </div>
         </div>
+        <!-- QR code vers https://greenmauritania.mr : fond blanc pour rester lisible par les téléphones -->
+        <figure class="flex flex-col items-center md:items-start">
+          <img src="/qrcode.png" alt="https://greenmauritania.mr" width="180" height="196"
+               class="w-44 rounded-xl bg-white p-1.5 shadow-lg" />
+          <figcaption class="mt-2 text-xs text-white/70">{{ 'hero.qr' | translate }}</figcaption>
+        </figure>
       </div>
       <div class="border-t border-white/10">
         <div class="container-page flex flex-wrap items-center justify-between gap-3 py-5">

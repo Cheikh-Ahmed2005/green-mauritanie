@@ -58,7 +58,7 @@ import { PartnerLogos } from '../../shared/partner-logos';
          HEADER — photo + cercles + overlay léger
     ════════════════════════════════════════════════════ -->
     <section class="relative overflow-hidden bg-forest py-24 text-white sm:py-32 lg:py-40">
-      <div class="absolute inset-0 bg-cover bg-center bg-no-repeat" style="background-image: url('/partners-bg.jpeg')"></div>
+      <div class="absolute inset-0 bg-cover bg-center bg-no-repeat" style="background-image: url('/partenaires-bg.jpeg')"></div>
       <div class="absolute inset-0" style="background: linear-gradient(135deg, rgba(7,45,30,0.60) 0%, rgba(14,77,56,0.45) 50%, rgba(7,45,30,0.65) 100%);"></div>
 
       <!-- Orbes flottants -->
