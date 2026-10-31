@@ -1,4 +1,4 @@
-import { Component, DestroyRef, afterNextRender, computed, effect, inject, signal } from '@angular/core';
+import { Component, DestroyRef, computed, effect, inject, signal } from '@angular/core';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { LinesPipe } from '../../core/lines.pipe';
 import { LanguageService } from '../../core/language.service';
@@ -8,6 +8,15 @@ import { SiteService } from '../../core/site.service';
 @Component({
   selector: 'app-about',
   imports: [TranslatePipe, LocPipe, LinesPipe],
+  styles: [`
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(32px) scale(0.94); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .card-item {
+      animation: cardIn 1.8s cubic-bezier(0.34, 1.05, 0.64, 1) both;
+    }
+  `],
   template: `
     <section class="relative overflow-hidden bg-forest py-20 text-white">
       <div class="absolute inset-0 bg-cover bg-center bg-no-repeat" style="background-image: url('/about-hero-bg.png')"></div>
@@ -51,9 +60,11 @@ import { SiteService } from '../../core/site.service';
     <section class="relative py-16">
       <div class="absolute inset-0 bg-cover bg-center bg-no-repeat" style="background-image: url('/about-bg.png'); opacity: 0.65;"></div>
       <div class="absolute inset-0 bg-white/30"></div>
-      <div class="relative">
-        <div id="about-cards" class="container-page grid gap-8 md:grid-cols-2">
-          <div id="vision-card" class="float-card slide-reveal-left rounded-2xl bg-sand p-8 ring-1 ring-black/5 transition-shadow duration-300 hover:shadow-lg" style="--float-delay:0s">
+      <div class="relative container-page">
+
+        <!-- Vision + Mission -->
+        <div class="grid gap-8 md:grid-cols-2">
+          <div class="card-item float-card rounded-2xl bg-sand p-8 ring-1 ring-black/5 transition-shadow duration-300 hover:shadow-lg" style="animation-delay:0ms; --float-delay:0s">
             <div class="mb-4 flex size-12 items-center justify-center rounded-xl bg-leaf text-white">
               <svg class="size-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></svg>
             </div>
@@ -61,7 +72,7 @@ import { SiteService } from '../../core/site.service';
             <div class="mt-2 h-0.5 w-10 rounded-full bg-leaf"></div>
             <p class="mt-3 text-xl leading-relaxed whitespace-pre-line text-ink/80">{{ settings() | loc: 'vision' }}</p>
           </div>
-          <div id="mission-card" class="float-card slide-reveal-right rounded-2xl bg-sand p-8 ring-1 ring-black/5 transition-shadow duration-300 hover:shadow-lg" style="--float-delay:0.7s">
+          <div class="card-item float-card rounded-2xl bg-sand p-8 ring-1 ring-black/5 transition-shadow duration-300 hover:shadow-lg" style="animation-delay:350ms; --float-delay:0.7s">
             <div class="mb-4 flex size-12 items-center justify-center rounded-xl bg-gold text-forest-dark">
               <svg class="size-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/></svg>
             </div>
@@ -71,17 +82,18 @@ import { SiteService } from '../../core/site.service';
           </div>
         </div>
 
+        <!-- Étapes journey -->
         @let steps = settings() | loc: 'journey' | lines;
         @if (steps.length) {
-          <div class="container-page mt-16">
+          <div class="mt-16">
             <h2 class="animate-fade-in-up section-title">{{ 'about.journeyTitle' | translate }}</h2>
             <div class="animate-expand-width mt-3 h-0.5 rounded-full bg-gradient-to-r from-leaf to-transparent"></div>
             <ol class="mt-8 grid gap-4 sm:grid-cols-3 lg:grid-cols-5">
               @for (step of steps; track $index; let i = $index) {
-                <li class="float-card animate-fade-in-up rounded-xl border-t-4 bg-white p-5 shadow-sm ring-1 ring-black/5
+                <li class="card-item float-card rounded-xl border-t-4 bg-white p-5 shadow-sm ring-1 ring-black/5
                            transition-shadow duration-300 hover:shadow-lg"
                     [class]="i < 2 ? 'border-leaf' : 'border-gold'"
-                    [style]="'animation-delay:' + (i * 80) + 'ms; --float-delay:' + (i * 0.5) + 's'">
+                    [style]="'animation-delay:' + ((i + 2) * 350) + 'ms; --float-delay:' + (i * 0.5) + 's'">
                   <span class="text-base font-extrabold" [class]="i < 2 ? 'text-leaf' : 'text-gold'">0{{ i + 1 }}</span>
                   <p class="mt-2 text-lg font-bold text-forest">{{ step }}</p>
                 </li>
@@ -139,16 +151,6 @@ export class About {
     });
 
     this.destroyRef.onDestroy(() => this.timers.forEach(t => clearTimeout(t)));
-
-    afterNextRender(() => {
-      const observer = new IntersectionObserver(
-        (entries) => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in-view'); observer.unobserve(e.target); } }),
-        { threshold: 0.15 }
-      );
-      document.querySelectorAll('.slide-reveal-left, .slide-reveal-right')
-        .forEach(el => observer.observe(el));
-      this.destroyRef.onDestroy(() => observer.disconnect());
-    });
   }
 
   private locField(field: string): string {
