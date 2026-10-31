@@ -147,11 +147,6 @@
     @if (settings()?.startDate; as startDate) {
       <app-countdown [target]="startDate" />
     }
-    <!-- QR code vers https://greenmauritania.mr (inutile sur mobile) -->
-    <figure class="hidden text-center lg:block">
-      <img src="/qrcode.png" alt="https://greenmauritania.mr" class="w-44 rounded-xl" />
-      <figcaption class="mt-2 text-xs text-white/70">{{ 'hero.qr' | translate }}</figcaption>
-    </figure>
   </div>
 </section>
 

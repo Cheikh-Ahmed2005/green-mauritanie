@@ -64,6 +64,7 @@
     </g>
   </g>
 
+
   <!-- Hexagones réseau (symbolise les connexions) -->
   <g opacity="0.10" stroke="#c9a227" stroke-width="1.5" fill="none">
     <polygon points="960,40 1005,65 1005,115 960,140 915,115 915,65"/>
