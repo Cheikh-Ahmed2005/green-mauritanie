@@ -59,7 +59,7 @@ import { SpeakerGrid } from '../../shared/speaker-grid';
     <app-page-header
       [eyebrow]="twEyebrow()"
       [title]="twTitle()"
-      bgImage="/programme-hero-bg.jpeg">
+      bgImage="/programme-hero-bg.png">
       <div class="mt-5 flex flex-wrap items-center gap-3">
         @if (twDates()) {
           <span class="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold text-white animate-fade-in-up"

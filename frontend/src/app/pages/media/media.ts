@@ -53,7 +53,7 @@ import { PhotoGallery } from '../../shared/photo-gallery';
     }
   `],
   template: `
-    <app-page-header [title]="twTitle()" bgImage="/media-bg.jpeg">
+    <app-page-header [title]="twTitle()" bgImage="/media-bg.png">
       <span class="tw-cursor text-white text-5xl font-black" [class.done]="twTitleEnd()">|</span>
     </app-page-header>
 

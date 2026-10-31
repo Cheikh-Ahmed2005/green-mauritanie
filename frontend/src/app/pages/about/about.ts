@@ -10,7 +10,7 @@ import { SiteService } from '../../core/site.service';
   imports: [TranslatePipe, LocPipe, LinesPipe],
   template: `
     <section class="relative overflow-hidden bg-forest py-20 text-white">
-      <div class="absolute inset-0 bg-cover bg-center bg-no-repeat" style="background-image: url('/about-hero-bg.jpeg')"></div>
+      <div class="absolute inset-0 bg-cover bg-center bg-no-repeat" style="background-image: url('/about-hero-bg.png')"></div>
       <div class="absolute inset-0 bg-forest-dark/50"></div>
       <div class="pointer-events-none absolute -top-24 -right-20 size-96 rounded-full bg-gold/15 blur-3xl" aria-hidden="true"></div>
       <div class="pointer-events-none absolute -bottom-24 -left-20 size-96 rounded-full bg-leaf/20 blur-3xl" aria-hidden="true"></div>
