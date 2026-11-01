@@ -19,7 +19,7 @@ public class Partner implements Ordered {
     private String name;
 
     @NotNull
-    @Enumerated(EnumType.STRING)
+    @Convert(converter = PartnerTypeConverter.class)
     private PartnerType type;
 
     /** Niveau de sponsoring, ex. Platinum, Gold, Silver (vide pour un partenaire). */
