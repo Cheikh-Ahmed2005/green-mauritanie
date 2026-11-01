@@ -212,7 +212,7 @@ export const ENTITIES: Record<string, EntityConfig> = {
       editionField,
       { key: 'logoUrl', label: 'Logo (PNG transparent de préférence)', type: 'image', wide: true },
     ],
-    defaults: (edition) => ({ type: 'PARTNER', editionYear: edition }),
+    defaults: (edition) => ({ type: 'SPONSOR', editionYear: edition }),
   },
   articles: {
     title: 'Actualités',
