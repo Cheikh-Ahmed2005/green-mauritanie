@@ -2,7 +2,7 @@ import { AfterViewInit, Component, computed, ElementRef, input, OnDestroy } from
 import { TranslatePipe } from '@ngx-translate/core';
 import { Partner, PartnerType } from '../core/models';
 
-const GROUP_ORDER: PartnerType[] = ['ORGANISATION', 'HIGH_PATRONAGE', 'INSTITUTIONAL', 'MEDIA', 'EXHIBITOR', 'SPONSOR', 'PARTNER'];
+const GROUP_ORDER: PartnerType[] = ['ORGANISATION', 'HIGH_PATRONAGE', 'INSTITUTIONAL', 'SPONSOR', 'MEDIA', 'EXHIBITOR', 'PARTNER'];
 
 const TIER_COLORS: Record<string, string> = {
   platinum: 'bg-slate-100 text-slate-600 ring-slate-300',
