@@ -21,7 +21,8 @@ export class AdminAuth {
 
   readonly token = signal<string | null>(readToken());
 
-  login(username: string, password: string): Observable<boolean> {
+  /** Renvoie null si la connexion réussit, sinon le message à afficher. */
+  login(username: string, password: string): Observable<string | null> {
     const token = btoa(unescape(encodeURIComponent(`${username}:${password}`)));
     const headers = new HttpHeaders({ Authorization: `Basic ${token}`, 'X-Requested-With': 'XMLHttpRequest' });
     return this.http.get('/api/admin/settings', { headers }).pipe(
@@ -33,8 +34,12 @@ export class AdminAuth {
           // la connexion fonctionne quand même pour cet onglet
         }
       }),
-      map(() => true),
-      catchError(() => of(false)),
+      map(() => null),
+      catchError((err: HttpErrorResponse) =>
+        of(err.status === 429
+          ? 'Trop de tentatives. Réessayez dans quelques minutes.'
+          : 'Identifiant ou mot de passe incorrect.'),
+      ),
     );
   }
 

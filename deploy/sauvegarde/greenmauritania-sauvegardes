@@ -1,0 +1,8 @@
+# /etc/cron.d/greenmauritania-sauvegardes (heure du serveur = GMT = heure de Nouakchott)
+SHELL=/bin/sh
+# Toutes les 30 minutes
+*/30 * * * * root /usr/local/sbin/gm-sauvegarde.sh 30min 2>&1 | logger -t gm-sauvegarde
+# Chaque jour à 00h00
+0 0 * * * root /usr/local/sbin/gm-sauvegarde.sh jour 2>&1 | logger -t gm-sauvegarde
+# Tous les 3 jours à 00h05 (jours dont le numéro depuis 1970 est multiple de 3)
+5 0 * * * root [ $(( $(date +\%s) / 86400 \% 3 )) -eq 0 ] && /usr/local/sbin/gm-sauvegarde.sh 3jours 2>&1 | logger -t gm-sauvegarde

@@ -16,8 +16,8 @@ import { AdminAuth } from './auth';
         <input id="username" name="username" class="field" [(ngModel)]="username" autocomplete="username" required />
         <label class="field-label mt-4" for="password">Mot de passe</label>
         <input id="password" name="password" type="password" class="field" [(ngModel)]="password" autocomplete="current-password" required />
-        @if (error()) {
-          <p class="mt-4 rounded-lg bg-flag-red/10 px-3 py-2 text-sm font-semibold text-flag-red">Identifiant ou mot de passe incorrect.</p>
+        @if (error(); as message) {
+          <p class="mt-4 rounded-lg bg-flag-red/10 px-3 py-2 text-sm font-semibold text-flag-red">{{ message }}</p>
         }
         <button type="submit" class="btn-leaf mt-6 w-full" [disabled]="loading()">
           {{ loading() ? 'Connexion…' : 'Se connecter' }}
@@ -33,17 +33,17 @@ export class AdminLogin {
   protected username = '';
   protected password = '';
   protected readonly loading = signal(false);
-  protected readonly error = signal(false);
+  protected readonly error = signal<string | null>(null);
 
   protected submit(): void {
     this.loading.set(true);
-    this.error.set(false);
-    this.auth.login(this.username, this.password).subscribe((ok) => {
+    this.error.set(null);
+    this.auth.login(this.username, this.password).subscribe((error) => {
       this.loading.set(false);
-      if (ok) {
-        this.router.navigateByUrl('/admin');
+      if (error) {
+        this.error.set(error);
       } else {
-        this.error.set(true);
+        this.router.navigateByUrl('/admin');
       }
     });
   }
