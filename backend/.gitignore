@@ -36,4 +36,3 @@ build/
 .env.local
 uploads/
 src/main/resources/static/
-/uploads.zip

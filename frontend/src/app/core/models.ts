@@ -17,14 +17,7 @@ export interface Speaker {
   displayOrder: number;
 }
 
-export type PartnerType =
-  | 'ORGANISATION'
-  | 'HIGH_PATRONAGE'
-  | 'SPONSOR'
-  | 'MEDIA_PARTNER'
-  | 'EXHIBITOR'
-  | 'PARTNER'
-  | 'MEDIA';
+export type PartnerType = 'INSTITUTIONAL' | 'PARTNER' | 'SPONSOR' | 'MEDIA';
 
 export interface Partner {
   id: number;

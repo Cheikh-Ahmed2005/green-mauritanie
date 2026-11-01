@@ -116,13 +116,10 @@
     "title": "Two days to accelerate the green transition"
   },
   "partnerTypes": {
-    "ORGANISATION":   "Organisation",
-    "HIGH_PATRONAGE": "Under the high patronage of",
-    "SPONSOR":        "Official Sponsor",
-    "MEDIA_PARTNER":  "Media partners",
-    "EXHIBITOR":      "Exhibitors",
-    "PARTNER":        "Partners",
-    "MEDIA":          "Media"
+    "INSTITUTIONAL": "Institutional partners",
+    "SPONSOR": "Sponsors",
+    "PARTNER": "Partners",
+    "MEDIA": "Media partners"
   },
   "programme": {
     "eyebrow": "{{year}} Edition",

@@ -2,16 +2,7 @@ import { AfterViewInit, Component, computed, ElementRef, input, OnDestroy } from
 import { TranslatePipe } from '@ngx-translate/core';
 import { Partner, PartnerType } from '../core/models';
 
-const GROUP_ORDER: PartnerType[] = [
-  'ORGANISATION',
-  'HIGH_PATRONAGE',
-  'SPONSOR',
-  'MEDIA_PARTNER',
-  'EXHIBITOR',
-  // Types historiques (affichés en dernier si des données existent)
-  'PARTNER',
-  'MEDIA',
-];
+const GROUP_ORDER: PartnerType[] = ['INSTITUTIONAL', 'SPONSOR', 'PARTNER', 'MEDIA'];
 
 const TIER_COLORS: Record<string, string> = {
   platinum: 'bg-slate-100 text-slate-600 ring-slate-300',
@@ -77,36 +68,12 @@ function tierColor(tier: string): string {
           <div class="group-header-line"></div>
         </div>
 
-        <!-- Organisation : très grandes cartes (niveau 1) -->
-        @if (group.type === 'ORGANISATION') {
-          <div class="flex flex-wrap justify-center gap-8">
-            @for (partner of group.partners; track partner.id; let i = $index) {
-              <a [href]="partner.website || null" [attr.target]="partner.website ? '_blank' : null" rel="noopener"
-                 class="partner-card group relative flex h-64 w-full max-w-[38rem] shrink-0 items-center sm:h-96 sm:w-[38rem] justify-center
-                        overflow-hidden rounded-3xl bg-white
-                        transition-all duration-400 hover:-translate-y-2 hover:shadow-2xl"
-                 style="box-shadow: 0 6px 32px rgba(0,0,0,0.10); border: 1px solid rgba(0,0,0,0.06);"
-                 [style.animation-delay]="i * 120 + 'ms'">
-                @if (partner.logoUrl) {
-                  <img [src]="partner.logoUrl" [alt]="partner.name"
-                       class="h-full w-full object-contain p-8 transition duration-500 group-hover:scale-105"
-                       loading="lazy" />
-                } @else {
-                  <span class="text-center text-xl font-extrabold text-forest px-6">{{ partner.name }}</span>
-                }
-                <div class="absolute bottom-0 inset-x-0 h-[3px] origin-left scale-x-0 transition-transform duration-400 group-hover:scale-x-100"
-                     style="background: linear-gradient(90deg, #12b76a, #f5a623);"></div>
-              </a>
-            }
-          </div>
-        }
-
-        <!-- Sous le haut patronage de : grandes cartes (niveau 2) -->
-        @if (group.type === 'HIGH_PATRONAGE') {
+        <!-- Institutionnels : grandes cartes -->
+        @if (group.type === 'INSTITUTIONAL') {
           <div class="flex flex-wrap justify-center gap-6">
             @for (partner of group.partners; track partner.id; let i = $index) {
               <a [href]="partner.website || null" [attr.target]="partner.website ? '_blank' : null" rel="noopener"
-                 class="partner-card group relative flex h-52 w-full max-w-[30rem] shrink-0 items-center sm:h-72 sm:w-[30rem] justify-center
+                 class="partner-card group relative flex h-48 w-full max-w-80 shrink-0 items-center sm:h-64 sm:w-80 justify-center
                         overflow-hidden rounded-3xl bg-white
                         transition-all duration-400 hover:-translate-y-2 hover:shadow-2xl"
                  style="box-shadow: 0 4px 24px rgba(0,0,0,0.08); border: 1px solid rgba(0,0,0,0.06);"
@@ -118,6 +85,12 @@ function tierColor(tier: string): string {
                 } @else {
                   <span class="text-center text-base font-extrabold text-forest px-4">{{ partner.name }}</span>
                 }
+                @if (partner.tier) {
+                  <span class="absolute top-3 right-3 rounded-full px-2.5 py-1 text-[10px] font-extrabold tracking-widest uppercase ring-1 {{ tierColor(partner.tier) }}">
+                    {{ partner.tier }}
+                  </span>
+                }
+                <!-- Bordure verte au bas au hover -->
                 <div class="absolute bottom-0 inset-x-0 h-[3px] origin-left scale-x-0 transition-transform duration-400 group-hover:scale-x-100"
                      style="background: linear-gradient(90deg, #12b76a, #f5a623);"></div>
               </a>
@@ -130,7 +103,7 @@ function tierColor(tier: string): string {
           <div class="flex flex-wrap justify-center gap-5">
             @for (partner of group.partners; track partner.id; let i = $index) {
               <a [href]="partner.website || null" [attr.target]="partner.website ? '_blank' : null" rel="noopener"
-                 class="partner-card group relative flex h-40 w-[calc(50%-0.625rem)] shrink-0 items-center sm:h-56 sm:w-64 justify-center
+                 class="partner-card group relative flex h-32 w-[calc(50%-0.625rem)] shrink-0 items-center sm:h-44 sm:w-56 justify-center
                         overflow-hidden rounded-2xl bg-white
                         transition-all duration-400 hover:-translate-y-2 hover:shadow-xl"
                  style="box-shadow: 0 3px 16px rgba(0,0,0,0.07); border: 1px solid rgba(245,166,35,0.15);"
@@ -154,12 +127,12 @@ function tierColor(tier: string): string {
           </div>
         }
 
-        <!-- Partenaires médias / Exposants / types historiques : petites cartes -->
-        @if (group.type === 'MEDIA_PARTNER' || group.type === 'EXHIBITOR' || group.type === 'PARTNER' || group.type === 'MEDIA') {
+        <!-- Partenaires & Médias : petites cartes -->
+        @if (group.type === 'PARTNER' || group.type === 'MEDIA') {
           <div class="flex flex-wrap justify-center gap-4">
             @for (partner of group.partners; track partner.id; let i = $index) {
               <a [href]="partner.website || null" [attr.target]="partner.website ? '_blank' : null" rel="noopener"
-                 class="partner-card group relative flex h-36 w-[calc(50%-0.5rem)] shrink-0 items-center sm:h-44 sm:w-52 justify-center
+                 class="partner-card group relative flex h-28 w-[calc(50%-0.5rem)] shrink-0 items-center sm:h-32 sm:w-44 justify-center
                         overflow-hidden rounded-2xl bg-white
                         transition-all duration-400 hover:-translate-y-1.5 hover:shadow-lg"
                  style="box-shadow: 0 2px 12px rgba(0,0,0,0.06); border: 1px solid rgba(0,0,0,0.06);"
