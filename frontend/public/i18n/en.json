@@ -118,10 +118,11 @@
   "partnerTypes": {
     "ORGANISATION": "Organiser",
     "HIGH_PATRONAGE": "Under the high patronage of",
-    "INSTITUTIONAL": "Institutional partners",
+    "INSTITUTIONAL": "Official sponsors",
     "SPONSOR": "Sponsors",
     "PARTNER": "Partners",
-    "MEDIA": "Media partners"
+    "MEDIA": "Media partners",
+    "EXHIBITOR": "Exhibitors"
   },
   "programme": {
     "eyebrow": "{{year}} Edition",

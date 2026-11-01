@@ -46,10 +46,11 @@ const fr = (key: string, label: string, type: FieldDef['type'] = 'text', extra: 
 const PARTNER_TYPES: Record<string, string> = {
   ORGANISATION: 'Organisateur',
   HIGH_PATRONAGE: 'Sous le haut patronage de',
-  INSTITUTIONAL: 'Institutionnel',
+  INSTITUTIONAL: 'Sponsor officiel',
   PARTNER: 'Partenaire',
   SPONSOR: 'Sponsor',
-  MEDIA: 'Média',
+  MEDIA: 'Partenaire média',
+  EXHIBITOR: 'Exposant',
 };
 
 const editionField: FieldDef = {

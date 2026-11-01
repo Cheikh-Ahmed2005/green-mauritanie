@@ -6,5 +6,6 @@ public enum PartnerType {
     INSTITUTIONAL,
     PARTNER,
     SPONSOR,
-    MEDIA
+    MEDIA,
+    EXHIBITOR
 }

@@ -118,10 +118,11 @@
   "partnerTypes": {
     "ORGANISATION": "المنظم",
     "HIGH_PATRONAGE": "تحت الرعاية السامية لـ",
-    "INSTITUTIONAL": "شركاء مؤسسيون",
+    "INSTITUTIONAL": "الرعاة الرسميون",
     "SPONSOR": "رعاة",
     "PARTNER": "شركاء",
-    "MEDIA": "شركاء إعلاميون"
+    "MEDIA": "شركاء إعلاميون",
+    "EXHIBITOR": "العارضون"
   },
   "programme": {
     "eyebrow": "دورة {{year}}",
