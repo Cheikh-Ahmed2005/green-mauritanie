@@ -116,6 +116,8 @@
     "title": "يومان لتسريع التحول الأخضر"
   },
   "partnerTypes": {
+    "ORGANISATION": "المنظم",
+    "HIGH_PATRONAGE": "تحت الرعاية السامية لـ",
     "INSTITUTIONAL": "شركاء مؤسسيون",
     "SPONSOR": "رعاة",
     "PARTNER": "شركاء",

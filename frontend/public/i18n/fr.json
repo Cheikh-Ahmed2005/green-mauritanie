@@ -116,6 +116,8 @@
     "title": "Deux jours pour accélérer la transition verte"
   },
   "partnerTypes": {
+    "ORGANISATION": "Organisateur",
+    "HIGH_PATRONAGE": "Sous le haut patronage de",
     "INSTITUTIONAL": "Partenaires institutionnels",
     "SPONSOR": "Sponsors",
     "PARTNER": "Partenaires",

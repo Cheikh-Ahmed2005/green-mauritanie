@@ -2,7 +2,7 @@ import { AfterViewInit, Component, computed, ElementRef, input, OnDestroy } from
 import { TranslatePipe } from '@ngx-translate/core';
 import { Partner, PartnerType } from '../core/models';
 
-const GROUP_ORDER: PartnerType[] = ['INSTITUTIONAL', 'SPONSOR', 'PARTNER', 'MEDIA'];
+const GROUP_ORDER: PartnerType[] = ['ORGANISATION', 'HIGH_PATRONAGE', 'INSTITUTIONAL', 'SPONSOR', 'PARTNER', 'MEDIA'];
 
 const TIER_COLORS: Record<string, string> = {
   platinum: 'bg-slate-100 text-slate-600 ring-slate-300',
@@ -68,8 +68,8 @@ function tierColor(tier: string): string {
           <div class="group-header-line"></div>
         </div>
 
-        <!-- Institutionnels : grandes cartes -->
-        @if (group.type === 'INSTITUTIONAL') {
+        <!-- Organisateur, haut patronage et institutionnels : grandes cartes -->
+        @if (group.type === 'ORGANISATION' || group.type === 'HIGH_PATRONAGE' || group.type === 'INSTITUTIONAL') {
           <div class="flex flex-wrap justify-center gap-6">
             @for (partner of group.partners; track partner.id; let i = $index) {
               <a [href]="partner.website || null" [attr.target]="partner.website ? '_blank' : null" rel="noopener"
