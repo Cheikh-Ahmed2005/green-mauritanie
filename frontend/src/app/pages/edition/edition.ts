@@ -78,7 +78,7 @@ import { SpeakerGrid } from '../../shared/speaker-grid';
     <app-page-header
       [eyebrow]="twEyebrow()"
       [title]="twTitle()"
-      [bgImage]="year() === '2025' ? '/edition2025-bg.png' : undefined">
+      [bgImage]="year() === '2025' ? '/edition2025-bg.jpeg' : undefined">
       <span class="tw-cursor text-white text-5xl font-black" [class.done]="twTitleEnd()">|</span>
     </app-page-header>
 
