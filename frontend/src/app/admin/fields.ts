@@ -44,10 +44,14 @@ const fr = (key: string, label: string, type: FieldDef['type'] = 'text', extra: 
 ];
 
 const PARTNER_TYPES: Record<string, string> = {
-  INSTITUTIONAL: 'Institutionnel',
+  ORGANISATION:   'Organisation',
+  HIGH_PATRONAGE: 'Sous le haut patronage de',
+  SPONSOR:        'Sponsor Officiel',
+  MEDIA_PARTNER:  'Partenaire média',
+  EXHIBITOR:      'Exposant',
+  // Types historiques (affichage liste uniquement)
   PARTNER: 'Partenaire',
-  SPONSOR: 'Sponsor',
-  MEDIA: 'Média',
+  MEDIA:   'Média',
 };
 
 const editionField: FieldDef = {
@@ -185,9 +189,25 @@ export const ENTITIES: Record<string, EntityConfig> = {
         label: 'Type',
         type: 'select',
         required: true,
-        options: Object.entries(PARTNER_TYPES).map(([value, label]) => ({ value, label })),
+        options: [
+          { value: 'ORGANISATION',   label: 'Organisation' },
+          { value: 'HIGH_PATRONAGE', label: 'Sous le haut patronage de' },
+          { value: 'SPONSOR',        label: 'Sponsor Officiel' },
+          { value: 'MEDIA_PARTNER',  label: 'Partenaire média' },
+          { value: 'EXHIBITOR',      label: 'Exposant' },
+        ],
       },
-      { key: 'tier', label: 'Niveau de sponsoring', type: 'text', hint: 'Platinum, Gold… (vide pour un partenaire)' },
+      {
+        key: 'tier',
+        label: 'Niveau (Sponsor Officiel uniquement)',
+        type: 'select',
+        options: [
+          { value: 'Platinum', label: 'Platinum' },
+          { value: 'Gold',     label: 'Gold' },
+          { value: 'Silver',   label: 'Silver' },
+        ],
+        hint: 'Laisser vide pour les autres types',
+      },
       { key: 'website', label: 'Site web', type: 'text', hint: 'https://…' },
       editionField,
       { key: 'logoUrl', label: 'Logo (PNG transparent de préférence)', type: 'image', wide: true },
