@@ -24,9 +24,6 @@ import { Component } from '@angular/core';
         <span class="block text-xl font-extrabold tracking-tight">
           <span class="text-white">Green </span><span class="text-gold">Mauritania</span>
         </span>
-        <span class="block mt-0.5 text-[9px] font-semibold tracking-[0.3em] text-white/50 uppercase">
-          Forum &amp; Plateforme
-        </span>
       </span>
 
     </span>

@@ -46,7 +46,7 @@ import { Speaker } from '../core/models';
     <div class="grid grid-cols-2 gap-5 md:grid-cols-3 lg:grid-cols-4">
       @for (speaker of speakers(); track speaker.id; let i = $index) {
         <button type="button"
-                class="speaker-card group text-left"
+                class="speaker-card group self-start text-left"
                 (click)="open(speaker)"
                 [style.animation-delay]="(i * 90) + 'ms'">
 

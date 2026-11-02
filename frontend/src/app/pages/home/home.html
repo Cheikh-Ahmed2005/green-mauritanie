@@ -330,7 +330,7 @@
 
     <div class="mt-10 grid grid-cols-2 gap-6 md:grid-cols-4">
       @for (speaker of speakers(); track speaker.id; let i = $index) {
-        <button type="button" class="animate-fade-in-up group text-left" [style.animation-delay]="i * 80 + 'ms'"
+        <button type="button" class="animate-fade-in-up group self-start text-left" [style.animation-delay]="i * 80 + 'ms'"
                 (click)="selectedSpeaker.set(speaker)">
           <div class="relative aspect-square overflow-hidden rounded-2xl bg-sand shadow-sm ring-1 ring-black/5
                       transition duration-300 group-hover:shadow-xl group-hover:ring-leaf/30">
