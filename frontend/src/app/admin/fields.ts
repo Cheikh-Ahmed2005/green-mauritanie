@@ -47,8 +47,8 @@ const PARTNER_TYPES: Record<string, string> = {
   ORGANISATION: 'Organisateur',
   HIGH_PATRONAGE: 'Sous le haut patronage de',
   INSTITUTIONAL: 'Sponsor officiel',
-  PARTNER: 'Partenaire',
   SPONSOR: 'Sponsor',
+  PARTNER: 'Partenaire',
   MEDIA: 'Partenaire média',
   EXHIBITOR: 'Exposant',
 };

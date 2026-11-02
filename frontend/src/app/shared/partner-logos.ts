@@ -2,7 +2,7 @@ import { AfterViewInit, Component, computed, ElementRef, input, OnDestroy } from
 import { TranslatePipe } from '@ngx-translate/core';
 import { Partner, PartnerType } from '../core/models';
 
-const GROUP_ORDER: PartnerType[] = ['ORGANISATION', 'HIGH_PATRONAGE', 'INSTITUTIONAL', 'SPONSOR', 'MEDIA', 'EXHIBITOR', 'PARTNER'];
+const GROUP_ORDER: PartnerType[] = ['ORGANISATION', 'HIGH_PATRONAGE', 'INSTITUTIONAL', 'SPONSOR', 'PARTNER', 'MEDIA', 'EXHIBITOR'];
 
 const TIER_COLORS: Record<string, string> = {
   platinum: 'bg-slate-100 text-slate-600 ring-slate-300',
@@ -11,15 +11,15 @@ const TIER_COLORS: Record<string, string> = {
   bronze:   'bg-orange-50 text-orange-600 ring-orange-300',
 };
 
-/** Taille des cartes par section, du plus grand (Organisateur) au plus petit (Partenaires). */
+/** Taille des cartes par section, du plus grand (Organisateur) au plus petit (Exposants). */
 const SIZES: Record<PartnerType, { gap: string; card: string; img: string }> = {
   ORGANISATION:   { gap: 'gap-6', card: 'h-60 w-full max-w-96 rounded-3xl sm:h-80 sm:w-[28rem] sm:max-w-none', img: 'p-8' },
   HIGH_PATRONAGE: { gap: 'gap-6', card: 'h-52 w-full max-w-88 rounded-3xl sm:h-72 sm:w-96 sm:max-w-none', img: 'p-7' },
   INSTITUTIONAL:  { gap: 'gap-6', card: 'h-48 w-full max-w-80 rounded-3xl sm:h-64 sm:w-80', img: 'p-6' },
   SPONSOR:        { gap: 'gap-5', card: 'h-36 w-[calc(50%-0.625rem)] rounded-2xl sm:h-52 sm:w-64', img: 'p-5' },
-  MEDIA:          { gap: 'gap-5', card: 'h-32 w-[calc(50%-0.625rem)] rounded-2xl sm:h-44 sm:w-56', img: 'p-5' },
-  EXHIBITOR:      { gap: 'gap-4', card: 'h-28 w-[calc(50%-0.5rem)] rounded-2xl sm:h-36 sm:w-48', img: 'p-4' },
-  PARTNER:        { gap: 'gap-4', card: 'h-24 w-[calc(50%-0.5rem)] rounded-2xl sm:h-32 sm:w-44', img: 'p-4' },
+  PARTNER:        { gap: 'gap-5', card: 'h-32 w-[calc(50%-0.625rem)] rounded-2xl sm:h-44 sm:w-56', img: 'p-5' },
+  MEDIA:          { gap: 'gap-4', card: 'h-28 w-[calc(50%-0.5rem)] rounded-2xl sm:h-36 sm:w-48', img: 'p-4' },
+  EXHIBITOR:      { gap: 'gap-4', card: 'h-24 w-[calc(50%-0.5rem)] rounded-2xl sm:h-32 sm:w-44', img: 'p-4' },
 };
 
 function tierColor(tier: string): string {
