@@ -2,11 +2,12 @@ import { AfterViewInit, Component, ElementRef, OnDestroy, inject, input, signal,
 import { TranslatePipe } from '@ngx-translate/core';
 import { LocPipe } from '../core/loc.pipe';
 import { Speaker } from '../core/models';
+import { UploadUrlPipe } from '../core/upload-url.pipe';
 
 /** Grille de speakers ; un clic ouvre la biographie. */
 @Component({
   selector: 'app-speaker-grid',
-  imports: [LocPipe, TranslatePipe],
+  imports: [LocPipe, TranslatePipe, UploadUrlPipe],
   styles: [`
     @keyframes speakerIn {
       from { opacity: 0; transform: translateY(36px) scale(0.93); }
@@ -55,7 +56,7 @@ import { Speaker } from '../core/models';
                       ring-1 ring-black/5 transition-all duration-400
                       group-hover:shadow-2xl group-hover:ring-leaf/40 group-hover:-translate-y-1">
             @if (speaker.photoUrl) {
-              <img [src]="speaker.photoUrl" [alt]="speaker.fullName"
+              <img [src]="speaker.photoUrl | uploadUrl" [alt]="speaker.fullName"
                    class="size-full object-cover transition duration-600 group-hover:scale-110"
                    loading="lazy" />
             } @else {
@@ -111,7 +112,7 @@ import { Speaker } from '../core/models';
         <div class="relative w-full overflow-hidden" style="height:320px;
              background: linear-gradient(145deg, #072d1e, #0e4d38, #1a6b50);">
           @if (s.photoUrl) {
-            <img [src]="s.photoUrl" [alt]="s.fullName"
+            <img [src]="s.photoUrl | uploadUrl" [alt]="s.fullName"
                  class="size-full object-cover object-top" />
           } @else {
             <div class="flex size-full items-center justify-center">

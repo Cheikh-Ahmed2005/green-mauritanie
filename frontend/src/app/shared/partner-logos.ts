@@ -1,6 +1,7 @@
 import { AfterViewInit, Component, computed, ElementRef, input, OnDestroy } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { Partner, PartnerType } from '../core/models';
+import { UploadUrlPipe } from '../core/upload-url.pipe';
 
 const GROUP_ORDER: PartnerType[] = ['ORGANISATION', 'HIGH_PATRONAGE', 'INSTITUTIONAL', 'SPONSOR', 'PARTNER', 'MEDIA', 'EXHIBITOR'];
 
@@ -30,7 +31,7 @@ function tierColor(tier: string): string {
 /** Logos des partenaires, regroupés par type avec hiérarchie visuelle. */
 @Component({
   selector: 'app-partner-logos',
-  imports: [TranslatePipe],
+  imports: [TranslatePipe, UploadUrlPipe],
   styles: [`
     @keyframes partnerIn {
       from { opacity: 0; transform: translateY(32px) scale(0.92); }
@@ -94,7 +95,7 @@ function tierColor(tier: string): string {
                 </span>
               }
               @if (partner.logoUrl) {
-                <img [src]="partner.logoUrl" [alt]="partner.name"
+                <img [src]="partner.logoUrl | uploadUrl" [alt]="partner.name"
                      class="h-full w-full object-contain transition duration-500 group-hover:scale-105"
                      [class]="sizes[group.type].img"
                      loading="lazy" />

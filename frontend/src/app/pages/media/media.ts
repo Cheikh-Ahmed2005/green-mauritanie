@@ -6,12 +6,13 @@ import { catchError, filter, of, switchMap } from 'rxjs';
 import { ApiService } from '../../core/api.service';
 import { LocPipe } from '../../core/loc.pipe';
 import { SiteService } from '../../core/site.service';
+import { UploadUrlPipe } from '../../core/upload-url.pipe';
 import { PageHeader } from '../../layout/page-header';
 import { PhotoGallery } from '../../shared/photo-gallery';
 
 @Component({
   selector: 'app-media',
-  imports: [PageHeader, PhotoGallery, TranslatePipe, RouterLink, LocPipe],
+  imports: [PageHeader, PhotoGallery, TranslatePipe, RouterLink, LocPipe, UploadUrlPipe],
   styles: [`
     @keyframes floatOrb {
       0%,100% { transform: translateY(0) scale(1); }
@@ -147,7 +148,7 @@ import { PhotoGallery } from '../../shared/photo-gallery';
               <div class="animate-shimmer relative aspect-[4/3] overflow-hidden bg-sand lg:aspect-auto"
                    [class.lg:order-last]="i % 2 !== 0">
                 @if (article.imageUrl) {
-                  <img [src]="article.imageUrl" alt=""
+                  <img [src]="article.imageUrl | uploadUrl" alt=""
                        class="size-full object-cover transition duration-700 group-hover:scale-110" />
                   <div class="absolute inset-0 opacity-0 transition duration-500 group-hover:opacity-100"
                        style="background: linear-gradient(to top, rgba(7,45,30,0.7), transparent);"></div>

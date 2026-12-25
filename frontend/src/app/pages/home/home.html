@@ -2,10 +2,10 @@
 <section class="relative flex min-h-[calc(100svh-4.5rem)] items-center overflow-hidden bg-forest text-white">
   <div class="pointer-events-none absolute inset-0" aria-hidden="true">
     @if (settings()?.heroImageUrl; as image) {
-      <img [src]="image" alt="" class="absolute inset-0 size-full object-cover" />
+      <img [src]="image | uploadUrl" alt="" class="absolute inset-0 size-full object-cover" />
     }
     @if (heroVideo(); as video) {
-      <video #heroVideo [src]="video" [poster]="settings()?.heroImageUrl || ''"
+      <video #heroVideo [src]="video | uploadUrl" [poster]="(settings()?.heroImageUrl | uploadUrl) || ''"
              autoplay [muted]="true" loop playsinline preload="metadata"
              class="absolute inset-0 size-full object-cover"></video>
     }
