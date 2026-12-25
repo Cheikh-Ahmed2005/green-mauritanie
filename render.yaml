@@ -2,13 +2,10 @@ services:
   - type: web
     name: green-mauritania-backend
     env: docker
+    plan: free
     dockerfilePath: backend/Dockerfile
     dockerContext: backend
     # Render injecte PORT automatiquement ; Spring Boot l'utilise via ${PORT:8080}
-    disk:
-      name: uploads
-      mountPath: /app/uploads
-      sizeGB: 1
     envVars:
       # Connexion PostgreSQL — injectée depuis la base Render ci-dessous
       - key: DB_HOST
@@ -42,3 +39,4 @@ databases:
   - name: creenemauritania-db
     databaseName: creenemauritania_db_postgresql
     user: gm_app
+    plan: free
