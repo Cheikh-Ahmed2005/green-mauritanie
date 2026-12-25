@@ -1,4 +1,5 @@
 export const environment = {
-  // En production, nginx renvoie /greenbe vers le backend Spring Boot.
-  apiUrl: '/greenbe',
+  // URL du backend Render, injectée via la variable Vercel NG_APP_API_URL.
+  // Ex. : NG_APP_API_URL=https://green-mauritania-backend.onrender.com
+  apiUrl: process.env['NG_APP_API_URL'] ?? '',
 };

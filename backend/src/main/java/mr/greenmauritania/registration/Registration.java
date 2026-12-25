@@ -58,11 +58,11 @@ public class Registration {
     private String sponsorPackage;
 
     /** Biographie (speaker), proposition (partenaire), présentation du projet (exposant)... */
-    @Column(columnDefinition = "nvarchar(max)")
+    @Column(columnDefinition = "text")
     private String message;
 
     /** Note interne de l'équipe, jamais visible du public. */
-    @Column(columnDefinition = "nvarchar(max)")
+    @Column(columnDefinition = "text")
     private String adminNote;
 
     private int editionYear;
