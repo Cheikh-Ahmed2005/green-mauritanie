@@ -89,3 +89,5 @@ Le logo provisoire est dans `frontend/src/app/layout/logo.ts`.
 | `GET /api/public/articles` | `GET /registrations/stats` · `GET /registrations/export` (CSV Excel) |
 | `GET /api/public/photos?year=` | `POST /uploads` (images, PDF) |
 | `POST /api/public/registrations` | |
+
+Déploiement frontend Vercel : branche render-deploy.
