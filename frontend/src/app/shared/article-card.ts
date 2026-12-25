@@ -5,10 +5,11 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { LanguageService } from '../core/language.service';
 import { LocPipe } from '../core/loc.pipe';
 import { Article } from '../core/models';
+import { UploadUrlPipe } from '../core/upload-url.pipe';
 
 @Component({
   selector: 'app-article-card',
-  imports: [RouterLink, DatePipe, LocPipe, TranslatePipe],
+  imports: [RouterLink, DatePipe, LocPipe, TranslatePipe, UploadUrlPipe],
   template: `
     @let a = article();
     <a [routerLink]="['/medias', a.id]"
@@ -22,7 +23,7 @@ import { Article } from '../core/models';
       <!-- Image -->
       <div class="relative aspect-[16/10] overflow-hidden bg-sand">
         @if (a.imageUrl) {
-          <img [src]="a.imageUrl" alt="" class="size-full object-cover transition duration-500 group-hover:scale-105" loading="lazy" />
+          <img [src]="a.imageUrl | uploadUrl" alt="" class="size-full object-cover transition duration-500 group-hover:scale-105" loading="lazy" />
         }
         <!-- Overlay dégradé au hover -->
         <div class="absolute inset-0 bg-gradient-to-t from-forest/40 to-transparent

@@ -7,10 +7,11 @@ import { catchError, of, switchMap } from 'rxjs';
 import { ApiService } from '../../core/api.service';
 import { LanguageService } from '../../core/language.service';
 import { LocPipe } from '../../core/loc.pipe';
+import { UploadUrlPipe } from '../../core/upload-url.pipe';
 
 @Component({
   selector: 'app-article',
-  imports: [RouterLink, DatePipe, LocPipe, TranslatePipe],
+  imports: [RouterLink, DatePipe, LocPipe, TranslatePipe, UploadUrlPipe],
   template: `
     @if (article(); as a) {
       <article>
@@ -32,7 +33,7 @@ import { LocPipe } from '../../core/loc.pipe';
         </header>
         <div class="container-page max-w-3xl py-12">
           @if (a.imageUrl) {
-            <img [src]="a.imageUrl" alt="" class="animate-fade-in-up mb-10 w-full rounded-2xl shadow-lg" />
+            <img [src]="a.imageUrl | uploadUrl" alt="" class="animate-fade-in-up mb-10 w-full rounded-2xl shadow-lg" />
           }
           <div class="animate-fade-in-up text-lg leading-relaxed whitespace-pre-line text-ink/85" style="animation-delay:150ms">{{ a | loc: 'content' }}</div>
         </div>

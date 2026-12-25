@@ -30,13 +30,13 @@ public class Article {
     @Column(length = 1000)
     private String summaryAr;
 
-    @Column(columnDefinition = "nvarchar(max)")
+    @Column(columnDefinition = "text")
     private String contentFr;
 
-    @Column(columnDefinition = "nvarchar(max)")
+    @Column(columnDefinition = "text")
     private String contentEn;
 
-    @Column(columnDefinition = "nvarchar(max)")
+    @Column(columnDefinition = "text")
     private String contentAr;
 
     private String imageUrl;

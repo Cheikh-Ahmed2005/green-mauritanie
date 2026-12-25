@@ -22,13 +22,13 @@ public class SponsorPackage implements Ordered {
     private String price;
 
     /** Avantages, un par ligne. */
-    @Column(columnDefinition = "nvarchar(max)")
+    @Column(columnDefinition = "text")
     private String benefitsFr;
 
-    @Column(columnDefinition = "nvarchar(max)")
+    @Column(columnDefinition = "text")
     private String benefitsEn;
 
-    @Column(columnDefinition = "nvarchar(max)")
+    @Column(columnDefinition = "text")
     private String benefitsAr;
 
     /** URL du logo du sponsor. */

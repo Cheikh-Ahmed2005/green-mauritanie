@@ -1,12 +1,13 @@
 import { HttpClient, HttpErrorResponse, HttpEventType } from '@angular/common/http';
 import { Component, inject, input, signal } from '@angular/core';
 import { ControlContainer, FormsModule } from '@angular/forms';
+import { UploadUrlPipe } from '../core/upload-url.pipe';
 import { FieldDef } from './fields';
 
 /** Affiche et édite un champ d'une fiche (le modèle est modifié directement). */
 @Component({
   selector: 'app-field-input',
-  imports: [FormsModule],
+  imports: [FormsModule, UploadUrlPipe],
   host: { '[class.sm:col-span-2]': 'field().wide' },
   // Rattache les champs au formulaire parent (validation des champs obligatoires).
   viewProviders: [{ provide: ControlContainer, useFactory: () => inject(ControlContainer, { skipSelf: true }) }],
@@ -44,9 +45,9 @@ import { FieldDef } from './fields';
         <div class="flex flex-wrap items-center gap-4">
           @if (m[f.key]) {
             @if (f.type === 'video') {
-              <video [src]="m[f.key]" [muted]="true" loop autoplay playsinline class="h-24 w-40 rounded-lg bg-gray-100 object-cover ring-1 ring-black/10"></video>
+              <video [src]="m[f.key] | uploadUrl" [muted]="true" loop autoplay playsinline class="h-24 w-40 rounded-lg bg-gray-100 object-cover ring-1 ring-black/10"></video>
             } @else {
-              <img [src]="m[f.key]" alt="" class="h-20 w-20 rounded-lg bg-gray-100 object-contain ring-1 ring-black/10" />
+              <img [src]="m[f.key] | uploadUrl" alt="" class="h-20 w-20 rounded-lg bg-gray-100 object-contain ring-1 ring-black/10" />
             }
           }
           <label class="btn cursor-pointer border border-gray-300 bg-white !normal-case text-forest hover:bg-gray-50">

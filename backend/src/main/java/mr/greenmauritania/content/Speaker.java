@@ -24,13 +24,13 @@ public class Speaker implements Ordered {
 
     private String organization;
 
-    @Column(columnDefinition = "nvarchar(max)")
+    @Column(columnDefinition = "text")
     private String bioFr;
 
-    @Column(columnDefinition = "nvarchar(max)")
+    @Column(columnDefinition = "text")
     private String bioEn;
 
-    @Column(columnDefinition = "nvarchar(max)")
+    @Column(columnDefinition = "text")
     private String bioAr;
 
     private String photoUrl;

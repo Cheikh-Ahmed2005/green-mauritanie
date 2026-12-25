@@ -1,0 +1,42 @@
+services:
+  - type: web
+    name: green-mauritania-backend
+    env: docker
+    plan: free
+    dockerfilePath: backend/Dockerfile
+    dockerContext: backend
+    # Render injecte PORT automatiquement ; Spring Boot l'utilise via ${PORT:8080}
+    envVars:
+      # Connexion PostgreSQL — injectée depuis la base Render ci-dessous
+      - key: DB_HOST
+        fromDatabase:
+          name: creenemauritania-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: creenemauritania-db
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: creenemauritania-db
+          property: database
+      - key: DB_USER
+        fromDatabase:
+          name: creenemauritania-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: creenemauritania-db
+          property: password
+      # À définir manuellement dans le dashboard Render
+      - key: ADMIN_PASSWORD
+        sync: false
+      # URL du frontend Vercel, ex. https://green-mauritania.vercel.app
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false
+
+databases:
+  - name: creenemauritania-db
+    databaseName: creenemauritania_db_postgresql
+    user: gm_app
+    plan: free

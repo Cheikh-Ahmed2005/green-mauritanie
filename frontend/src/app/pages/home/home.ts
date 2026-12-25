@@ -12,10 +12,11 @@ import { Speaker } from '../../core/models';
 import { SiteService } from '../../core/site.service';
 import { CountUp } from '../../shared/count-up';
 import { Countdown } from './countdown';
+import { UploadUrlPipe } from '../../core/upload-url.pipe';
 
 @Component({
   selector: 'app-home',
-  imports: [RouterLink, TranslatePipe, LocPipe, DatePipe, Countdown, CountUp],
+  imports: [RouterLink, TranslatePipe, LocPipe, DatePipe, Countdown, CountUp, UploadUrlPipe],
   templateUrl: './home.html',
   host: { '(document:keydown.escape)': 'selectedSpeaker.set(null)' },
 })
