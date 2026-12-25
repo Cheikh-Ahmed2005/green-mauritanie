@@ -3,6 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { Component, computed, effect, inject, input, signal, untracked } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { SiteService } from '../core/site.service';
+import { UploadUrlPipe } from '../core/upload-url.pipe';
 import { FieldInput } from './field-input';
 import { ENTITIES } from './fields';
 import { Toast } from './toast';
@@ -13,7 +14,7 @@ type FormLang = 'fr' | 'en' | 'ar';
 /** Liste + formulaire d'édition générique, piloté par la configuration de ENTITIES. */
 @Component({
   selector: 'app-crud-page',
-  imports: [FormsModule, FieldInput, CdkDropList, CdkDrag, CdkDragHandle],
+  imports: [FormsModule, FieldInput, CdkDropList, CdkDrag, CdkDragHandle, UploadUrlPipe],
   template: `
     @let c = config();
     <div class="flex flex-wrap items-start justify-between gap-4">
@@ -88,7 +89,7 @@ type FormLang = 'fr' | 'en' | 'ar';
                 @for (col of c.columns; track col.key) {
                   <td class="cursor-pointer px-4 py-3" (click)="edit(row)">
                     @if (col.image) {
-                      @if (row[col.key]) { <img [src]="row[col.key]" alt="" class="size-10 rounded object-contain" /> }
+                      @if (row[col.key]) { <img [src]="row[col.key] | uploadUrl" alt="" class="size-10 rounded object-contain" /> }
                       @else { <span class="block size-10 rounded bg-gray-100"></span> }
                     } @else if (row[col.key] === true) {
                       <span class="font-bold text-leaf">Oui</span>
