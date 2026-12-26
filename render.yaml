@@ -34,6 +34,14 @@ services:
       # URL du frontend Vercel, ex. https://green-mauritania.vercel.app
       - key: CORS_ALLOWED_ORIGINS
         sync: false
+      # Cloudinary — stockage persistant des fichiers uploadés (images, vidéos, PDF)
+      # À définir manuellement dans le dashboard Render
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
 
 databases:
   - name: creenemauritania-db
